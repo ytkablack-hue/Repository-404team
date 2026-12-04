@@ -1,0 +1,173 @@
+{
+  "shift": {
+    "points": [
+      {
+        "id": "A",
+        "name": "Корпус 1",
+        "material": "Бумага",
+        "fill": 90.0,
+        "mass": 30.0,
+        "time": 15.0
+      },
+      {
+        "id": "B",
+        "name": "Столовая",
+        "material": "Пластик",
+        "fill": 95.0,
+        "mass": 20.0,
+        "time": 20.0
+      },
+      {
+        "id": "C",
+        "name": "Общежитие",
+        "material": "Стекло",
+        "fill": 88.0,
+        "mass": 25.0,
+        "time": 15.0
+      },
+      {
+        "id": "D",
+        "name": "Корпус 2",
+        "material": "Бумага",
+        "fill": 60.0,
+        "mass": 10.0,
+        "time": 10.0
+      }
+    ],
+    "trucks": [
+      {
+        "id": "M1",
+        "mass_limit": 25.0,
+        "time_limit": 30.0
+      }
+    ],
+    "completed": [
+      {
+        "point_id": "A",
+        "truck_id": "M1",
+        "mass": 30.0,
+        "time": 15.0,
+        "fill": 90.0,
+        "sequence": 1
+      }
+    ],
+    "version": 4
+  },
+  "plan": {
+    "trucks": [
+      {
+        "truck_id": "M1",
+        "planned": [],
+        "completed": [
+          {
+            "point_id": "A",
+            "truck_id": "M1",
+            "mass": 30.0,
+            "time": 15.0,
+            "fill": 90.0,
+            "sequence": 1
+          }
+        ],
+        "actual_mass": 30.0,
+        "actual_time": 15.0,
+        "mass": 30.0,
+        "time": 15.0,
+        "remaining_mass": 0.0,
+        "remaining_time": 15.0,
+        "excess_mass": 5.0,
+        "excess_time": 0.0
+      }
+    ],
+    "deferred": [
+      {
+        "point_id": "B",
+        "urgent": true,
+        "reasons": {
+          "M1": [
+            "mass",
+            "time"
+          ]
+        },
+        "scope": "addition_to_current_plan"
+      },
+      {
+        "point_id": "C",
+        "urgent": true,
+        "reasons": {
+          "M1": [
+            "mass"
+          ]
+        },
+        "scope": "addition_to_current_plan"
+      },
+      {
+        "point_id": "D",
+        "urgent": false,
+        "reasons": {
+          "M1": [
+            "mass"
+          ]
+        },
+        "scope": "addition_to_current_plan"
+      }
+    ],
+    "inputs": {
+      "points": [
+        {
+          "id": "A",
+          "name": "Корпус 1",
+          "material": "Бумага",
+          "fill": 90.0,
+          "mass": 30.0,
+          "time": 15.0
+        },
+        {
+          "id": "B",
+          "name": "Столовая",
+          "material": "Пластик",
+          "fill": 95.0,
+          "mass": 20.0,
+          "time": 20.0
+        },
+        {
+          "id": "C",
+          "name": "Общежитие",
+          "material": "Стекло",
+          "fill": 88.0,
+          "mass": 25.0,
+          "time": 15.0
+        },
+        {
+          "id": "D",
+          "name": "Корпус 2",
+          "material": "Бумага",
+          "fill": 60.0,
+          "mass": 10.0,
+          "time": 10.0
+        }
+      ],
+      "trucks": [
+        {
+          "id": "M1",
+          "mass_limit": 25.0,
+          "time_limit": 30.0
+        }
+      ],
+      "completed": [
+        {
+          "point_id": "A",
+          "truck_id": "M1",
+          "mass": 30.0,
+          "time": 15.0,
+          "fill": 90.0,
+          "sequence": 1
+        }
+      ],
+      "version": 4
+    },
+    "urgent": 1,
+    "mass": 30.0,
+    "time": 15.0,
+    "explanation": "No new visits planned; see per-truck deferred reasons"
+  }
+}

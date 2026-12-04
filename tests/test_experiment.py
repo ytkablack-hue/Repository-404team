@@ -20,7 +20,7 @@ class ExperimentChecks(unittest.TestCase):
                 patch("backend.experiment.team_solver", side_effect=RuntimeError("test core failure")):
             _, _, rows = run(output=temp)
             self.assertEqual(len(rows), 3)
-            self.assertEqual([r["errors"] for r in rows], [0, 0, 1])
+            self.assertEqual([r["errors"] for r in rows], [0, 1, 1])
             self.assertEqual(rows[2]["violations"], 0)
             self.assertIn("test core failure", rows[2]["error"])
             summary = json.loads((Path(temp)/"summary.json").read_text())

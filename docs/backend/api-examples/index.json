@@ -1,0 +1,84 @@
+{
+  "source": "actual FastAPI TestClient + real greenpulse kernel + temporary SQLite",
+  "contract": "shift-v1",
+  "examples": [
+    {
+      "name": "00-health",
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "name": "01-reset-single",
+      "method": "POST",
+      "path": "/api/shift/reset",
+      "status": 200
+    },
+    {
+      "name": "02-get-shift",
+      "method": "GET",
+      "path": "/api/shift",
+      "status": 200
+    },
+    {
+      "name": "03-plan-fleet",
+      "method": "POST",
+      "path": "/api/plan",
+      "status": 200
+    },
+    {
+      "name": "04-complete-A",
+      "method": "POST",
+      "path": "/api/shift/complete",
+      "status": 200
+    },
+    {
+      "name": "05-replan-time-30",
+      "method": "PUT",
+      "path": "/api/shift",
+      "status": 200
+    },
+    {
+      "name": "06-mass-below-actual",
+      "method": "PUT",
+      "path": "/api/shift",
+      "status": 200
+    },
+    {
+      "name": "07-invalid-fill",
+      "method": "PUT",
+      "path": "/api/shift",
+      "status": 422
+    },
+    {
+      "name": "08-already-completed",
+      "method": "POST",
+      "path": "/api/shift/complete",
+      "status": 409
+    },
+    {
+      "name": "09-stale-version",
+      "method": "PUT",
+      "path": "/api/shift",
+      "status": 409
+    },
+    {
+      "name": "10-reset-fleet",
+      "method": "POST",
+      "path": "/api/shift/reset",
+      "status": 200
+    },
+    {
+      "name": "11-complete-fleet-A",
+      "method": "POST",
+      "path": "/api/shift/complete",
+      "status": 200
+    },
+    {
+      "name": "12-fleet-breakdown",
+      "method": "PUT",
+      "path": "/api/shift",
+      "status": 200
+    }
+  ]
+}

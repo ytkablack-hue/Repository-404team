@@ -14,9 +14,9 @@ import unittest
 from fastapi.testclient import TestClient
 
 from backend.api import create_app, initial
-from backend.experiment import baseline
+from backend.experiment import baseline, exact_metrics
 from backend.models import CompletedVisit, Point, Shift, Truck
-from backend.planning import make_plan
+from backend.planning import make_plan, team_solver
 from backend.reference import reference
 from backend.storage import Conflict, Store
 
@@ -43,7 +43,7 @@ class ReferenceAudit(unittest.TestCase):
         for point, amount in zip(shift.points, (.1, .2)):
             point.mass = point.time = amount
         shift.trucks[0].mass_limit = shift.trucks[0].time_limit = .3
-        for solve in (reference, lambda s: baseline(s, "A"), lambda s: baseline(s, "B")):
+        for solve in (reference, team_solver, lambda s: baseline(s, "A"), lambda s: baseline(s, "B")):
             plan = make_plan(shift, solve)
             self.assertEqual(plan["trucks"][0]["planned"], ["A", "B"])
             self.assertEqual((plan["mass"], plan["time"]), (.3, .3))
@@ -100,6 +100,9 @@ class ReferenceAudit(unittest.TestCase):
             if len(trucks) == 1:
                 self.assertEqual(tuple(sorted(ids)), min(ids for score, ids in possibilities if score == best), case)
             make_plan(shift, reference)  # separately enforce assignment feasibility
+            kernel = team_solver(shift)
+            make_plan(shift, lambda _: kernel)
+            self.assertEqual(exact_metrics(shift, kernel), exact_metrics(shift, result), case)
 
     def test_zero_empty_all_done_and_one_truck_overrun(self):
         shift = initial("fleet")

@@ -75,6 +75,8 @@ class CompleteRequest(Model):
     version: Annotated[int, Field(strict=True, ge=0)]
     point_id: ID
     truck_id: ID
+    actual_mass: Positive | None = None
+    actual_time: Positive | None = None
 
 
 class ResetRequest(Model):

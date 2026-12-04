@@ -3,17 +3,19 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
 from backend.api import create_app, initial
 from backend.models import CompletedVisit, Shift
-from backend.planning import make_plan
+from backend.planning import make_plan, team_solver
 from backend.reference import reference
 
 
 class OracleChecks(unittest.TestCase):
+    solver = staticmethod(reference)
     def test_official_single_controls(self):
         for mass, time, ids, urgent, kg, minutes in (
             (50, 35, ["A", "B"], 2, 50, 35), (50, 30, ["A", "D"], 1, 40, 25),
@@ -21,17 +23,17 @@ class OracleChecks(unittest.TestCase):
             with self.subTest(mass=mass, time=time):
                 s = initial()
                 s.trucks[0].mass_limit, s.trucks[0].time_limit = mass, time
-                plan = make_plan(s, reference)
+                plan = make_plan(s, self.solver)
                 self.assertEqual(plan["trucks"][0]["planned"], ids)
                 self.assertEqual((plan["urgent"], plan["mass"], plan["time"]), (urgent, kg, minutes))
 
     def test_fleet_and_breakdown(self):
         s = initial("fleet")
-        self.assertEqual(reference(s), {"M1": ["A"], "M2": ["B", "C"]})
+        self.assertEqual(self.solver(s), {"M1": ["A"], "M2": ["B", "C"]})
         s.completed.append(CompletedVisit(point_id="A", truck_id="M1", mass=30, time=15, fill=90, sequence=1))
         s.trucks[1].time_limit = 25
-        plan = make_plan(s, reference)
-        self.assertEqual(reference(s), {"M1": [], "M2": ["C", "D"]})
+        plan = make_plan(s, self.solver)
+        self.assertEqual(self.solver(s), {"M1": [], "M2": ["C", "D"]})
         self.assertEqual((plan["urgent"], plan["mass"], plan["time"]), (2, 65, 40))
 
     def test_boundary_and_ties(self):
@@ -40,30 +42,35 @@ class OracleChecks(unittest.TestCase):
         for p in s.points:
             p.mass, p.time, p.fill = 10, 10, 85
         s.trucks[0].mass_limit = 10
-        self.assertEqual(reference(s)["M1"], ["A"])
+        self.assertEqual(self.solver(s)["M1"], ["A"])
         s.points[0].fill = 84.99
-        self.assertEqual(reference(s)["M1"], ["B"])
+        self.assertEqual(self.solver(s)["M1"], ["B"])
         s.points[0].fill = 85
         s.points[0].time = 11
-        self.assertEqual(reference(s)["M1"], ["B"])
+        self.assertEqual(self.solver(s)["M1"], ["B"])
         s.points[0].mass = 9
-        self.assertEqual(reference(s)["M1"], ["B"])
+        self.assertEqual(self.solver(s)["M1"], ["B"])
 
     def test_deferred_reasons_and_bad_solver(self):
         s = initial()
-        plan = make_plan(s, reference)
+        plan = make_plan(s, self.solver)
         self.assertEqual(next(p for p in plan["deferred"] if p["point_id"] == "C")["reasons"], {"M1": ["mass", "time"]})
         for output in ({"M1": ["A", "A"]}, {"M1": ["Z"]}, {"M1": ["A", "C"]}, {}):
             with self.assertRaises(ValueError):
                 make_plan(s, lambda _: output)
 
 
+class TeamKernelChecks(OracleChecks):
+    solver = staticmethod(team_solver)
+
+
 class APIChecks(unittest.TestCase):
+    solver = staticmethod(reference)
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.path = Path(self.temp.name) / "test.sqlite3"
         # Explicit QA injection only. Production never uses the oracle.
-        self.client = TestClient(create_app(self.path, solver=reference))
+        self.client = TestClient(create_app(self.path, solver=self.solver))
         self.saved = self.client.post("/api/shift/reset", json={"version": 0}).json()
 
     def tearDown(self):
@@ -88,8 +95,18 @@ class APIChecks(unittest.TestCase):
         row = response.json()["plan"]["trucks"][0]
         self.assertEqual((row["actual_mass"], row["excess_mass"], row["planned"]), (30, 5, []))
         self.assertEqual(response.json()["shift"]["completed"], snapshot)
-        with TestClient(create_app(self.path, solver=reference)) as restarted:
+        with TestClient(create_app(self.path, solver=self.solver)) as restarted:
             self.assertEqual(restarted.get("/api/shift").json(), response.json())
+
+    def test_explicit_actual_costs_are_validated_and_persisted(self):
+        invalid = self.client.post("/api/shift/complete", json={"version":1,"point_id":"A","truck_id":"M1","actual_mass":0})
+        self.assertEqual(invalid.status_code, 422)
+        self.assertEqual(self.client.get("/api/shift").json(), self.saved)
+        response = self.client.post("/api/shift/complete", json={"version":1,"point_id":"A","truck_id":"M1","actual_mass":31,"actual_time":16})
+        self.assertEqual(response.status_code, 200)
+        saved = response.json()
+        self.assertEqual((saved["shift"]["completed"][0]["mass"], saved["shift"]["completed"][0]["time"]), (31,16))
+        self.assertEqual((saved["plan"]["mass"], saved["plan"]["time"]), (41,26))
 
     def test_validation_preserves_state(self):
         for field, value in (("id", " "), ("fill", 101), ("fill", -1),
@@ -138,10 +155,15 @@ class APIChecks(unittest.TestCase):
         self.assertEqual(self.client.get("/api/shift").json(), self.saved)
 
     def test_production_missing_core_is_explicit(self):
-        with TestClient(create_app(Path(self.temp.name) / "production.sqlite3")) as production:
+        with patch("backend.planning.import_module", side_effect=ModuleNotFoundError(name="backend.greenpulse.optimizer")), \
+                TestClient(create_app(Path(self.temp.name) / "production.sqlite3")) as production:
             self.assertEqual(production.get("/api/health").status_code, 200)
             self.assertEqual(production.post("/api/plan", json=initial().model_dump()).status_code, 503)
-            self.assertEqual(production.get("/api/experiments").status_code, 503)
+            self.assertFalse(production.get("/api/health").json()["optimizer_ready"])
+
+
+class RealAPIChecks(APIChecks):
+    solver = staticmethod(team_solver)
 
 
 if __name__ == "__main__":

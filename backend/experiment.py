@@ -6,6 +6,9 @@ Without --prepare, optimizer.py must exist. Times are perf_counter_ns millisecon
 import argparse
 import csv
 import json
+import hashlib
+import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter_ns
 from fractions import Fraction
@@ -18,7 +21,7 @@ from .reference import reference
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def baseline(shift, mode):
+def baseline(shift, mode, single_solver=reference):
     if mode == "B":
         assignments = {t.id: [] for t in shift.trucks}
         remaining = shift.model_copy(deep=True)
@@ -29,7 +32,7 @@ def baseline(shift, mode):
             used = {v.point_id for v in shift.completed}
             single.points = [p for p in single.points if p.id not in used or
                              any(v.point_id == p.id for v in single.completed)]
-            ids = reference(single)[truck.id]
+            ids = single_solver(single)[truck.id]
             assignments[truck.id] = ids
             remaining.points = [p for p in remaining.points if p.id not in ids]
         return assignments
@@ -97,7 +100,7 @@ def controls(prepare):
             plans["C"] = make_plan(shift, team_solver)
         report["single"].append({"shift": shift.model_dump(), "plans": plans})
     shift = next(s for n, s in scenarios() if n == "exact_sequential_loss/initial")
-    plans = {"B": make_plan(shift, lambda s: baseline(s, "B")),
+    plans = {"B": make_plan(shift, lambda s: baseline(s, "B", reference if prepare else team_solver)),
              "reference": make_plan(shift, reference)}
     if not prepare:
         plans["C"] = make_plan(shift, team_solver)
@@ -120,7 +123,7 @@ def run(prepare=False, output=None):
         if prepare:
             continue
         for mode in "ABC":
-            solver = team_solver if mode == "C" else lambda s, m=mode: baseline(s, m)
+            solver = team_solver if mode == "C" else lambda s, m=mode: baseline(s, m, team_solver)
             start = perf_counter_ns()
             assignments = None
             elapsed = None
@@ -157,6 +160,14 @@ def run(prepare=False, output=None):
                            violations=sum(r["violations"] for r in rows if r["mode"] == m),
                            errors=sum(r["errors"] for r in rows if r["mode"] == m)) for m in "ABC"}
         (output / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        source_paths = ["backend/greenpulse/optimizer.py", "backend/planning.py", "backend/experiment.py",
+                        "backend/reference.py", "data/experiment_sets.json"]
+        provenance = dict(run_utc=datetime.now(timezone.utc).isoformat(), python=sys.version,
+                          kernel="backend.greenpulse.optimizer.optimize", kernel_source_commit="df9e8fcd079e452f65e38443626d3cef0119ebba",
+                          timing="perf_counter_ns around solver call; elapsed_ms in milliseconds",
+                          A="ID order, first fitting truck", B="team kernel for second truck then first", C="joint team kernel",
+                          sha256={path:hashlib.sha256((ROOT/path).read_bytes()).hexdigest() for path in source_paths})
+        (output / "provenance.json").write_text(json.dumps(provenance, indent=2), encoding="utf-8")
     return inputs, expected, rows
 
 

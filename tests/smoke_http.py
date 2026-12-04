@@ -37,8 +37,11 @@ def main():
                 assert client.get("/openapi.json").status_code == 200
                 assert client.get("/api/shift").status_code == 404
                 reset = client.post("/api/shift/reset", json={"version": 0})
-                assert reset.status_code == 503, reset.text
-                print("Real HTTP: health/docs/OpenAPI 200; uninitialized shift 404; missing core 503")
+                ready = health.json()["optimizer_ready"]
+                assert reset.status_code == (200 if ready else 503), reset.text
+                if ready:
+                    assert reset.json()["plan"]["mass"] == 50, reset.text
+                print(f"Real HTTP: health/docs/OpenAPI 200; uninitialized shift 404; optimizer_ready={ready}; reset {reset.status_code}")
         finally:
             process.terminate()
             process.wait(timeout=10)

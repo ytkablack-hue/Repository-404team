@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 
 from .models import CompleteRequest, CompletedVisit, ResetRequest, Shift, Truck
-from .planning import OptimizerUnavailable, make_plan, team_solver
+from .planning import OptimizerUnavailable, make_plan, optimizer_status, team_solver
 from .storage import Conflict, Store
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,7 +68,7 @@ def create_app(db_path=None, solver=team_solver):
 
     @app.get("/api/health")
     def health():
-        return {"status": "ok", "optimizer": "not_checked", "contract": "proposed-v1"}
+        return {"status": "ok", **optimizer_status(), "contract": "shift-v1"}
 
     @app.get("/api/shift")
     def get_shift():
@@ -102,7 +102,9 @@ def create_app(db_path=None, solver=team_solver):
             raise Conflict("point_id/truck_id: visit is not assigned in the saved plan")
         point = next(p for p in shift.points if p.id == request.point_id)
         shift.completed.append(CompletedVisit(
-            point_id=point.id, truck_id=request.truck_id, mass=point.mass, time=point.time,
+            point_id=point.id, truck_id=request.truck_id,
+            mass=request.actual_mass if request.actual_mass is not None else point.mass,
+            time=request.actual_time if request.actual_time is not None else point.time,
             fill=point.fill, sequence=max((v.sequence for v in shift.completed), default=0)+1))
         return save(shift)
 

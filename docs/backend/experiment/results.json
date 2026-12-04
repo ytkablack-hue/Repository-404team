@@ -1,0 +1,1774 @@
+[
+  {
+    "scenario": "mass/initial",
+    "mode": "A",
+    "expected": [
+      3,
+      75.0,
+      30.0
+    ],
+    "actual": [
+      3,
+      75.0,
+      30.0
+    ],
+    "expected_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "actual_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 0.1689,
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "mass/initial",
+    "mode": "B",
+    "expected": [
+      3,
+      75.0,
+      30.0
+    ],
+    "actual": [
+      3,
+      75.0,
+      30.0
+    ],
+    "expected_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "actual_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 2.8238,
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "mass/initial",
+    "mode": "C",
+    "expected": [
+      3,
+      75.0,
+      30.0
+    ],
+    "actual": [
+      3,
+      75.0,
+      30.0
+    ],
+    "expected_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "actual_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 2.7867,
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "mass/time_minus_5",
+    "mode": "A",
+    "expected": [
+      3,
+      75.0,
+      30.0
+    ],
+    "actual": [
+      3,
+      75.0,
+      30.0
+    ],
+    "expected_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "actual_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 0.1677,
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "mass/time_minus_5",
+    "mode": "B",
+    "expected": [
+      3,
+      75.0,
+      30.0
+    ],
+    "actual": [
+      3,
+      75.0,
+      30.0
+    ],
+    "expected_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "actual_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 2.7614,
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "mass/time_minus_5",
+    "mode": "C",
+    "expected": [
+      3,
+      75.0,
+      30.0
+    ],
+    "actual": [
+      3,
+      75.0,
+      30.0
+    ],
+    "expected_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "actual_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 2.9366,
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "mass/completed_time_minus_5",
+    "mode": "A",
+    "expected": [
+      3,
+      75.0,
+      30.0
+    ],
+    "actual": [
+      3,
+      75.0,
+      30.0
+    ],
+    "expected_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "actual_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 0.1643,
+    "assignments": {
+      "M1": [],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "mass/completed_time_minus_5",
+    "mode": "B",
+    "expected": [
+      3,
+      75.0,
+      30.0
+    ],
+    "actual": [
+      3,
+      75.0,
+      30.0
+    ],
+    "expected_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "actual_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 1.1265,
+    "assignments": {
+      "M1": [],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "mass/completed_time_minus_5",
+    "mode": "C",
+    "expected": [
+      3,
+      75.0,
+      30.0
+    ],
+    "actual": [
+      3,
+      75.0,
+      30.0
+    ],
+    "expected_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "actual_exact": [
+      3,
+      "75",
+      "30"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 0.9157,
+    "assignments": {
+      "M1": [],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "time/initial",
+    "mode": "A",
+    "expected": [
+      3,
+      60.0,
+      50.0
+    ],
+    "actual": [
+      3,
+      40.0,
+      45.0
+    ],
+    "expected_exact": [
+      3,
+      "60",
+      "50"
+    ],
+    "actual_exact": [
+      3,
+      "40",
+      "45"
+    ],
+    "optimal": false,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 0.195,
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "time/initial",
+    "mode": "B",
+    "expected": [
+      3,
+      60.0,
+      50.0
+    ],
+    "actual": [
+      3,
+      40.0,
+      40.0
+    ],
+    "expected_exact": [
+      3,
+      "60",
+      "50"
+    ],
+    "actual_exact": [
+      3,
+      "40",
+      "40"
+    ],
+    "optimal": false,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 2.8054,
+    "assignments": {
+      "M1": [
+        "E"
+      ],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "time/initial",
+    "mode": "C",
+    "expected": [
+      3,
+      60.0,
+      50.0
+    ],
+    "actual": [
+      3,
+      60.0,
+      50.0
+    ],
+    "expected_exact": [
+      3,
+      "60",
+      "50"
+    ],
+    "actual_exact": [
+      3,
+      "60",
+      "50"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 2.9836,
+    "assignments": {
+      "M1": [
+        "C",
+        "D"
+      ],
+      "M2": [
+        "B",
+        "E"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "time/time_minus_5",
+    "mode": "A",
+    "expected": [
+      3,
+      40.0,
+      40.0
+    ],
+    "actual": [
+      3,
+      40.0,
+      45.0
+    ],
+    "expected_exact": [
+      3,
+      "40",
+      "40"
+    ],
+    "actual_exact": [
+      3,
+      "40",
+      "45"
+    ],
+    "optimal": false,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 0.1857,
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "time/time_minus_5",
+    "mode": "B",
+    "expected": [
+      3,
+      40.0,
+      40.0
+    ],
+    "actual": [
+      3,
+      40.0,
+      40.0
+    ],
+    "expected_exact": [
+      3,
+      "40",
+      "40"
+    ],
+    "actual_exact": [
+      3,
+      "40",
+      "40"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 2.699,
+    "assignments": {
+      "M1": [
+        "E"
+      ],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "time/time_minus_5",
+    "mode": "C",
+    "expected": [
+      3,
+      40.0,
+      40.0
+    ],
+    "actual": [
+      3,
+      40.0,
+      40.0
+    ],
+    "expected_exact": [
+      3,
+      "40",
+      "40"
+    ],
+    "actual_exact": [
+      3,
+      "40",
+      "40"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 3.2324,
+    "assignments": {
+      "M1": [
+        "E"
+      ],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "time/completed_time_minus_5",
+    "mode": "A",
+    "expected": [
+      2,
+      50.0,
+      35.0
+    ],
+    "actual": [
+      2,
+      45.0,
+      40.0
+    ],
+    "expected_exact": [
+      2,
+      "50",
+      "35"
+    ],
+    "actual_exact": [
+      2,
+      "45",
+      "40"
+    ],
+    "optimal": false,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 0.2037,
+    "assignments": {
+      "M1": [
+        "D"
+      ],
+      "M2": [
+        "A"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "time/completed_time_minus_5",
+    "mode": "B",
+    "expected": [
+      2,
+      50.0,
+      35.0
+    ],
+    "actual": [
+      2,
+      50.0,
+      35.0
+    ],
+    "expected_exact": [
+      2,
+      "50",
+      "35"
+    ],
+    "actual_exact": [
+      2,
+      "50",
+      "35"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 1.1084,
+    "assignments": {
+      "M1": [],
+      "M2": [
+        "B",
+        "D"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "time/completed_time_minus_5",
+    "mode": "C",
+    "expected": [
+      2,
+      50.0,
+      35.0
+    ],
+    "actual": [
+      2,
+      50.0,
+      35.0
+    ],
+    "expected_exact": [
+      2,
+      "50",
+      "35"
+    ],
+    "actual_exact": [
+      2,
+      "50",
+      "35"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 0.9527,
+    "assignments": {
+      "M1": [
+        "D"
+      ],
+      "M2": [
+        "B"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "exact_sequential_loss/initial",
+    "mode": "A",
+    "expected": [
+      3,
+      16.0,
+      16.0
+    ],
+    "actual": [
+      2,
+      10.0,
+      10.0
+    ],
+    "expected_exact": [
+      3,
+      "16",
+      "16"
+    ],
+    "actual_exact": [
+      2,
+      "10",
+      "10"
+    ],
+    "optimal": false,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 0.1568,
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "B"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "exact_sequential_loss/initial",
+    "mode": "B",
+    "expected": [
+      3,
+      16.0,
+      16.0
+    ],
+    "actual": [
+      3,
+      15.0,
+      15.0
+    ],
+    "expected_exact": [
+      3,
+      "16",
+      "16"
+    ],
+    "actual_exact": [
+      3,
+      "15",
+      "15"
+    ],
+    "optimal": false,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 2.6289,
+    "assignments": {
+      "M1": [
+        "C"
+      ],
+      "M2": [
+        "A",
+        "B"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "exact_sequential_loss/initial",
+    "mode": "C",
+    "expected": [
+      3,
+      16.0,
+      16.0
+    ],
+    "actual": [
+      3,
+      16.0,
+      16.0
+    ],
+    "expected_exact": [
+      3,
+      "16",
+      "16"
+    ],
+    "actual_exact": [
+      3,
+      "16",
+      "16"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 2.7446,
+    "assignments": {
+      "M1": [
+        "B"
+      ],
+      "M2": [
+        "C",
+        "D"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "exact_sequential_loss/time_minus_5",
+    "mode": "A",
+    "expected": [
+      2,
+      11.0,
+      11.0
+    ],
+    "actual": [
+      2,
+      9.0,
+      9.0
+    ],
+    "expected_exact": [
+      2,
+      "11",
+      "11"
+    ],
+    "actual_exact": [
+      2,
+      "9",
+      "9"
+    ],
+    "optimal": false,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 0.1703,
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "exact_sequential_loss/time_minus_5",
+    "mode": "B",
+    "expected": [
+      2,
+      11.0,
+      11.0
+    ],
+    "actual": [
+      2,
+      11.0,
+      11.0
+    ],
+    "expected_exact": [
+      2,
+      "11",
+      "11"
+    ],
+    "actual_exact": [
+      2,
+      "11",
+      "11"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 3.3374,
+    "assignments": {
+      "M1": [
+        "B"
+      ],
+      "M2": [
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "exact_sequential_loss/time_minus_5",
+    "mode": "C",
+    "expected": [
+      2,
+      11.0,
+      11.0
+    ],
+    "actual": [
+      2,
+      11.0,
+      11.0
+    ],
+    "expected_exact": [
+      2,
+      "11",
+      "11"
+    ],
+    "actual_exact": [
+      2,
+      "11",
+      "11"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 2.5123,
+    "assignments": {
+      "M1": [
+        "B"
+      ],
+      "M2": [
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "exact_sequential_loss/completed_time_minus_5",
+    "mode": "A",
+    "expected": [
+      2,
+      11.0,
+      11.0
+    ],
+    "actual": [
+      2,
+      10.0,
+      10.0
+    ],
+    "expected_exact": [
+      2,
+      "11",
+      "11"
+    ],
+    "actual_exact": [
+      2,
+      "10",
+      "10"
+    ],
+    "optimal": false,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 0.2138,
+    "assignments": {
+      "M1": [],
+      "M2": [
+        "A"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "exact_sequential_loss/completed_time_minus_5",
+    "mode": "B",
+    "expected": [
+      2,
+      11.0,
+      11.0
+    ],
+    "actual": [
+      2,
+      11.0,
+      11.0
+    ],
+    "expected_exact": [
+      2,
+      "11",
+      "11"
+    ],
+    "actual_exact": [
+      2,
+      "11",
+      "11"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 1.1959,
+    "assignments": {
+      "M1": [],
+      "M2": [
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "exact_sequential_loss/completed_time_minus_5",
+    "mode": "C",
+    "expected": [
+      2,
+      11.0,
+      11.0
+    ],
+    "actual": [
+      2,
+      11.0,
+      11.0
+    ],
+    "expected_exact": [
+      2,
+      "11",
+      "11"
+    ],
+    "actual_exact": [
+      2,
+      "11",
+      "11"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 0.8971,
+    "assignments": {
+      "M1": [],
+      "M2": [
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "unavailable/initial",
+    "mode": "A",
+    "expected": [
+      3,
+      75.0,
+      50.0
+    ],
+    "actual": [
+      3,
+      75.0,
+      50.0
+    ],
+    "expected_exact": [
+      3,
+      "75",
+      "50"
+    ],
+    "actual_exact": [
+      3,
+      "75",
+      "50"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 0.1556,
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "unavailable/initial",
+    "mode": "B",
+    "expected": [
+      3,
+      75.0,
+      50.0
+    ],
+    "actual": [
+      3,
+      75.0,
+      50.0
+    ],
+    "expected_exact": [
+      3,
+      "75",
+      "50"
+    ],
+    "actual_exact": [
+      3,
+      "75",
+      "50"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 2.6043,
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "unavailable/initial",
+    "mode": "C",
+    "expected": [
+      3,
+      75.0,
+      50.0
+    ],
+    "actual": [
+      3,
+      75.0,
+      50.0
+    ],
+    "expected_exact": [
+      3,
+      "75",
+      "50"
+    ],
+    "actual_exact": [
+      3,
+      "75",
+      "50"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 3.0115,
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "unavailable/time_minus_5",
+    "mode": "A",
+    "expected": [
+      2,
+      65.0,
+      40.0
+    ],
+    "actual": [
+      2,
+      60.0,
+      45.0
+    ],
+    "expected_exact": [
+      2,
+      "65",
+      "40"
+    ],
+    "actual_exact": [
+      2,
+      "60",
+      "45"
+    ],
+    "optimal": false,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 0.1604,
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "B",
+        "D"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "unavailable/time_minus_5",
+    "mode": "B",
+    "expected": [
+      2,
+      65.0,
+      40.0
+    ],
+    "actual": [
+      2,
+      65.0,
+      40.0
+    ],
+    "expected_exact": [
+      2,
+      "65",
+      "40"
+    ],
+    "actual_exact": [
+      2,
+      "65",
+      "40"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 2.8277,
+    "assignments": {
+      "M1": [
+        "C"
+      ],
+      "M2": [
+        "A",
+        "D"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "unavailable/time_minus_5",
+    "mode": "C",
+    "expected": [
+      2,
+      65.0,
+      40.0
+    ],
+    "actual": [
+      2,
+      65.0,
+      40.0
+    ],
+    "expected_exact": [
+      2,
+      "65",
+      "40"
+    ],
+    "actual_exact": [
+      2,
+      "65",
+      "40"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 2.6006,
+    "assignments": {
+      "M1": [
+        "C"
+      ],
+      "M2": [
+        "A",
+        "D"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "unavailable/completed_time_minus_5",
+    "mode": "A",
+    "expected": [
+      2,
+      65.0,
+      40.0
+    ],
+    "actual": [
+      2,
+      60.0,
+      45.0
+    ],
+    "expected_exact": [
+      2,
+      "65",
+      "40"
+    ],
+    "actual_exact": [
+      2,
+      "60",
+      "45"
+    ],
+    "optimal": false,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 0.1681,
+    "assignments": {
+      "M1": [],
+      "M2": [
+        "B",
+        "D"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "unavailable/completed_time_minus_5",
+    "mode": "B",
+    "expected": [
+      2,
+      65.0,
+      40.0
+    ],
+    "actual": [
+      2,
+      65.0,
+      40.0
+    ],
+    "expected_exact": [
+      2,
+      "65",
+      "40"
+    ],
+    "actual_exact": [
+      2,
+      "65",
+      "40"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 1.0798,
+    "assignments": {
+      "M1": [],
+      "M2": [
+        "C",
+        "D"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "scenario": "unavailable/completed_time_minus_5",
+    "mode": "C",
+    "expected": [
+      2,
+      65.0,
+      40.0
+    ],
+    "actual": [
+      2,
+      65.0,
+      40.0
+    ],
+    "expected_exact": [
+      2,
+      "65",
+      "40"
+    ],
+    "actual_exact": [
+      2,
+      "65",
+      "40"
+    ],
+    "optimal": true,
+    "violations": 0,
+    "errors": 0,
+    "elapsed_ms": 0.8972,
+    "assignments": {
+      "M1": [],
+      "M2": [
+        "C",
+        "D"
+      ]
+    },
+    "error": "",
+    "actual_excess": [
+      [
+        "M1",
+        0.0,
+        0.0
+      ],
+      [
+        "M2",
+        0.0,
+        0.0
+      ]
+    ]
+  }
+]

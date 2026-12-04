@@ -1,0 +1,54 @@
+{
+  "points": [
+    {
+      "id": "A",
+      "name": "Корпус 1",
+      "material": "Бумага",
+      "fill": 90.0,
+      "mass": 30.0,
+      "time": 15.0
+    },
+    {
+      "id": "B",
+      "name": "Столовая",
+      "material": "Пластик",
+      "fill": 95.0,
+      "mass": 20.0,
+      "time": 20.0
+    },
+    {
+      "id": "C",
+      "name": "Общежитие",
+      "material": "Стекло",
+      "fill": 88.0,
+      "mass": 25.0,
+      "time": 15.0
+    },
+    {
+      "id": "D",
+      "name": "Корпус 2",
+      "material": "Бумага",
+      "fill": 60.0,
+      "mass": 10.0,
+      "time": 10.0
+    }
+  ],
+  "trucks": [
+    {
+      "id": "M1",
+      "mass_limit": 25,
+      "time_limit": 30.0
+    }
+  ],
+  "completed": [
+    {
+      "point_id": "A",
+      "truck_id": "M1",
+      "mass": 30.0,
+      "time": 15.0,
+      "fill": 90.0,
+      "sequence": 1
+    }
+  ],
+  "version": 3
+}

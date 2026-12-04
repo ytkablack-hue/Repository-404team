@@ -1,0 +1,17 @@
+{
+  "A": {
+    "optimal": 4,
+    "violations": 0,
+    "errors": 0
+  },
+  "B": {
+    "optimal": 10,
+    "violations": 0,
+    "errors": 0
+  },
+  "C": {
+    "optimal": 12,
+    "violations": 0,
+    "errors": 0
+  }
+}

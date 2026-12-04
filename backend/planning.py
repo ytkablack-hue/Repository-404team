@@ -1,7 +1,4 @@
-"""Proposed optimizer contract: solve(shift_dict) -> {truck_id: [point_id]}.
-
-The production implementation must be supplied by participant 1 in optimizer.py.
-"""
+"""Adapter to the unchanged team kernel from origin/main df9e8fc."""
 from importlib import import_module
 from fractions import Fraction
 
@@ -14,12 +11,44 @@ class OptimizerUnavailable(Exception):
 
 def team_solver(shift: Shift):
     try:
-        module = import_module("optimizer")
+        module = import_module("backend.greenpulse.optimizer")
     except ModuleNotFoundError as exc:
-        if exc.name != "optimizer":
+        if exc.name not in {"backend.greenpulse", "backend.greenpulse.optimizer"}:
             raise
-        raise OptimizerUnavailable("optimizer.py from participant 1 is not integrated") from exc
-    return module.solve(shift.model_dump())
+        raise OptimizerUnavailable("Team kernel backend.greenpulse.optimizer is not installed") from exc
+    if not callable(getattr(module, "optimize", None)):
+        raise ValueError("Team kernel must export callable optimize(points, vehicles)")
+    done = {v.point_id for v in shift.completed}
+    # Reverse ID order makes the kernel's first equal optimum satisfy the
+    # single-truck alphabetical tie-break (positive loads exclude prefix ties).
+    points = [module.Point(p.id, p.name, p.material, p.fill,
+                           Fraction(str(p.mass)), Fraction(str(p.time)))
+              for p in sorted(shift.points, key=lambda p: p.id, reverse=True) if p.id not in done]
+    vehicles = []
+    for truck in shift.trucks:
+        history = [v for v in shift.completed if v.truck_id == truck.id]
+        mass = Fraction(str(truck.mass_limit)) - sum(Fraction(str(v.mass)) for v in history)
+        time = Fraction(str(truck.time_limit)) - sum(Fraction(str(v.time)) for v in history)
+        vehicles.append(module.Vehicle(truck.id, max(0, mass), max(0, time), mass >= 0 and time >= 0))
+    if len(vehicles) == 1:
+        unused = "__disabled__"
+        while unused == vehicles[0].id:
+            unused += "_"
+        vehicles.append(module.Vehicle(unused, 0, 0, False))
+    result = module.optimize(points, vehicles)
+    return {t.id: sorted(result.assignments[t.id]) for t in shift.trucks}
+
+
+def optimizer_status():
+    try:
+        module = import_module("backend.greenpulse.optimizer")
+        if not callable(getattr(module, "optimize", None)):
+            return {"optimizer": "invalid", "optimizer_ready": False}
+    except ModuleNotFoundError:
+        return {"optimizer": "missing", "optimizer_ready": False}
+    except Exception:
+        return {"optimizer": "invalid", "optimizer_ready": False}
+    return {"optimizer": "greenpulse.optimize", "optimizer_ready": True}
 
 
 def make_plan(shift: Shift, solver=team_solver):

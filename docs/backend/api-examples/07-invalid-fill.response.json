@@ -1,0 +1,14 @@
+{
+  "detail": [
+    {
+      "loc": [
+        "body",
+        "points",
+        0,
+        "fill"
+      ],
+      "msg": "Input should be less than or equal to 100",
+      "type": "less_than_equal"
+    }
+  ]
+}

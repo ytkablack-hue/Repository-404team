@@ -1,0 +1,6 @@
+{
+  "status": "ok",
+  "optimizer": "greenpulse.optimize",
+  "optimizer_ready": true,
+  "contract": "shift-v1"
+}
