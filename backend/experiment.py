@@ -47,13 +47,15 @@ def baseline(shift, mode):
     return assignments
 
 
-def scenarios():
+def scenarios(initial_solver=reference):
     sources = json.loads((ROOT / "data/experiment_sets.json").read_text(encoding="utf-8"))
     for source in sources:
         shift = Shift.model_validate(source["shift"])
-        optimal = reference(shift)
-        first = next((truck, point) for truck in shift.trucks for point in shift.points
-                     if point.id in optimal[truck.id])
+        optimal = initial_solver(shift.model_copy(deep=True))
+        make_plan(shift, lambda _: optimal)
+        truck, point_id = next((truck, optimal[truck.id][0]) for truck in shift.trucks
+                               if optimal[truck.id])
+        first = truck, next(p for p in shift.points if p.id == point_id)
         for state in ("initial", "time_minus_5", "completed_time_minus_5"):
             current = shift.model_copy(deep=True)
             if state != "initial":
@@ -69,11 +71,34 @@ def metrics(plan):
     return [plan["urgent"], plan["mass"], plan["time"]]
 
 
+def controls(prepare):
+    report = {"status": "reference_preparation" if prepare else "measured_with_team_C",
+              "single": [], "sequential_loss": {}}
+    for limit in (45, 50):
+        shift = initial()
+        shift.trucks[0].mass_limit = limit
+        plans = {"A": make_plan(shift, lambda s: baseline(s, "A")),
+                 "reference": make_plan(shift, reference)}
+        if not prepare:
+            plans["C"] = make_plan(shift, team_solver)
+        report["single"].append({"shift": shift.model_dump(), "plans": plans})
+    shift = next(s for n, s in scenarios() if n == "exact_sequential_loss/initial")
+    plans = {"B": make_plan(shift, lambda s: baseline(s, "B")),
+             "reference": make_plan(shift, reference)}
+    if not prepare:
+        plans["C"] = make_plan(shift, team_solver)
+    report["sequential_loss"] = {"shift": shift.model_dump(), "plans": plans,
+        "explanation": "B assigns A+B to M2, leaving C for M1 (15 kg). "
+                       "The independent optimum assigns B to M1 and C+D to M2 (16 kg). "
+                       "Both serve three urgent points; the difference is 1 kg."}
+    return report
+
+
 def run(prepare=False, output=None):
     output = Path(output or ROOT / "docs/backend/experiment")
     output.mkdir(parents=True, exist_ok=True)
     inputs, expected, rows = [], [], []
-    for name, shift in scenarios():
+    for name, shift in scenarios(reference if prepare else team_solver):
         truth = make_plan(shift, reference)
         inputs.append(dict(scenario=name, shift=shift.model_dump()))
         expected.append(dict(scenario=name, assignments=reference(shift), metrics=metrics(truth)))
@@ -82,7 +107,7 @@ def run(prepare=False, output=None):
         for mode in "ABC":
             solver = team_solver if mode == "C" else lambda s, m=mode: baseline(s, m)
             start = perf_counter_ns()
-            assignments = solver(shift)
+            assignments = solver(shift.model_copy(deep=True))
             elapsed = (perf_counter_ns()-start)/1_000_000
             try:
                 plan = make_plan(shift, lambda _: assignments)
@@ -97,6 +122,9 @@ def run(prepare=False, output=None):
                                  [r["truck_id"], r["excess_mass"], r["excess_time"]] for r in plan["trucks"]]))
     for filename, content in (("inputs.json", inputs), ("reference.json", expected)):
         (output / filename).write_text(json.dumps(content, ensure_ascii=False, indent=2), encoding="utf-8")
+    control_report = controls(prepare)
+    filename = "controls-reference.json" if prepare else "controls-results.json"
+    (output / filename).write_text(json.dumps(control_report, ensure_ascii=False, indent=2), encoding="utf-8")
     if not prepare:
         (output / "results.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
         with (output / "results.csv").open("w", encoding="utf-8", newline="") as target:

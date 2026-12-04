@@ -1,0 +1,796 @@
+{
+  "status": "reference_preparation",
+  "single": [
+    {
+      "shift": {
+        "points": [
+          {
+            "id": "A",
+            "name": "Корпус 1",
+            "material": "Бумага",
+            "fill": 90.0,
+            "mass": 30.0,
+            "time": 15.0
+          },
+          {
+            "id": "B",
+            "name": "Столовая",
+            "material": "Пластик",
+            "fill": 95.0,
+            "mass": 20.0,
+            "time": 20.0
+          },
+          {
+            "id": "C",
+            "name": "Общежитие",
+            "material": "Стекло",
+            "fill": 88.0,
+            "mass": 25.0,
+            "time": 15.0
+          },
+          {
+            "id": "D",
+            "name": "Корпус 2",
+            "material": "Бумага",
+            "fill": 60.0,
+            "mass": 10.0,
+            "time": 10.0
+          }
+        ],
+        "trucks": [
+          {
+            "id": "M1",
+            "mass_limit": 45,
+            "time_limit": 35.0
+          }
+        ],
+        "completed": [],
+        "version": 0
+      },
+      "plans": {
+        "A": {
+          "trucks": [
+            {
+              "truck_id": "M1",
+              "planned": [
+                "A",
+                "D"
+              ],
+              "completed": [],
+              "actual_mass": 0,
+              "actual_time": 0,
+              "mass": 40.0,
+              "time": 25.0,
+              "remaining_mass": 5.0,
+              "remaining_time": 10.0,
+              "excess_mass": 0,
+              "excess_time": 0
+            }
+          ],
+          "deferred": [
+            {
+              "point_id": "B",
+              "urgent": true,
+              "reasons": {
+                "M1": [
+                  "mass",
+                  "time"
+                ]
+              },
+              "scope": "addition_to_current_plan"
+            },
+            {
+              "point_id": "C",
+              "urgent": true,
+              "reasons": {
+                "M1": [
+                  "mass",
+                  "time"
+                ]
+              },
+              "scope": "addition_to_current_plan"
+            }
+          ],
+          "inputs": {
+            "points": [
+              {
+                "id": "A",
+                "name": "Корпус 1",
+                "material": "Бумага",
+                "fill": 90.0,
+                "mass": 30.0,
+                "time": 15.0
+              },
+              {
+                "id": "B",
+                "name": "Столовая",
+                "material": "Пластик",
+                "fill": 95.0,
+                "mass": 20.0,
+                "time": 20.0
+              },
+              {
+                "id": "C",
+                "name": "Общежитие",
+                "material": "Стекло",
+                "fill": 88.0,
+                "mass": 25.0,
+                "time": 15.0
+              },
+              {
+                "id": "D",
+                "name": "Корпус 2",
+                "material": "Бумага",
+                "fill": 60.0,
+                "mass": 10.0,
+                "time": 10.0
+              }
+            ],
+            "trucks": [
+              {
+                "id": "M1",
+                "mass_limit": 45,
+                "time_limit": 35.0
+              }
+            ],
+            "completed": [],
+            "version": 0
+          },
+          "urgent": 1,
+          "mass": 40.0,
+          "time": 25.0,
+          "explanation": "Urgent count, mass, then minimum time; completed visits retained"
+        },
+        "reference": {
+          "trucks": [
+            {
+              "truck_id": "M1",
+              "planned": [
+                "B",
+                "C"
+              ],
+              "completed": [],
+              "actual_mass": 0,
+              "actual_time": 0,
+              "mass": 45.0,
+              "time": 35.0,
+              "remaining_mass": 0,
+              "remaining_time": 0,
+              "excess_mass": 0,
+              "excess_time": 0
+            }
+          ],
+          "deferred": [
+            {
+              "point_id": "A",
+              "urgent": true,
+              "reasons": {
+                "M1": [
+                  "mass",
+                  "time"
+                ]
+              },
+              "scope": "addition_to_current_plan"
+            },
+            {
+              "point_id": "D",
+              "urgent": false,
+              "reasons": {
+                "M1": [
+                  "mass",
+                  "time"
+                ]
+              },
+              "scope": "addition_to_current_plan"
+            }
+          ],
+          "inputs": {
+            "points": [
+              {
+                "id": "A",
+                "name": "Корпус 1",
+                "material": "Бумага",
+                "fill": 90.0,
+                "mass": 30.0,
+                "time": 15.0
+              },
+              {
+                "id": "B",
+                "name": "Столовая",
+                "material": "Пластик",
+                "fill": 95.0,
+                "mass": 20.0,
+                "time": 20.0
+              },
+              {
+                "id": "C",
+                "name": "Общежитие",
+                "material": "Стекло",
+                "fill": 88.0,
+                "mass": 25.0,
+                "time": 15.0
+              },
+              {
+                "id": "D",
+                "name": "Корпус 2",
+                "material": "Бумага",
+                "fill": 60.0,
+                "mass": 10.0,
+                "time": 10.0
+              }
+            ],
+            "trucks": [
+              {
+                "id": "M1",
+                "mass_limit": 45,
+                "time_limit": 35.0
+              }
+            ],
+            "completed": [],
+            "version": 0
+          },
+          "urgent": 2,
+          "mass": 45.0,
+          "time": 35.0,
+          "explanation": "Urgent count, mass, then minimum time; completed visits retained"
+        }
+      }
+    },
+    {
+      "shift": {
+        "points": [
+          {
+            "id": "A",
+            "name": "Корпус 1",
+            "material": "Бумага",
+            "fill": 90.0,
+            "mass": 30.0,
+            "time": 15.0
+          },
+          {
+            "id": "B",
+            "name": "Столовая",
+            "material": "Пластик",
+            "fill": 95.0,
+            "mass": 20.0,
+            "time": 20.0
+          },
+          {
+            "id": "C",
+            "name": "Общежитие",
+            "material": "Стекло",
+            "fill": 88.0,
+            "mass": 25.0,
+            "time": 15.0
+          },
+          {
+            "id": "D",
+            "name": "Корпус 2",
+            "material": "Бумага",
+            "fill": 60.0,
+            "mass": 10.0,
+            "time": 10.0
+          }
+        ],
+        "trucks": [
+          {
+            "id": "M1",
+            "mass_limit": 50,
+            "time_limit": 35.0
+          }
+        ],
+        "completed": [],
+        "version": 0
+      },
+      "plans": {
+        "A": {
+          "trucks": [
+            {
+              "truck_id": "M1",
+              "planned": [
+                "A",
+                "B"
+              ],
+              "completed": [],
+              "actual_mass": 0,
+              "actual_time": 0,
+              "mass": 50.0,
+              "time": 35.0,
+              "remaining_mass": 0,
+              "remaining_time": 0,
+              "excess_mass": 0,
+              "excess_time": 0
+            }
+          ],
+          "deferred": [
+            {
+              "point_id": "C",
+              "urgent": true,
+              "reasons": {
+                "M1": [
+                  "mass",
+                  "time"
+                ]
+              },
+              "scope": "addition_to_current_plan"
+            },
+            {
+              "point_id": "D",
+              "urgent": false,
+              "reasons": {
+                "M1": [
+                  "mass",
+                  "time"
+                ]
+              },
+              "scope": "addition_to_current_plan"
+            }
+          ],
+          "inputs": {
+            "points": [
+              {
+                "id": "A",
+                "name": "Корпус 1",
+                "material": "Бумага",
+                "fill": 90.0,
+                "mass": 30.0,
+                "time": 15.0
+              },
+              {
+                "id": "B",
+                "name": "Столовая",
+                "material": "Пластик",
+                "fill": 95.0,
+                "mass": 20.0,
+                "time": 20.0
+              },
+              {
+                "id": "C",
+                "name": "Общежитие",
+                "material": "Стекло",
+                "fill": 88.0,
+                "mass": 25.0,
+                "time": 15.0
+              },
+              {
+                "id": "D",
+                "name": "Корпус 2",
+                "material": "Бумага",
+                "fill": 60.0,
+                "mass": 10.0,
+                "time": 10.0
+              }
+            ],
+            "trucks": [
+              {
+                "id": "M1",
+                "mass_limit": 50,
+                "time_limit": 35.0
+              }
+            ],
+            "completed": [],
+            "version": 0
+          },
+          "urgent": 2,
+          "mass": 50.0,
+          "time": 35.0,
+          "explanation": "Urgent count, mass, then minimum time; completed visits retained"
+        },
+        "reference": {
+          "trucks": [
+            {
+              "truck_id": "M1",
+              "planned": [
+                "A",
+                "B"
+              ],
+              "completed": [],
+              "actual_mass": 0,
+              "actual_time": 0,
+              "mass": 50.0,
+              "time": 35.0,
+              "remaining_mass": 0,
+              "remaining_time": 0,
+              "excess_mass": 0,
+              "excess_time": 0
+            }
+          ],
+          "deferred": [
+            {
+              "point_id": "C",
+              "urgent": true,
+              "reasons": {
+                "M1": [
+                  "mass",
+                  "time"
+                ]
+              },
+              "scope": "addition_to_current_plan"
+            },
+            {
+              "point_id": "D",
+              "urgent": false,
+              "reasons": {
+                "M1": [
+                  "mass",
+                  "time"
+                ]
+              },
+              "scope": "addition_to_current_plan"
+            }
+          ],
+          "inputs": {
+            "points": [
+              {
+                "id": "A",
+                "name": "Корпус 1",
+                "material": "Бумага",
+                "fill": 90.0,
+                "mass": 30.0,
+                "time": 15.0
+              },
+              {
+                "id": "B",
+                "name": "Столовая",
+                "material": "Пластик",
+                "fill": 95.0,
+                "mass": 20.0,
+                "time": 20.0
+              },
+              {
+                "id": "C",
+                "name": "Общежитие",
+                "material": "Стекло",
+                "fill": 88.0,
+                "mass": 25.0,
+                "time": 15.0
+              },
+              {
+                "id": "D",
+                "name": "Корпус 2",
+                "material": "Бумага",
+                "fill": 60.0,
+                "mass": 10.0,
+                "time": 10.0
+              }
+            ],
+            "trucks": [
+              {
+                "id": "M1",
+                "mass_limit": 50,
+                "time_limit": 35.0
+              }
+            ],
+            "completed": [],
+            "version": 0
+          },
+          "urgent": 2,
+          "mass": 50.0,
+          "time": 35.0,
+          "explanation": "Urgent count, mass, then minimum time; completed visits retained"
+        }
+      }
+    }
+  ],
+  "sequential_loss": {
+    "shift": {
+      "points": [
+        {
+          "id": "A",
+          "name": "A",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 4.0,
+          "time": 4.0
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 6.0,
+          "time": 6.0
+        },
+        {
+          "id": "C",
+          "name": "C",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 5.0,
+          "time": 5.0
+        },
+        {
+          "id": "D",
+          "name": "D",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 5.0,
+          "time": 5.0
+        },
+        {
+          "id": "E",
+          "name": "E",
+          "material": "paper",
+          "fill": 60.0,
+          "mass": 30.0,
+          "time": 30.0
+        }
+      ],
+      "trucks": [
+        {
+          "id": "M1",
+          "mass_limit": 6.0,
+          "time_limit": 6.0
+        },
+        {
+          "id": "M2",
+          "mass_limit": 10.0,
+          "time_limit": 10.0
+        }
+      ],
+      "completed": [],
+      "version": 0
+    },
+    "plans": {
+      "B": {
+        "trucks": [
+          {
+            "truck_id": "M1",
+            "planned": [
+              "C"
+            ],
+            "completed": [],
+            "actual_mass": 0,
+            "actual_time": 0,
+            "mass": 5.0,
+            "time": 5.0,
+            "remaining_mass": 1.0,
+            "remaining_time": 1.0,
+            "excess_mass": 0,
+            "excess_time": 0
+          },
+          {
+            "truck_id": "M2",
+            "planned": [
+              "A",
+              "B"
+            ],
+            "completed": [],
+            "actual_mass": 0,
+            "actual_time": 0,
+            "mass": 10.0,
+            "time": 10.0,
+            "remaining_mass": 0,
+            "remaining_time": 0,
+            "excess_mass": 0,
+            "excess_time": 0
+          }
+        ],
+        "deferred": [
+          {
+            "point_id": "D",
+            "urgent": true,
+            "reasons": {
+              "M1": [
+                "mass",
+                "time"
+              ],
+              "M2": [
+                "mass",
+                "time"
+              ]
+            },
+            "scope": "addition_to_current_plan"
+          },
+          {
+            "point_id": "E",
+            "urgent": false,
+            "reasons": {
+              "M1": [
+                "mass",
+                "time"
+              ],
+              "M2": [
+                "mass",
+                "time"
+              ]
+            },
+            "scope": "addition_to_current_plan"
+          }
+        ],
+        "inputs": {
+          "points": [
+            {
+              "id": "A",
+              "name": "A",
+              "material": "paper",
+              "fill": 90.0,
+              "mass": 4.0,
+              "time": 4.0
+            },
+            {
+              "id": "B",
+              "name": "B",
+              "material": "paper",
+              "fill": 90.0,
+              "mass": 6.0,
+              "time": 6.0
+            },
+            {
+              "id": "C",
+              "name": "C",
+              "material": "paper",
+              "fill": 90.0,
+              "mass": 5.0,
+              "time": 5.0
+            },
+            {
+              "id": "D",
+              "name": "D",
+              "material": "paper",
+              "fill": 90.0,
+              "mass": 5.0,
+              "time": 5.0
+            },
+            {
+              "id": "E",
+              "name": "E",
+              "material": "paper",
+              "fill": 60.0,
+              "mass": 30.0,
+              "time": 30.0
+            }
+          ],
+          "trucks": [
+            {
+              "id": "M1",
+              "mass_limit": 6.0,
+              "time_limit": 6.0
+            },
+            {
+              "id": "M2",
+              "mass_limit": 10.0,
+              "time_limit": 10.0
+            }
+          ],
+          "completed": [],
+          "version": 0
+        },
+        "urgent": 3,
+        "mass": 15.0,
+        "time": 15.0,
+        "explanation": "Urgent count, mass, then minimum time; completed visits retained"
+      },
+      "reference": {
+        "trucks": [
+          {
+            "truck_id": "M1",
+            "planned": [
+              "B"
+            ],
+            "completed": [],
+            "actual_mass": 0,
+            "actual_time": 0,
+            "mass": 6.0,
+            "time": 6.0,
+            "remaining_mass": 0,
+            "remaining_time": 0,
+            "excess_mass": 0,
+            "excess_time": 0
+          },
+          {
+            "truck_id": "M2",
+            "planned": [
+              "C",
+              "D"
+            ],
+            "completed": [],
+            "actual_mass": 0,
+            "actual_time": 0,
+            "mass": 10.0,
+            "time": 10.0,
+            "remaining_mass": 0,
+            "remaining_time": 0,
+            "excess_mass": 0,
+            "excess_time": 0
+          }
+        ],
+        "deferred": [
+          {
+            "point_id": "A",
+            "urgent": true,
+            "reasons": {
+              "M1": [
+                "mass",
+                "time"
+              ],
+              "M2": [
+                "mass",
+                "time"
+              ]
+            },
+            "scope": "addition_to_current_plan"
+          },
+          {
+            "point_id": "E",
+            "urgent": false,
+            "reasons": {
+              "M1": [
+                "mass",
+                "time"
+              ],
+              "M2": [
+                "mass",
+                "time"
+              ]
+            },
+            "scope": "addition_to_current_plan"
+          }
+        ],
+        "inputs": {
+          "points": [
+            {
+              "id": "A",
+              "name": "A",
+              "material": "paper",
+              "fill": 90.0,
+              "mass": 4.0,
+              "time": 4.0
+            },
+            {
+              "id": "B",
+              "name": "B",
+              "material": "paper",
+              "fill": 90.0,
+              "mass": 6.0,
+              "time": 6.0
+            },
+            {
+              "id": "C",
+              "name": "C",
+              "material": "paper",
+              "fill": 90.0,
+              "mass": 5.0,
+              "time": 5.0
+            },
+            {
+              "id": "D",
+              "name": "D",
+              "material": "paper",
+              "fill": 90.0,
+              "mass": 5.0,
+              "time": 5.0
+            },
+            {
+              "id": "E",
+              "name": "E",
+              "material": "paper",
+              "fill": 60.0,
+              "mass": 30.0,
+              "time": 30.0
+            }
+          ],
+          "trucks": [
+            {
+              "id": "M1",
+              "mass_limit": 6.0,
+              "time_limit": 6.0
+            },
+            {
+              "id": "M2",
+              "mass_limit": 10.0,
+              "time_limit": 10.0
+            }
+          ],
+          "completed": [],
+          "version": 0
+        },
+        "urgent": 3,
+        "mass": 16.0,
+        "time": 16.0,
+        "explanation": "Urgent count, mass, then minimum time; completed visits retained"
+      }
+    },
+    "explanation": "B assigns A+B to M2, leaving C for M1 (15 kg). The independent optimum assigns B to M1 and C+D to M2 (16 kg). Both serve three urgent points; the difference is 1 kg."
+  }
+}
