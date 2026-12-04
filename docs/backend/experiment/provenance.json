@@ -1,5 +1,5 @@
 {
-  "run_utc": "2026-12-04T08:40:39.146467+00:00",
+  "run_utc": "2026-12-04T12:43:57.270944+00:00",
   "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
   "kernel": "backend.greenpulse.optimizer.optimize",
   "kernel_source_commit": "df9e8fcd079e452f65e38443626d3cef0119ebba",
@@ -9,7 +9,7 @@
   "C": "joint team kernel",
   "sha256": {
     "backend/greenpulse/optimizer.py": "3670647da5e39526ee911d350ece8c00f604a29e4b2510ab8ae684d17f1103bb",
-    "backend/planning.py": "4211c5c859180f046b96b0f72011a8e92993bd33b8836a3d34c49cdc7a36f89e",
+    "backend/planning.py": "c3e9c4711cd65cb8044f754cadc43daf558acc34a417a6492f004a996eceb36a",
     "backend/experiment.py": "09fa33818864f68323565d1f5d1c2a991cefd079bcf1ee4b56b69cbae05260f2",
     "backend/reference.py": "0b44e8f7012123a0a0cc61e6979c347a68049f57354c0e286fff952f60a6737e",
     "data/experiment_sets.json": "1919674b214d75d9504eb03fa563a263f6503f140728fb0cfa656e7f4e8c5ab3"

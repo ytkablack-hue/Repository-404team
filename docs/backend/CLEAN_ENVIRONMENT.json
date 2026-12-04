@@ -1,0 +1,37 @@
+{
+  "status": "VERIFIED",
+  "python": "3.12.14",
+  "venv_isolated": true,
+  "user_site_enabled": false,
+  "python_install": "fresh venv; pip install -r requirements-lock.txt",
+  "frontend_install": "separate source copy without node_modules; npm ci",
+  "source_copy_matches": true,
+  "frontend_build": "tsc -b && vite build PASSED",
+  "tests_passed": 48,
+  "tests_failed": 0,
+  "experiment_rows": 36,
+  "C_optimal": 12,
+  "violations": 0,
+  "errors": 0,
+  "kernel_unchanged_from": "df9e8fc",
+  "lock_sha256": {
+    "requirements-lock.txt": "6a6d1ef97821a06a07e81ec2f1d5d84bc5a72f14360643c5db57f46d4531fdb5",
+    "frontend/package-lock.json": "fe8514dbeb2727d6a34cdb01eb902301a5eb2cd9360679ba88cc2b75f06b5af9"
+  },
+  "final_frontend_asset": "index-C1bMtRP_.js",
+  "final_frontend_build_seconds": 3.34,
+  "source_sha256": {
+    "frontend/src/api.ts": "7d0d2497a73d38eff1bee163734633f52f05f40817975ea0ae7402194dc56d02",
+    "frontend/src/App.tsx": "2e61ba6ea8a6798078ac5742000273a1721b6046f81e85952c4727172e26acd1",
+    "frontend/src/main.tsx": "9c1257332848e75741d6b6046b67b5409442cb059780ee1ec941fe7a003b7ca7",
+    "frontend/src/ShiftTools.tsx": "9daa75ec7f0f65252842573ed01b6c2345a3d319eea195f0c96ffb9e334f12d8",
+    "frontend/src/style.css": "59f6829e8c707340f31b5daac9750e06f29d5c41c5a7b46702a9b30b64014db4",
+    "frontend/package.json": "06c1a3800123df632c4b8335df51e978113e9f15a57b39e464fa003717f5de7d",
+    "frontend/package-lock.json": "fe8514dbeb2727d6a34cdb01eb902301a5eb2cd9360679ba88cc2b75f06b5af9",
+    "frontend/index.html": "97d53e9b8d5f348e690a748aba9ce0d2a2b75f617249385fbdd0ad1be7781612",
+    "frontend/vite.config.ts": "8eb8a8f00afb0af4e24fe8fa44d58021555ad5e327dcfbd91c227f79da508163",
+    "frontend/tsconfig.json": "6c6b021b71469bfba1b4d641cab50a523ac5615901f48dd5bc4b4b8e2db1d10a",
+    "frontend/tsconfig.app.json": "049e39d99cab2168dc0c95895142c6a114575758846787957a81d7789dd25dde",
+    "frontend/tsconfig.node.json": "c35eea7f7ada1270fe90cc5409718cdcbaded2903405e3201763c949cd2146d3"
+  }
+}

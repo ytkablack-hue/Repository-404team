@@ -53,7 +53,13 @@ def generate():
                        {"version":saved["shift"]["version"],"point_id":"A","truck_id":"M1"})
         body = copy.deepcopy(saved["shift"])
         body["trucks"][1]["time_limit"] = 25
-        record("12-fleet-breakdown", "PUT", "/api/shift", body)
+        saved = record("12-fleet-breakdown", "PUT", "/api/shift", body)
+        forecast = record("13-recovery-preview", "POST", "/api/recovery", {"version":saved["shift"]["version"]})
+        assert client.get("/api/shift").json() == saved
+        option = forecast["recommendations"]["time_limit"][0]
+        body = copy.deepcopy(saved["shift"])
+        body["trucks"][1]["time_limit"] = option["new_limit"]
+        record("14-recovery-apply", "PUT", "/api/shift", body)
     files["optimizer.request.json"] = initial("fleet").model_dump()
     files["optimizer.response.json"] = team_solver(initial("fleet"))
     files["index.json"] = dict(source="actual FastAPI TestClient + real greenpulse kernel + temporary SQLite",

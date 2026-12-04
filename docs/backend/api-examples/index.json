@@ -79,6 +79,18 @@
       "method": "PUT",
       "path": "/api/shift",
       "status": 200
+    },
+    {
+      "name": "13-recovery-preview",
+      "method": "POST",
+      "path": "/api/recovery",
+      "status": 200
+    },
+    {
+      "name": "14-recovery-apply",
+      "method": "PUT",
+      "path": "/api/shift",
+      "status": 200
     }
   ]
 }

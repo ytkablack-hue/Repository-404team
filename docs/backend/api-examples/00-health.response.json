@@ -2,5 +2,6 @@
   "status": "ok",
   "optimizer": "greenpulse.optimize",
   "optimizer_ready": true,
-  "contract": "shift-v1"
+  "contract": "shift-v1",
+  "max_free_points": 8
 }

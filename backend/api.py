@@ -1,15 +1,18 @@
 import json
 import os
 import sqlite3
+from threading import BoundedSemaphore
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
+from pydantic import ValidationError
 
-from .models import CompleteRequest, CompletedVisit, ResetRequest, Shift, Truck
+from .models import MAX_FREE_POINTS, CompleteRequest, CompletedVisit, RecoveryRequest, ResetRequest, Shift, Truck
 from .planning import OptimizerUnavailable, make_plan, optimizer_status, team_solver
 from .storage import Conflict, Store
+from .recovery import recovery
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,6 +28,9 @@ def initial(mode="single"):
 def create_app(db_path=None, solver=team_solver):
     app = FastAPI(title="EcoDispatch Backend", version="0.1.0")
     store = Store(db_path or os.environ.get("ECODISPATCH_DB", "ecodispatch.sqlite3"))
+    # ponytail: one bounded CPU calculation per local app; use multiple worker
+    # processes only if independent concurrent calculation throughput is needed.
+    calculation_slot = BoundedSemaphore(1)
 
     @app.exception_handler(RequestValidationError)
     async def validation(_, exc):
@@ -44,21 +50,35 @@ def create_app(db_path=None, solver=team_solver):
     async def storage_error(_, exc):
         return JSONResponse(status_code=503, content={"detail": "SQLite unavailable; retry the request. No successful write was confirmed."})
 
-    def calculate(shift):
+    def compute(action):
+        if not calculation_slot.acquire(blocking=False):
+            raise HTTPException(503, "Calculation already running; retry after it finishes")
         try:
-            return make_plan(shift, solver)
+            return action()
         except OptimizerUnavailable:
             raise
         except ValueError as exc:
             raise HTTPException(502, f"Invalid optimizer result: {exc}") from exc
         except Exception as exc:
             raise HTTPException(502, "Optimizer calculation failed; saved shift unchanged") from exc
+        finally:
+            calculation_slot.release()
+
+    def calculate(shift):
+        return compute(lambda: make_plan(shift, solver))
 
     def load():
         saved = store.read()
         if saved is None:
             raise HTTPException(404, "No saved shift; POST /api/shift/reset first")
         return saved
+
+    def saved_shift(saved):
+        try:
+            return Shift.model_validate(saved["shift"])
+        except ValidationError as exc:
+            raise HTTPException(422, [{"loc":["saved_shift",*e["loc"]],"msg":e["msg"],"type":e["type"]}
+                                      for e in exc.errors()]) from exc
 
     def save(shift):
         current = store.read()
@@ -68,7 +88,7 @@ def create_app(db_path=None, solver=team_solver):
 
     @app.get("/api/health")
     def health():
-        return {"status": "ok", **optimizer_status(), "contract": "shift-v1"}
+        return {"status": "ok", **optimizer_status(), "contract": "shift-v1", "max_free_points":MAX_FREE_POINTS}
 
     @app.get("/api/shift")
     def get_shift():
@@ -83,7 +103,7 @@ def create_app(db_path=None, solver=team_solver):
     @app.put("/api/shift")
     def update(shift: Shift):
         saved = store.read()
-        if saved and shift.completed != Shift.model_validate(saved["shift"]).completed:
+        if saved and [v.model_dump() for v in shift.completed] != saved["shift"]["completed"]:
             raise Conflict("completed: history is immutable; use /api/shift/complete")
         if not saved and shift.completed:
             raise Conflict("completed: cannot import history through PUT")
@@ -92,7 +112,7 @@ def create_app(db_path=None, solver=team_solver):
     @app.post("/api/shift/complete")
     def complete(request: CompleteRequest):
         saved = load()
-        shift = Shift.model_validate(saved["shift"])
+        shift = saved_shift(saved)
         if shift.version != request.version:
             raise Conflict("version: stale state")
         if any(v.point_id == request.point_id for v in shift.completed):
@@ -111,6 +131,14 @@ def create_app(db_path=None, solver=team_solver):
     @app.post("/api/plan")
     def plan(shift: Shift):
         return calculate(shift)
+
+    @app.post("/api/recovery")
+    def preview_recovery(request: RecoveryRequest):
+        saved = load()
+        shift = saved_shift(saved)
+        if shift.version != request.version:
+            raise Conflict("version: stale recovery state, reload GET /api/shift")
+        return compute(lambda: recovery(shift, saved["plan"], solver))
 
     @app.get("/api/experiments")
     def experiments():

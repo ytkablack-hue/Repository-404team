@@ -1,17 +1,31 @@
 // Integration boundary: team UI fields ↔ the single versioned Shift API.
 const API = '/api'
 let snapshot: any = null
+let loading: Promise<ReturnType<typeof view>> | null = null
+
+function currentShift() {
+  if (!snapshot?.shift) throw new Error('Смена ещё не загружена. Нажмите «Обновить смену».')
+  return snapshot.shift
+}
 
 async function request(path: string, method='GET', body?: unknown) {
+  const controller = new AbortController()
+  const timer = setTimeout(()=>controller.abort(),15000)
+  try {
   const response = await fetch(API+path, {method, headers:{'Content-Type':'application/json'},
-    ...(body === undefined ? {} : {body:JSON.stringify(body)})})
-  const result = await response.json()
+    signal:controller.signal,...(body === undefined ? {} : {body:JSON.stringify(body)})})
+  const result = await response.json().catch(()=>{throw new Error(`API ${response.status}: ответ не JSON. Проверьте запуск backend и обновите смену.`)})
   if (!response.ok) {
     const detail = Array.isArray(result.detail)
       ? result.detail.map((x:any)=>`${x.loc.join('.')}: ${x.msg}`).join('; ') : result.detail
     throw Object.assign(new Error(detail || response.statusText), {status:response.status})
   }
   return result
+  } catch(error) {
+    if (controller.signal.aborted) throw new Error('Ответ не получен за 15 секунд. Обновите смену перед повтором запроса.')
+    if (error instanceof TypeError) throw new Error('Не удалось связаться с API. Проверьте запуск backend и обновите смену.')
+    throw error
+  } finally { clearTimeout(timer) }
 }
 
 function view(s: any) {
@@ -34,39 +48,57 @@ function view(s: any) {
       objective:{urgent_count:s.plan.urgent,total_mass_kg:s.plan.mass,total_minutes:s.plan.time}}}
 }
 
-export async function load() {
-  const response = await fetch(API+'/shift')
-  if (response.status === 404) {
+async function loadSnapshot() {
+  try { snapshot = await request('/shift') }
+  catch (error) {
+    if ((error as {status?:number}).status !== 404) throw error
     try { snapshot = await request('/shift/reset','POST',{version:0,mode:'fleet'}) }
     catch (error) {
       if ((error as {status?:number}).status !== 409) throw error
       snapshot = await request('/shift') // another first-load request initialized the same DB
     }
   }
-  else {
-    if (!response.ok) throw new Error('Cannot load saved shift')
-    snapshot = await response.json()
-  }
   return view(snapshot)
 }
 
+export async function load() {
+  if (!loading) loading = loadSnapshot().finally(()=>{loading=null})
+  return loading
+}
+
 export async function optimize() {
-  snapshot = await request('/shift','PUT',snapshot.shift)
+  snapshot = await request('/shift','PUT',currentShift())
   return view(snapshot).plan
 }
 
 export async function savePoints(points: any[]) {
-  const shift = {...snapshot.shift,points:points.map(p=>({id:p.id,name:p.name,material:p.material,
+  const shift = {...currentShift(),points:points.map(p=>({id:p.id,name:p.name,material:p.material,
     fill:p.fill_percent,mass:p.mass_kg,time:p.trip_minutes}))}
+  snapshot = await request('/shift','PUT',shift)
+}
+
+export async function reset(mode: 'single'|'fleet') {
+  snapshot = await request('/shift/reset','POST',{version:currentShift().version,mode})
+}
+
+export async function capabilities() { return request('/health') }
+
+export async function recovery() {
+  return request('/recovery','POST',{version:currentShift().version})
+}
+
+export async function applyRecovery(option: any, version: number) {
+  const shift = {...currentShift(),version,trucks:currentShift().trucks.map((t:any)=>
+    t.id===option.truck_id ? {...t,[option.dimension]:option.new_limit} : t)}
   snapshot = await request('/shift','PUT',shift)
 }
 
 export async function post(path: string, data: any) {
   if (path === '/trips/complete') {
-    snapshot = await request('/shift/complete','POST',{version:snapshot.shift.version,
+    snapshot = await request('/shift/complete','POST',{version:currentShift().version,
       point_id:data.point_id,truck_id:data.vehicle_id,actual_mass:data.actual_mass_kg,actual_time:data.actual_minutes})
   } else if (path === '/limits' || path === '/breakdown') {
-    const shift = {...snapshot.shift,trucks:snapshot.shift.trucks.map((t:any)=>t.id===data.vehicle_id
+    const shift = {...currentShift(),trucks:currentShift().trucks.map((t:any)=>t.id===data.vehicle_id
       ? {...t,mass_limit:data.max_mass_kg ?? t.mass_limit,time_limit:data.max_minutes ?? data.new_max_minutes} : t)}
     snapshot = await request('/shift','PUT',shift)
   } else throw new Error('Unsupported shift operation')

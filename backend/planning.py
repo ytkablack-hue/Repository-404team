@@ -2,7 +2,7 @@
 from importlib import import_module
 from fractions import Fraction
 
-from .models import Shift
+from .models import MAX_FREE_POINTS, Shift
 
 
 class OptimizerUnavailable(Exception):
@@ -10,6 +10,9 @@ class OptimizerUnavailable(Exception):
 
 
 def team_solver(shift: Shift):
+    done = {v.point_id for v in shift.completed}
+    if sum(p.id not in done for p in shift.points) > MAX_FREE_POINTS:
+        raise ValueError(f"points: at most {MAX_FREE_POINTS} uncompleted points are supported")
     try:
         module = import_module("backend.greenpulse.optimizer")
     except ModuleNotFoundError as exc:
@@ -18,7 +21,6 @@ def team_solver(shift: Shift):
         raise OptimizerUnavailable("Team kernel backend.greenpulse.optimizer is not installed") from exc
     if not callable(getattr(module, "optimize", None)):
         raise ValueError("Team kernel must export callable optimize(points, vehicles)")
-    done = {v.point_id for v in shift.completed}
     # Reverse ID order makes the kernel's first equal optimum satisfy the
     # single-truck alphabetical tie-break (positive loads exclude prefix ties).
     points = [module.Point(p.id, p.name, p.material, p.fill,

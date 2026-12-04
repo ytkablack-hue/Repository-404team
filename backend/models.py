@@ -7,6 +7,7 @@ ID = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 Positive = Annotated[float, Field(strict=True, gt=0, allow_inf_nan=False)]
 Limit = Annotated[float, Field(strict=True, ge=0, allow_inf_nan=False)]
 Fill = Annotated[float, Field(strict=True, ge=0, le=100, allow_inf_nan=False)]
+MAX_FREE_POINTS = 8
 
 
 class Model(BaseModel):
@@ -68,6 +69,9 @@ class Shift(Model):
                 raise ValueError("completed: duplicate point or sequence")
             seen.add(visit.point_id)
             sequences.add(visit.sequence)
+        free = [p.id for p in self.points if p.id not in seen]
+        if len(free) > MAX_FREE_POINTS:
+            raise ValueError(f"points: exact planning supports at most {MAX_FREE_POINTS} uncompleted points; got {len(free)}. Remove/defer extra points before saving.")
         return self
 
 
@@ -82,3 +86,7 @@ class CompleteRequest(Model):
 class ResetRequest(Model):
     version: Annotated[int, Field(strict=True, ge=0)]
     mode: Literal["single", "fleet"] = "single"
+
+
+class RecoveryRequest(Model):
+    version: Annotated[int, Field(strict=True, ge=0)]

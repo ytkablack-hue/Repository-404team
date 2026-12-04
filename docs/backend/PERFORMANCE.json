@@ -1,0 +1,116 @@
+{
+  "method": "perf_counter wall time, milliseconds; 3 repetitions through 8 points, 1 above the API limit",
+  "kernel_rows": [
+    {
+      "mode": "single",
+      "free_points": 4,
+      "samples_ms": [
+        2.0131999626755714,
+        1.316600013524294,
+        1.2743000406771898
+      ],
+      "median_ms": 1.316600013524294,
+      "assignments": 81
+    },
+    {
+      "mode": "single",
+      "free_points": 6,
+      "samples_ms": [
+        15.08709997870028,
+        11.314800009131432,
+        15.370699926279485
+      ],
+      "median_ms": 15.08709997870028,
+      "assignments": 729
+    },
+    {
+      "mode": "single",
+      "free_points": 8,
+      "samples_ms": [
+        116.5791000239551,
+        113.700499990955,
+        113.07919991668314
+      ],
+      "median_ms": 113.700499990955,
+      "assignments": 6561
+    },
+    {
+      "mode": "single",
+      "free_points": 9,
+      "samples_ms": [
+        363.6445999145508
+      ],
+      "median_ms": 363.6445999145508,
+      "assignments": 19683
+    },
+    {
+      "mode": "single",
+      "free_points": 10,
+      "samples_ms": [
+        1020.1381000224501
+      ],
+      "median_ms": 1020.1381000224501,
+      "assignments": 59049
+    },
+    {
+      "mode": "fleet",
+      "free_points": 4,
+      "samples_ms": [
+        1.4539000112563372,
+        1.246199943125248,
+        1.2243000091984868
+      ],
+      "median_ms": 1.246199943125248,
+      "assignments": 81
+    },
+    {
+      "mode": "fleet",
+      "free_points": 6,
+      "samples_ms": [
+        12.62759999372065,
+        11.752499965950847,
+        11.528100003488362
+      ],
+      "median_ms": 11.752499965950847,
+      "assignments": 729
+    },
+    {
+      "mode": "fleet",
+      "free_points": 8,
+      "samples_ms": [
+        119.5768000325188,
+        107.5623999349773,
+        103.76980004366487
+      ],
+      "median_ms": 107.5623999349773,
+      "assignments": 6561
+    },
+    {
+      "mode": "fleet",
+      "free_points": 9,
+      "samples_ms": [
+        296.18459998164326
+      ],
+      "median_ms": 296.18459998164326,
+      "assignments": 19683
+    },
+    {
+      "mode": "fleet",
+      "free_points": 10,
+      "samples_ms": [
+        914.5226000109687
+      ],
+      "median_ms": 914.5226000109687,
+      "assignments": 59049
+    }
+  ],
+  "recovery_eight_points_ms": [
+    436.0325000016019,
+    444.712599972263,
+    460.52309998776764
+  ],
+  "recovery_median_ms": 444.712599972263,
+  "recovery_recommendation_count": 4,
+  "application_limit_free_points": 8,
+  "reason": "All official sets have at most 8 points; exact joint/recovery search grows as 3^n"
+}

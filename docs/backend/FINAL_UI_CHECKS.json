@@ -1,0 +1,480 @@
+{
+  "environment": "Windows; fresh Python venv; clean npm ci; IAB browser; real API/core/SQLite",
+  "checks": [
+    {
+      "id": "single_50_35",
+      "observed": "A+B; 2 urgent, 50 kg, 35 min",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "single_50_30",
+      "observed": "A+D; 1 urgent, 40 kg, 25 min",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "single_time_9",
+      "observed": "empty; 0 urgent, 0 kg, 0 min",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "single_A_done_time_30",
+      "observed": "A completed, D planned; 40 kg,25 min",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "single_mass_below_actual",
+      "observed": "A retained30/15, excess5, no planned visits",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "reset_cancel",
+      "observed": "mode and completed history retained until explicit confirmation",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "fresh_initialization",
+      "observed": "after single-flight fix:75kg/3 urgent, no503notice",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "single_45_35",
+      "observed": "B+C;2urgent45kg35min",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "tie_and_85",
+      "observed": "A/B equal85%,20kg,10min; capacity20 chooses A",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "point_editor",
+      "observed": "time/mass/fill edited; C/D removed; new E ID/name/material saved then removed",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "editor_validation",
+      "observed": "fill101, mass0, empty time and duplicate ID rejected; draft retained and last plan20/10 retained",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "mass_recovery",
+      "observed": "time column has no option; M1 mass+1kg predicts A+E21kg11min; selection/cancel unchanged; confirm applied21 limit",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "draft_cancel",
+      "observed": "cancel restores removed E before subsequent confirmed save/delete",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "fleet_reset",
+      "observed": "M1:A30/15, M2:B+C45/35;75kg/50min/3urgent",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "free_point_cap",
+      "observed": "8 saved points; Add disabled at8;75kg retained",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "error_notice_cleared",
+      "observed": "fill101 rejected; corrected90 saved and stale error removed",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "fleet_A_done_M2_25",
+      "observed": "A completed; M2 C+D;2urgent65kg40min; two breakdown buttons and Replan verified",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "time_recovery_preview_cancel",
+      "observed": "M2+10min=>35; forecast A completed,B+C planned,3urgent75kg50min; mass column empty; preview/selection/cancel leave exact state/version25 unchanged",
+      "status": "VERIFIED_UI_API"
+    },
+    {
+      "id": "time_recovery_apply",
+      "observed": "Confirmed M2 limit35, A done/B+C planned,3urgent75kg50min",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "traffic_recovery",
+      "observed": "A done; B time edited20to30; separate M1+10min=>A+B50kg45min and M1+5kg=>A+C55kg30min; confirmed only time, history unchanged",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "no_single_constraint_solution",
+      "observed": "After traffic recovery, C deferred but no further single-limit increase suffices; both groups honestly empty",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "navigation_and_actions",
+      "observed": "All five pages, refresh, View dispatch, Full history, Optimize jointly, Optimize fleet, Replan, breakdown, complete and notice close exercised",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "offline_initial",
+      "observed": "API stopped then page reloaded: UNAVAILABLE, empty metrics, mutations disabled, refresh available, actionable non-JSON proxy error",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "offline_saved_plan",
+      "observed": "API stopped without HMR: Optimize returned actionable connection error; saved 50kg/45min/2urgent plan stayed visible",
+      "status": "VERIFIED_UI"
+    },
+    {
+      "id": "reconnect",
+      "observed": "Restart same SQLite and click refresh: saved plan restored, old error cleared; Optimize and recovery worked normally",
+      "status": "VERIFIED_UI"
+    }
+  ],
+  "last_checkpoint": {
+    "shift": {
+      "points": [
+        {
+          "id": "A",
+          "name": "Корпус 1",
+          "material": "Бумага",
+          "fill": 90.0,
+          "mass": 30.0,
+          "time": 15.0
+        },
+        {
+          "id": "B",
+          "name": "Столовая",
+          "material": "Пластик",
+          "fill": 95.0,
+          "mass": 20.0,
+          "time": 30.0
+        },
+        {
+          "id": "C",
+          "name": "Общежитие",
+          "material": "Стекло",
+          "fill": 88.0,
+          "mass": 25.0,
+          "time": 15.0
+        },
+        {
+          "id": "D",
+          "name": "Корпус 2",
+          "material": "Бумага",
+          "fill": 60.0,
+          "mass": 10.0,
+          "time": 10.0
+        }
+      ],
+      "trucks": [
+        {
+          "id": "M1",
+          "mass_limit": 50.0,
+          "time_limit": 45.0
+        }
+      ],
+      "completed": [
+        {
+          "point_id": "A",
+          "truck_id": "M1",
+          "mass": 30.0,
+          "time": 15.0,
+          "fill": 90.0,
+          "sequence": 1
+        }
+      ],
+      "version": 32
+    },
+    "plan": {
+      "trucks": [
+        {
+          "truck_id": "M1",
+          "planned": [
+            "B"
+          ],
+          "completed": [
+            {
+              "point_id": "A",
+              "truck_id": "M1",
+              "mass": 30.0,
+              "time": 15.0,
+              "fill": 90.0,
+              "sequence": 1
+            }
+          ],
+          "actual_mass": 30.0,
+          "actual_time": 15.0,
+          "mass": 50.0,
+          "time": 45.0,
+          "remaining_mass": 0.0,
+          "remaining_time": 0.0,
+          "excess_mass": 0.0,
+          "excess_time": 0.0
+        }
+      ],
+      "deferred": [
+        {
+          "point_id": "C",
+          "urgent": true,
+          "reasons": {
+            "M1": [
+              "mass",
+              "time"
+            ]
+          },
+          "scope": "addition_to_current_plan"
+        },
+        {
+          "point_id": "D",
+          "urgent": false,
+          "reasons": {
+            "M1": [
+              "mass",
+              "time"
+            ]
+          },
+          "scope": "addition_to_current_plan"
+        }
+      ],
+      "inputs": {
+        "points": [
+          {
+            "id": "A",
+            "name": "Корпус 1",
+            "material": "Бумага",
+            "fill": 90.0,
+            "mass": 30.0,
+            "time": 15.0
+          },
+          {
+            "id": "B",
+            "name": "Столовая",
+            "material": "Пластик",
+            "fill": 95.0,
+            "mass": 20.0,
+            "time": 30.0
+          },
+          {
+            "id": "C",
+            "name": "Общежитие",
+            "material": "Стекло",
+            "fill": 88.0,
+            "mass": 25.0,
+            "time": 15.0
+          },
+          {
+            "id": "D",
+            "name": "Корпус 2",
+            "material": "Бумага",
+            "fill": 60.0,
+            "mass": 10.0,
+            "time": 10.0
+          }
+        ],
+        "trucks": [
+          {
+            "id": "M1",
+            "mass_limit": 50.0,
+            "time_limit": 45.0
+          }
+        ],
+        "completed": [
+          {
+            "point_id": "A",
+            "truck_id": "M1",
+            "mass": 30.0,
+            "time": 15.0,
+            "fill": 90.0,
+            "sequence": 1
+          }
+        ],
+        "version": 32
+      },
+      "urgent": 2,
+      "mass": 50.0,
+      "time": 45.0,
+      "explanation": "Urgent count, mass, then minimum time; completed visits retained"
+    }
+  },
+  "before_recovery": {
+    "shift": {
+      "points": [
+        {
+          "id": "A",
+          "name": "Корпус 1",
+          "material": "Бумага",
+          "fill": 90.0,
+          "mass": 30.0,
+          "time": 15.0
+        },
+        {
+          "id": "B",
+          "name": "Столовая",
+          "material": "Пластик",
+          "fill": 95.0,
+          "mass": 20.0,
+          "time": 20.0
+        },
+        {
+          "id": "C",
+          "name": "Общежитие",
+          "material": "Стекло",
+          "fill": 88.0,
+          "mass": 25.0,
+          "time": 15.0
+        },
+        {
+          "id": "D",
+          "name": "Корпус 2",
+          "material": "Бумага",
+          "fill": 60.0,
+          "mass": 10.0,
+          "time": 10.0
+        }
+      ],
+      "trucks": [
+        {
+          "id": "M1",
+          "mass_limit": 30.0,
+          "time_limit": 20.0
+        },
+        {
+          "id": "M2",
+          "mass_limit": 45.0,
+          "time_limit": 25.0
+        }
+      ],
+      "completed": [
+        {
+          "point_id": "A",
+          "truck_id": "M1",
+          "mass": 30.0,
+          "time": 15.0,
+          "fill": 90.0,
+          "sequence": 1
+        }
+      ],
+      "version": 25
+    },
+    "plan": {
+      "trucks": [
+        {
+          "truck_id": "M1",
+          "planned": [],
+          "completed": [
+            {
+              "point_id": "A",
+              "truck_id": "M1",
+              "mass": 30.0,
+              "time": 15.0,
+              "fill": 90.0,
+              "sequence": 1
+            }
+          ],
+          "actual_mass": 30.0,
+          "actual_time": 15.0,
+          "mass": 30.0,
+          "time": 15.0,
+          "remaining_mass": 0.0,
+          "remaining_time": 5.0,
+          "excess_mass": 0.0,
+          "excess_time": 0.0
+        },
+        {
+          "truck_id": "M2",
+          "planned": [
+            "C",
+            "D"
+          ],
+          "completed": [],
+          "actual_mass": 0.0,
+          "actual_time": 0.0,
+          "mass": 35.0,
+          "time": 25.0,
+          "remaining_mass": 10.0,
+          "remaining_time": 0.0,
+          "excess_mass": 0.0,
+          "excess_time": 0.0
+        }
+      ],
+      "deferred": [
+        {
+          "point_id": "B",
+          "urgent": true,
+          "reasons": {
+            "M1": [
+              "mass",
+              "time"
+            ],
+            "M2": [
+              "mass",
+              "time"
+            ]
+          },
+          "scope": "addition_to_current_plan"
+        }
+      ],
+      "inputs": {
+        "points": [
+          {
+            "id": "A",
+            "name": "Корпус 1",
+            "material": "Бумага",
+            "fill": 90.0,
+            "mass": 30.0,
+            "time": 15.0
+          },
+          {
+            "id": "B",
+            "name": "Столовая",
+            "material": "Пластик",
+            "fill": 95.0,
+            "mass": 20.0,
+            "time": 20.0
+          },
+          {
+            "id": "C",
+            "name": "Общежитие",
+            "material": "Стекло",
+            "fill": 88.0,
+            "mass": 25.0,
+            "time": 15.0
+          },
+          {
+            "id": "D",
+            "name": "Корпус 2",
+            "material": "Бумага",
+            "fill": 60.0,
+            "mass": 10.0,
+            "time": 10.0
+          }
+        ],
+        "trucks": [
+          {
+            "id": "M1",
+            "mass_limit": 30.0,
+            "time_limit": 20.0
+          },
+          {
+            "id": "M2",
+            "mass_limit": 45.0,
+            "time_limit": 25.0
+          }
+        ],
+        "completed": [
+          {
+            "point_id": "A",
+            "truck_id": "M1",
+            "mass": 30.0,
+            "time": 15.0,
+            "fill": 90.0,
+            "sequence": 1
+          }
+        ],
+        "version": 25
+      },
+      "urgent": 2,
+      "mass": 65.0,
+      "time": 40.0,
+      "explanation": "Urgent count, mass, then minimum time; completed visits retained"
+    }
+  },
+  "proxy_api_sqlite_equal": true
+}
