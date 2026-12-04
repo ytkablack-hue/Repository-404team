@@ -1,0 +1,1163 @@
+{
+  "scenarios": [
+    {
+      "shift": 1,
+      "scenario": "baseline",
+      "oracle": {
+        "urgent": 3,
+        "mass_kg": 19,
+        "minutes": 19
+      },
+      "algorithms": {
+        "A": {
+          "urgent": 2,
+          "mass_kg": 17,
+          "minutes": 17
+        },
+        "B": {
+          "urgent": 3,
+          "mass_kg": 19,
+          "minutes": 19
+        },
+        "C": {
+          "urgent": 3,
+          "mass_kg": 19,
+          "minutes": 19
+        }
+      },
+      "assignments": {
+        "A": {
+          "V1": [
+            "A"
+          ],
+          "V2": [
+            "B"
+          ]
+        },
+        "B": {
+          "V1": [
+            "A"
+          ],
+          "V2": [
+            "C",
+            "D"
+          ]
+        },
+        "C": {
+          "V1": [
+            "A"
+          ],
+          "V2": [
+            "C",
+            "D"
+          ]
+        }
+      },
+      "metrics": {
+        "A": {
+          "optimal": false,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": -1,
+            "mass_kg": -2,
+            "minutes": -2
+          }
+        },
+        "B": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "C": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        }
+      }
+    },
+    {
+      "shift": 1,
+      "scenario": "v2_minus_5",
+      "oracle": {
+        "urgent": 2,
+        "mass_kg": 9,
+        "minutes": 9
+      },
+      "algorithms": {
+        "A": {
+          "urgent": 2,
+          "mass_kg": 9,
+          "minutes": 9
+        },
+        "B": {
+          "urgent": 2,
+          "mass_kg": 9,
+          "minutes": 9
+        },
+        "C": {
+          "urgent": 2,
+          "mass_kg": 9,
+          "minutes": 9
+        }
+      },
+      "assignments": {
+        "A": {
+          "V1": [
+            "C"
+          ],
+          "V2": [
+            "D"
+          ]
+        },
+        "B": {
+          "V1": [
+            "C"
+          ],
+          "V2": [
+            "D"
+          ]
+        },
+        "C": {
+          "V1": [
+            "C"
+          ],
+          "V2": [
+            "D"
+          ]
+        }
+      },
+      "metrics": {
+        "A": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "B": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "C": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        }
+      }
+    },
+    {
+      "shift": 1,
+      "scenario": "first_trip_done_v2_minus_5",
+      "oracle": {
+        "urgent": 2,
+        "mass_kg": 9,
+        "minutes": 9
+      },
+      "algorithms": {
+        "A": {
+          "urgent": 2,
+          "mass_kg": 9,
+          "minutes": 9
+        },
+        "B": {
+          "urgent": 2,
+          "mass_kg": 9,
+          "minutes": 9
+        },
+        "C": {
+          "urgent": 2,
+          "mass_kg": 9,
+          "minutes": 9
+        }
+      },
+      "assignments": {
+        "A": {
+          "V1": [
+            "C"
+          ],
+          "V2": [
+            "D"
+          ]
+        },
+        "B": {
+          "V1": [
+            "C"
+          ],
+          "V2": [
+            "D"
+          ]
+        },
+        "C": {
+          "V1": [
+            "C"
+          ],
+          "V2": [
+            "D"
+          ]
+        }
+      },
+      "metrics": {
+        "A": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "B": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "C": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        }
+      }
+    },
+    {
+      "shift": 2,
+      "scenario": "baseline",
+      "oracle": {
+        "urgent": 3,
+        "mass_kg": 79,
+        "minutes": 68
+      },
+      "algorithms": {
+        "A": {
+          "urgent": 3,
+          "mass_kg": 79,
+          "minutes": 68
+        },
+        "B": {
+          "urgent": 3,
+          "mass_kg": 79,
+          "minutes": 68
+        },
+        "C": {
+          "urgent": 3,
+          "mass_kg": 79,
+          "minutes": 68
+        }
+      },
+      "assignments": {
+        "A": {
+          "V1": [
+            "A",
+            "B",
+            "C"
+          ],
+          "V2": [
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        "B": {
+          "V1": [
+            "C",
+            "D"
+          ],
+          "V2": [
+            "A",
+            "B",
+            "E",
+            "F"
+          ]
+        },
+        "C": {
+          "V1": [
+            "A",
+            "B",
+            "C"
+          ],
+          "V2": [
+            "D",
+            "E",
+            "F"
+          ]
+        }
+      },
+      "metrics": {
+        "A": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "B": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "C": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        }
+      }
+    },
+    {
+      "shift": 2,
+      "scenario": "v2_minus_5",
+      "oracle": {
+        "urgent": 3,
+        "mass_kg": 79,
+        "minutes": 68
+      },
+      "algorithms": {
+        "A": {
+          "urgent": 3,
+          "mass_kg": 79,
+          "minutes": 68
+        },
+        "B": {
+          "urgent": 3,
+          "mass_kg": 79,
+          "minutes": 68
+        },
+        "C": {
+          "urgent": 3,
+          "mass_kg": 79,
+          "minutes": 68
+        }
+      },
+      "assignments": {
+        "A": {
+          "V1": [
+            "A",
+            "B",
+            "C"
+          ],
+          "V2": [
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        "B": {
+          "V1": [
+            "C",
+            "D"
+          ],
+          "V2": [
+            "A",
+            "B",
+            "E",
+            "F"
+          ]
+        },
+        "C": {
+          "V1": [
+            "A",
+            "B",
+            "C"
+          ],
+          "V2": [
+            "D",
+            "E",
+            "F"
+          ]
+        }
+      },
+      "metrics": {
+        "A": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "B": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "C": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        }
+      }
+    },
+    {
+      "shift": 2,
+      "scenario": "first_trip_done_v2_minus_5",
+      "oracle": {
+        "urgent": 3,
+        "mass_kg": 79,
+        "minutes": 68
+      },
+      "algorithms": {
+        "A": {
+          "urgent": 3,
+          "mass_kg": 79,
+          "minutes": 68
+        },
+        "B": {
+          "urgent": 3,
+          "mass_kg": 79,
+          "minutes": 68
+        },
+        "C": {
+          "urgent": 3,
+          "mass_kg": 79,
+          "minutes": 68
+        }
+      },
+      "assignments": {
+        "A": {
+          "V1": [
+            "A",
+            "B",
+            "C"
+          ],
+          "V2": [
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        "B": {
+          "V1": [
+            "A",
+            "F"
+          ],
+          "V2": [
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        "C": {
+          "V1": [
+            "A",
+            "B",
+            "C"
+          ],
+          "V2": [
+            "D",
+            "E",
+            "F"
+          ]
+        }
+      },
+      "metrics": {
+        "A": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "B": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "C": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        }
+      }
+    },
+    {
+      "shift": 3,
+      "scenario": "baseline",
+      "oracle": {
+        "urgent": 3,
+        "mass_kg": 93,
+        "minutes": 72
+      },
+      "algorithms": {
+        "A": {
+          "urgent": 3,
+          "mass_kg": 93,
+          "minutes": 72
+        },
+        "B": {
+          "urgent": 3,
+          "mass_kg": 93,
+          "minutes": 72
+        },
+        "C": {
+          "urgent": 3,
+          "mass_kg": 93,
+          "minutes": 72
+        }
+      },
+      "assignments": {
+        "A": {
+          "V1": [
+            "A",
+            "B"
+          ],
+          "V2": [
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        "B": {
+          "V1": [
+            "C",
+            "E",
+            "F"
+          ],
+          "V2": [
+            "A",
+            "B",
+            "D"
+          ]
+        },
+        "C": {
+          "V1": [
+            "A",
+            "B"
+          ],
+          "V2": [
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        }
+      },
+      "metrics": {
+        "A": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "B": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "C": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        }
+      }
+    },
+    {
+      "shift": 3,
+      "scenario": "v2_minus_5",
+      "oracle": {
+        "urgent": 3,
+        "mass_kg": 93,
+        "minutes": 72
+      },
+      "algorithms": {
+        "A": {
+          "urgent": 3,
+          "mass_kg": 93,
+          "minutes": 72
+        },
+        "B": {
+          "urgent": 3,
+          "mass_kg": 93,
+          "minutes": 72
+        },
+        "C": {
+          "urgent": 3,
+          "mass_kg": 93,
+          "minutes": 72
+        }
+      },
+      "assignments": {
+        "A": {
+          "V1": [
+            "A",
+            "B"
+          ],
+          "V2": [
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        "B": {
+          "V1": [
+            "C",
+            "E",
+            "F"
+          ],
+          "V2": [
+            "A",
+            "B",
+            "D"
+          ]
+        },
+        "C": {
+          "V1": [
+            "A",
+            "B"
+          ],
+          "V2": [
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        }
+      },
+      "metrics": {
+        "A": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "B": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "C": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        }
+      }
+    },
+    {
+      "shift": 3,
+      "scenario": "first_trip_done_v2_minus_5",
+      "oracle": {
+        "urgent": 3,
+        "mass_kg": 93,
+        "minutes": 72
+      },
+      "algorithms": {
+        "A": {
+          "urgent": 3,
+          "mass_kg": 93,
+          "minutes": 72
+        },
+        "B": {
+          "urgent": 3,
+          "mass_kg": 93,
+          "minutes": 72
+        },
+        "C": {
+          "urgent": 3,
+          "mass_kg": 93,
+          "minutes": 72
+        }
+      },
+      "assignments": {
+        "A": {
+          "V1": [
+            "A",
+            "B"
+          ],
+          "V2": [
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        "B": {
+          "V1": [
+            "A",
+            "C",
+            "F"
+          ],
+          "V2": [
+            "B",
+            "D",
+            "E"
+          ]
+        },
+        "C": {
+          "V1": [
+            "A",
+            "B"
+          ],
+          "V2": [
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        }
+      },
+      "metrics": {
+        "A": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "B": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "C": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        }
+      }
+    },
+    {
+      "shift": 4,
+      "scenario": "baseline",
+      "oracle": {
+        "urgent": 3,
+        "mass_kg": 95,
+        "minutes": 81
+      },
+      "algorithms": {
+        "A": {
+          "urgent": 3,
+          "mass_kg": 95,
+          "minutes": 81
+        },
+        "B": {
+          "urgent": 3,
+          "mass_kg": 95,
+          "minutes": 81
+        },
+        "C": {
+          "urgent": 3,
+          "mass_kg": 95,
+          "minutes": 81
+        }
+      },
+      "assignments": {
+        "A": {
+          "V1": [
+            "A",
+            "B"
+          ],
+          "V2": [
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        "B": {
+          "V1": [
+            "C",
+            "D",
+            "E",
+            "G"
+          ],
+          "V2": [
+            "A",
+            "B",
+            "F"
+          ]
+        },
+        "C": {
+          "V1": [
+            "A",
+            "B"
+          ],
+          "V2": [
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        }
+      },
+      "metrics": {
+        "A": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "B": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "C": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        }
+      }
+    },
+    {
+      "shift": 4,
+      "scenario": "v2_minus_5",
+      "oracle": {
+        "urgent": 3,
+        "mass_kg": 95,
+        "minutes": 81
+      },
+      "algorithms": {
+        "A": {
+          "urgent": 3,
+          "mass_kg": 95,
+          "minutes": 81
+        },
+        "B": {
+          "urgent": 3,
+          "mass_kg": 95,
+          "minutes": 81
+        },
+        "C": {
+          "urgent": 3,
+          "mass_kg": 95,
+          "minutes": 81
+        }
+      },
+      "assignments": {
+        "A": {
+          "V1": [
+            "A",
+            "B"
+          ],
+          "V2": [
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        "B": {
+          "V1": [
+            "C",
+            "D",
+            "E",
+            "G"
+          ],
+          "V2": [
+            "A",
+            "B",
+            "F"
+          ]
+        },
+        "C": {
+          "V1": [
+            "A",
+            "B"
+          ],
+          "V2": [
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        }
+      },
+      "metrics": {
+        "A": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "B": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "C": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        }
+      }
+    },
+    {
+      "shift": 4,
+      "scenario": "first_trip_done_v2_minus_5",
+      "oracle": {
+        "urgent": 3,
+        "mass_kg": 95,
+        "minutes": 81
+      },
+      "algorithms": {
+        "A": {
+          "urgent": 3,
+          "mass_kg": 95,
+          "minutes": 81
+        },
+        "B": {
+          "urgent": 3,
+          "mass_kg": 95,
+          "minutes": 81
+        },
+        "C": {
+          "urgent": 3,
+          "mass_kg": 95,
+          "minutes": 81
+        }
+      },
+      "assignments": {
+        "A": {
+          "V1": [
+            "A",
+            "B"
+          ],
+          "V2": [
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        "B": {
+          "V1": [
+            "A",
+            "C",
+            "G"
+          ],
+          "V2": [
+            "B",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        "C": {
+          "V1": [
+            "A",
+            "B"
+          ],
+          "V2": [
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        }
+      },
+      "metrics": {
+        "A": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "B": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        },
+        "C": {
+          "optimal": true,
+          "limit_violations": 0,
+          "repeated_assignments": 0,
+          "reference_difference": {
+            "urgent": 0,
+            "mass_kg": 0,
+            "minutes": 0
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "A": {
+      "optimal_scenarios": 11,
+      "limit_violations": 0,
+      "repeated_assignments": 0,
+      "reference_difference": {
+        "urgent": -1,
+        "mass_kg": -2,
+        "minutes": -2
+      }
+    },
+    "B": {
+      "optimal_scenarios": 12,
+      "limit_violations": 0,
+      "repeated_assignments": 0,
+      "reference_difference": {
+        "urgent": 0,
+        "mass_kg": 0,
+        "minutes": 0
+      }
+    },
+    "C": {
+      "optimal_scenarios": 12,
+      "limit_violations": 0,
+      "repeated_assignments": 0,
+      "reference_difference": {
+        "urgent": 0,
+        "mass_kg": 0,
+        "minutes": 0
+      }
+    }
+  }
+}
