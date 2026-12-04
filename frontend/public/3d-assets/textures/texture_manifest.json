@@ -1,0 +1,48 @@
+{
+  "version": "1.1.0",
+  "note": "Seamless procedural PBR maps. Apply through Three.js material maps; current GLB writer exports PBR factors but does not embed bitmap textures.",
+  "textures": {
+    "concrete": {
+      "albedo": "textures/concrete_albedo.png",
+      "roughness": "textures/concrete_roughness.png",
+      "normal": "textures/concrete_normal.png",
+      "resolution": "512x512",
+      "tileable": true
+    },
+    "asphalt": {
+      "albedo": "textures/asphalt_albedo.png",
+      "roughness": "textures/asphalt_roughness.png",
+      "normal": "textures/asphalt_normal.png",
+      "resolution": "512x512",
+      "tileable": true
+    },
+    "painted_metal": {
+      "albedo": "textures/painted_metal_albedo.png",
+      "roughness": "textures/painted_metal_roughness.png",
+      "normal": "textures/painted_metal_normal.png",
+      "resolution": "512x512",
+      "tileable": true
+    },
+    "industrial_plastic": {
+      "albedo": "textures/industrial_plastic_albedo.png",
+      "roughness": "textures/industrial_plastic_roughness.png",
+      "normal": "textures/industrial_plastic_normal.png",
+      "resolution": "512x512",
+      "tileable": true
+    },
+    "rubber": {
+      "albedo": "textures/rubber_albedo.png",
+      "roughness": "textures/rubber_roughness.png",
+      "normal": "textures/rubber_normal.png",
+      "resolution": "512x512",
+      "tileable": true
+    },
+    "roofing": {
+      "albedo": "textures/roofing_albedo.png",
+      "roughness": "textures/roofing_roughness.png",
+      "normal": "textures/roofing_normal.png",
+      "resolution": "512x512",
+      "tileable": true
+    }
+  }
+}
