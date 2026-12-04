@@ -25,7 +25,7 @@
 | Проверено | 62 backend tests;19 engine;36 A/B/C;31 реальный HTTP;31 JSON examples;NN и heuristic в разных venv; браузерные demo/официальные контроли |
 | Чистое окружение | новая venv + npm ci; актуальные исходники повторно:62/62,14.925с;build10.83с;19/19engine |
 | Результат эксперимента | A4/12, B8/12, C12/12;0errors/violations |
-| Публикация | IN PROGRESS: final fetch/review → commit/push только feature/team-integration → ZIP |
+| Публикация | VERIFIED: код9afb03e опубликован; ZIP создан и проверен; документационное подтверждение следует отдельным коммитом |
 | Программа | http://127.0.0.1:5173/; backend8000; локальный launcher работает |
 | Ограничения |200free/8trucks;interactive restore/compare8;NN/heuristic без гарантии;native prompts и конечное прибытие всей анимации не автоматизированы |
 | Основной отчёт | docs/team/TEAM_INTEGRATION.md; README; фактические JSON проверки docs/team |
@@ -370,3 +370,5 @@ API shift-v1 описан в README.md, INTEGRATION.md, /docs и 31 api-examples
 - VERIFIED COIN6ca:62/62backend9.038с,19/19engine,36реальныхA/B/C;C12/12,A4/12,B8/12. Новыйmainc358eff содержит greentech-final.zip: алгоритмы/веса идентичны acf5c4c; добавлены checkpoint ипримерсмены, включены. UIповторил4демо/restore+10/100nn748.5мс/start-pause-routes. Найдена недостающая закрывающая скобка fragmentShader в COIN; исправлена одной строкой без изменения материалов/дизайна; требуется повторбраузера.
 
 - FINAL_QA: свежая загрузка браузера после исправления shader — ошибок0; 3Dгород виден, start/pause маршрутов подтверждены. HTTP31/31 +QAexamples31;основнаяверсия2 не менялась. Изолированнаякопия62/62(14.925с),engine19/19,build10.83с. ОтчётTEAM_INTEGRATION.md иREADME обновлены; официальный Word повторно сверён по GreenTech стр11–14.
+
+- PUBLISHED_TEAM:9afb03e2b1c9dbe739f3349a6244da5d54804276, pushтолькоHEAD:refs/heads/feature/team-integration, ls-remoteсовпал. Mainc358eff/COIN6ca1f93/backend-qa93b47b1неизменны. ZIPrelease/GreenPulse-team-integration.zip создан изGitHEAD,CRCпроверен,NNweights/3Dassets/launcherвключены,env/caches/DBисключены. После документационного подтверждения архив пересобирается изтогоHEAD сBUILD_INFO.commit.
