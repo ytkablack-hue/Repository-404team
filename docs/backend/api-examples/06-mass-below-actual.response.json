@@ -38,7 +38,8 @@
       {
         "id": "M1",
         "mass_limit": 25.0,
-        "time_limit": 30.0
+        "time_limit": 30.0,
+        "available": true
       }
     ],
     "completed": [
@@ -150,7 +151,8 @@
         {
           "id": "M1",
           "mass_limit": 25.0,
-          "time_limit": 30.0
+          "time_limit": 30.0,
+          "available": true
         }
       ],
       "completed": [
@@ -165,6 +167,143 @@
       ],
       "version": 4
     },
+    "core": {
+      "ok": true,
+      "api_version": "1.0",
+      "model": "exact",
+      "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+      "optimal_guaranteed": true,
+      "calc_ms": 0.3,
+      "vehicles": [
+        {
+          "id": "M1",
+          "limits": {
+            "mass_kg": 25,
+            "time_min": 30
+          },
+          "selected": [
+            "A"
+          ],
+          "served": [
+            "A"
+          ],
+          "added": [],
+          "urgent": 1,
+          "mass_kg": 30,
+          "time_min": 15,
+          "left": {
+            "mass_kg": -5,
+            "time_min": 15
+          },
+          "remaining_after_served": {
+            "mass_kg": -5,
+            "time_min": 15
+          },
+          "overflow": {
+            "mass_kg": 5,
+            "time_min": 0
+          },
+          "additions_blocked": true,
+          "notes": [
+            "превышение массы: загружено 30 кг при лимите 25 кг (+5 кг)",
+            "новые заезды запрещены"
+          ]
+        }
+      ],
+      "selected": [
+        "A"
+      ],
+      "urgent": 1,
+      "mass_kg": 30,
+      "time_min": 15,
+      "deferred": [
+        {
+          "id": "B",
+          "urgent": true,
+          "blocked_by": {
+            "M1": [
+              "limit_exceeded"
+            ]
+          },
+          "explanation": "M1: лимит машины уже превышен выполненными заездами — новые заезды запрещены"
+        },
+        {
+          "id": "C",
+          "urgent": true,
+          "blocked_by": {
+            "M1": [
+              "limit_exceeded"
+            ]
+          },
+          "explanation": "M1: лимит машины уже превышен выполненными заездами — новые заезды запрещены"
+        },
+        {
+          "id": "D",
+          "urgent": false,
+          "blocked_by": {
+            "M1": [
+              "limit_exceeded"
+            ]
+          },
+          "explanation": "M1: лимит машины уже превышен выполненными заездами — новые заезды запрещены"
+        }
+      ],
+      "empty": false,
+      "empty_reason": null,
+      "input": {
+        "points": [
+          {
+            "id": "A",
+            "name": "Корпус 1",
+            "material": "Бумага",
+            "fill_pct": 90.0,
+            "mass_kg": 30.0,
+            "time_min": 15.0
+          },
+          {
+            "id": "B",
+            "name": "Столовая",
+            "material": "Пластик",
+            "fill_pct": 95.0,
+            "mass_kg": 20.0,
+            "time_min": 20.0
+          },
+          {
+            "id": "C",
+            "name": "Общежитие",
+            "material": "Стекло",
+            "fill_pct": 88.0,
+            "mass_kg": 25.0,
+            "time_min": 15.0
+          },
+          {
+            "id": "D",
+            "name": "Корпус 2",
+            "material": "Бумага",
+            "fill_pct": 60.0,
+            "mass_kg": 10.0,
+            "time_min": 10.0
+          }
+        ],
+        "vehicles": [
+          {
+            "id": "M1",
+            "mass_kg": 25.0,
+            "time_min": 30.0
+          }
+        ],
+        "served": {
+          "M1": [
+            "A"
+          ]
+        },
+        "urgent_threshold_pct": 85
+      }
+    },
+    "model": "exact",
+    "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+    "optimal_guaranteed": true,
+    "calc_ms": 0.3,
     "urgent": 1,
     "mass": 30.0,
     "time": 15.0,

@@ -12,6 +12,18 @@ class Store:
         self.path = str(path)
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("CREATE TABLE IF NOT EXISTS shift (id INTEGER PRIMARY KEY CHECK(id=1), version INTEGER NOT NULL, payload TEXT NOT NULL)")
+            db.execute("CREATE TABLE IF NOT EXISTS visual (id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL)")
+
+    def read_visual(self):
+        with closing(sqlite3.connect(self.path)) as db:
+            row=db.execute("SELECT payload FROM visual WHERE id=1").fetchone()
+        return json.loads(row[0]) if row else {}
+
+    def write_visual(self, payload):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("INSERT OR REPLACE INTO visual VALUES (1, ?)",
+                       (json.dumps(payload,ensure_ascii=False,allow_nan=False),))
+        return payload
 
     def read(self):
         with closing(sqlite3.connect(self.path)) as db:

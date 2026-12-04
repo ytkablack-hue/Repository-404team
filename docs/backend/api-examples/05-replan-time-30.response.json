@@ -38,7 +38,8 @@
       {
         "id": "M1",
         "mass_limit": 50.0,
-        "time_limit": 30.0
+        "time_limit": 30.0,
+        "available": true
       }
     ],
     "completed": [
@@ -143,7 +144,8 @@
         {
           "id": "M1",
           "mass_limit": 50.0,
-          "time_limit": 30.0
+          "time_limit": 30.0,
+          "available": true
         }
       ],
       "completed": [
@@ -158,6 +160,134 @@
       ],
       "version": 3
     },
+    "core": {
+      "ok": true,
+      "api_version": "1.0",
+      "model": "exact",
+      "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+      "optimal_guaranteed": true,
+      "calc_ms": 0.3,
+      "vehicles": [
+        {
+          "id": "M1",
+          "limits": {
+            "mass_kg": 50,
+            "time_min": 30
+          },
+          "selected": [
+            "A",
+            "D"
+          ],
+          "served": [
+            "A"
+          ],
+          "added": [
+            "D"
+          ],
+          "urgent": 1,
+          "mass_kg": 40,
+          "time_min": 25,
+          "left": {
+            "mass_kg": 10,
+            "time_min": 5
+          },
+          "remaining_after_served": {
+            "mass_kg": 20,
+            "time_min": 15
+          },
+          "overflow": {
+            "mass_kg": 0,
+            "time_min": 0
+          },
+          "additions_blocked": false,
+          "notes": []
+        }
+      ],
+      "selected": [
+        "A",
+        "D"
+      ],
+      "urgent": 1,
+      "mass_kg": 40,
+      "time_min": 25,
+      "deferred": [
+        {
+          "id": "B",
+          "urgent": true,
+          "blocked_by": {
+            "M1": [
+              "alone_time"
+            ]
+          },
+          "explanation": "M1: дольше остатка лимита времени даже без других новых точек"
+        },
+        {
+          "id": "C",
+          "urgent": true,
+          "blocked_by": {
+            "M1": [
+              "alone_mass"
+            ]
+          },
+          "explanation": "M1: тяжелее остатка лимита массы даже без других новых точек"
+        }
+      ],
+      "empty": false,
+      "empty_reason": null,
+      "input": {
+        "points": [
+          {
+            "id": "A",
+            "name": "Корпус 1",
+            "material": "Бумага",
+            "fill_pct": 90.0,
+            "mass_kg": 30.0,
+            "time_min": 15.0
+          },
+          {
+            "id": "B",
+            "name": "Столовая",
+            "material": "Пластик",
+            "fill_pct": 95.0,
+            "mass_kg": 20.0,
+            "time_min": 20.0
+          },
+          {
+            "id": "C",
+            "name": "Общежитие",
+            "material": "Стекло",
+            "fill_pct": 88.0,
+            "mass_kg": 25.0,
+            "time_min": 15.0
+          },
+          {
+            "id": "D",
+            "name": "Корпус 2",
+            "material": "Бумага",
+            "fill_pct": 60.0,
+            "mass_kg": 10.0,
+            "time_min": 10.0
+          }
+        ],
+        "vehicles": [
+          {
+            "id": "M1",
+            "mass_kg": 50.0,
+            "time_min": 30.0
+          }
+        ],
+        "served": {
+          "M1": [
+            "A"
+          ]
+        },
+        "urgent_threshold_pct": 85
+      }
+    },
+    "model": "exact",
+    "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+    "optimal_guaranteed": true,
+    "calc_ms": 0.3,
     "urgent": 1,
     "mass": 40.0,
     "time": 25.0,

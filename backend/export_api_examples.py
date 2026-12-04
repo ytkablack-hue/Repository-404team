@@ -75,9 +75,13 @@ def main():
     files = generate()
     if args.check:
         for name, content in files.items():
-            if json.loads((destination/name).read_text(encoding="utf-8")) != content:
+            def semantic(value):
+                if isinstance(value,dict):return {k:semantic(v) for k,v in value.items() if k!='calc_ms'}
+                if isinstance(value,list):return [semantic(v) for v in value]
+                return value
+            if semantic(json.loads((destination/name).read_text(encoding="utf-8"))) != semantic(content):
                 raise RuntimeError(f"API example is outdated: {name}")
-        print(f"{len(files)} API example files match real responses")
+        print(f"{len(files)} API example files match real responses (excluding variable calc_ms)")
     else:
         destination.mkdir(parents=True, exist_ok=True)
         for name, content in files.items():

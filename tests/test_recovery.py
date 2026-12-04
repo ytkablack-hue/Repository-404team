@@ -64,12 +64,12 @@ class RecoveryChecks(unittest.TestCase):
         from pydantic import ValidationError
         from backend.models import Shift
         shift=initial()
-        shift.points=[shift.points[0].model_copy(update={'id':str(i)}) for i in range(9)]
-        with self.assertRaisesRegex(ValidationError,'at most 8'):
+        shift.points=[shift.points[0].model_copy(update={'id':str(i)}) for i in range(201)]
+        with self.assertRaisesRegex(ValidationError,'at most 200'):
             Shift.model_validate(shift.model_dump())
         shift.completed=[CompletedVisit(point_id='0',truck_id='M1',mass=30,time=15,fill=90,sequence=1)]
         accepted=Shift.model_validate(shift.model_dump())
-        self.assertEqual(len(accepted.points),9)
+        self.assertEqual(len(accepted.points),201)
 
     def test_required_breakdown_minimum_is_ten_minutes(self):
         shift = initial("fleet")

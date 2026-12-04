@@ -1,0 +1,139 @@
+{
+  "request": {
+    "shift": {
+      "urgent_threshold_pct": 85,
+      "vehicles": [
+        {
+          "id": "V1",
+          "mass_kg": 45,
+          "time_min": 35
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "name": "Корпус 1",
+          "material": "Бумага",
+          "fill_pct": 90,
+          "mass_kg": 30,
+          "time_min": 15
+        },
+        {
+          "id": "B",
+          "name": "Столовая",
+          "material": "Пластик",
+          "fill_pct": 95,
+          "mass_kg": 20,
+          "time_min": 20
+        },
+        {
+          "id": "C",
+          "name": "Общежитие",
+          "material": "Стекло",
+          "fill_pct": 88,
+          "mass_kg": 25,
+          "time_min": 15
+        },
+        {
+          "id": "D",
+          "name": "Корпус 2",
+          "material": "Бумага",
+          "fill_pct": 60,
+          "mass_kg": 10,
+          "time_min": 10
+        }
+      ]
+    }
+  },
+  "response": {
+    "ok": true,
+    "api_version": "1.0",
+    "modes": {
+      "A": {
+        "vehicles": [
+          {
+            "id": "V1",
+            "selected": [
+              "A",
+              "D"
+            ],
+            "mass_kg": 40,
+            "time_min": 25
+          }
+        ],
+        "selected": [
+          "A",
+          "D"
+        ],
+        "urgent": 1,
+        "mass_kg": 40,
+        "time_min": 25,
+        "calc_ms": 0.3,
+        "loss_vs_C": {
+          "urgent": 1,
+          "mass_kg": 5,
+          "time_min": -10
+        }
+      },
+      "B": {
+        "vehicles": [
+          {
+            "id": "V1",
+            "selected": [
+              "B",
+              "C"
+            ],
+            "mass_kg": 45,
+            "time_min": 35
+          }
+        ],
+        "selected": [
+          "B",
+          "C"
+        ],
+        "urgent": 2,
+        "mass_kg": 45,
+        "time_min": 35,
+        "calc_ms": 0.3,
+        "loss_vs_C": {
+          "urgent": 0,
+          "mass_kg": 0,
+          "time_min": 0
+        }
+      },
+      "C": {
+        "vehicles": [
+          {
+            "id": "V1",
+            "selected": [
+              "B",
+              "C"
+            ],
+            "mass_kg": 45,
+            "time_min": 35
+          }
+        ],
+        "selected": [
+          "B",
+          "C"
+        ],
+        "urgent": 2,
+        "mass_kg": 45,
+        "time_min": 35,
+        "calc_ms": 0.3,
+        "model": "exact",
+        "loss_vs_C": {
+          "urgent": 0,
+          "mass_kg": 0,
+          "time_min": 0
+        }
+      }
+    },
+    "best": "C",
+    "description": {
+      "A": "точки по порядку ID, каждая — первой машине, где хватает обоих лимитов",
+      "B": "сначала лучший рейс последней машины, затем предыдущей по оставшимся точкам",
+      "C": "совместная оптимизация всех машин (как plan)"
+    }
+  }
+}

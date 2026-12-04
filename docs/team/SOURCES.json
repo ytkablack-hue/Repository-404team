@@ -1,0 +1,14 @@
+{
+  "remote_refs": {
+    "main": "c358eff27e6d92736e4d65d9e771f8bf3bad798e",
+    "COIN": "6ca1f934dc10f8bea69c7ca986955d973b08408a",
+    "feature/backend-qa": "93b47b16d3a33ca776bba958670eb22952f84789"
+  },
+  "coin_engine_css_identical_files": 96,
+  "coin_engine_changes": [
+    "frontend/packages/greentech-3d-engine/src/world/ProceduralCity.tsx"
+  ],
+  "engine_change_reason": "ProceduralCity: missing fragment main closing brace; observed WebGL compile failure; no material/design changes",
+  "core": "core API/optimizer/modes/restore/risk and model weights identical to main greentech-final.zip",
+  "nn_change": "lazy training-only nn_select/gen_shift import in make/test to avoid sklearn dependency at inference"
+}

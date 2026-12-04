@@ -1,0 +1,292 @@
+{
+  "request": {
+    "shift": {
+      "urgent_threshold_pct": 85,
+      "vehicles": [
+        {
+          "id": "V1",
+          "mass_kg": 30,
+          "time_min": 20
+        },
+        {
+          "id": "V2",
+          "mass_kg": 45,
+          "time_min": 25
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "name": "Корпус 1",
+          "material": "Бумага",
+          "fill_pct": 90,
+          "mass_kg": 30,
+          "time_min": 15
+        },
+        {
+          "id": "B",
+          "name": "Столовая",
+          "material": "Пластик",
+          "fill_pct": 95,
+          "mass_kg": 20,
+          "time_min": 20
+        },
+        {
+          "id": "C",
+          "name": "Общежитие",
+          "material": "Стекло",
+          "fill_pct": 88,
+          "mass_kg": 25,
+          "time_min": 15
+        },
+        {
+          "id": "D",
+          "name": "Корпус 2",
+          "material": "Бумага",
+          "fill_pct": 60,
+          "mass_kg": 10,
+          "time_min": 10
+        }
+      ],
+      "served": {
+        "V1": [
+          "A"
+        ]
+      }
+    },
+    "previous_plan": {
+      "selected": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  },
+  "response": {
+    "ok": true,
+    "api_version": "1.0",
+    "current": {
+      "vehicles": [
+        {
+          "id": "V1",
+          "selected": [
+            "A"
+          ],
+          "mass_kg": 30,
+          "time_min": 15
+        },
+        {
+          "id": "V2",
+          "selected": [
+            "C",
+            "D"
+          ],
+          "mass_kg": 35,
+          "time_min": 25
+        }
+      ],
+      "selected": [
+        "A",
+        "C",
+        "D"
+      ],
+      "urgent": 2,
+      "mass_kg": 65,
+      "time_min": 40
+    },
+    "points": [
+      {
+        "id": "B",
+        "already_in_plan": false,
+        "vehicles": [
+          {
+            "vehicle": "V1",
+            "time_only": null,
+            "time_only_reason": "невозможно: проверены все 8 точек излома; дальше набор допустимых планов не меняется",
+            "mass_only": null,
+            "mass_only_reason": "невозможно: проверены все 8 точек излома; дальше набор допустимых планов не меняется",
+            "pareto": [
+              {
+                "add_mass_kg": 20,
+                "add_time_min": 15,
+                "new_limits": {
+                  "mass_kg": 50,
+                  "time_min": 35
+                },
+                "plan": {
+                  "vehicles": [
+                    {
+                      "id": "V1",
+                      "selected": [
+                        "A",
+                        "B"
+                      ],
+                      "mass_kg": 50,
+                      "time_min": 35
+                    },
+                    {
+                      "id": "V2",
+                      "selected": [
+                        "C",
+                        "D"
+                      ],
+                      "mass_kg": 35,
+                      "time_min": 25
+                    }
+                  ],
+                  "selected": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "urgent": 3,
+                  "mass_kg": 85,
+                  "time_min": 60
+                }
+              },
+              {
+                "add_mass_kg": 25,
+                "add_time_min": 10,
+                "new_limits": {
+                  "mass_kg": 55,
+                  "time_min": 30
+                },
+                "plan": {
+                  "vehicles": [
+                    {
+                      "id": "V1",
+                      "selected": [
+                        "A",
+                        "C"
+                      ],
+                      "mass_kg": 55,
+                      "time_min": 30
+                    },
+                    {
+                      "id": "V2",
+                      "selected": [
+                        "B"
+                      ],
+                      "mass_kg": 20,
+                      "time_min": 20
+                    }
+                  ],
+                  "selected": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "urgent": 3,
+                  "mass_kg": 75,
+                  "time_min": 50
+                }
+              }
+            ]
+          },
+          {
+            "vehicle": "V2",
+            "time_only": {
+              "add_mass_kg": 0,
+              "add_time_min": 10,
+              "new_limits": {
+                "mass_kg": 45,
+                "time_min": 35
+              },
+              "plan": {
+                "vehicles": [
+                  {
+                    "id": "V1",
+                    "selected": [
+                      "A"
+                    ],
+                    "mass_kg": 30,
+                    "time_min": 15
+                  },
+                  {
+                    "id": "V2",
+                    "selected": [
+                      "B",
+                      "C"
+                    ],
+                    "mass_kg": 45,
+                    "time_min": 35
+                  }
+                ],
+                "selected": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "urgent": 3,
+                "mass_kg": 75,
+                "time_min": 50
+              },
+              "checked_below": [
+                {
+                  "add": 0,
+                  "selected": [
+                    "A",
+                    "C",
+                    "D"
+                  ]
+                },
+                {
+                  "add": 5,
+                  "selected": [
+                    "A",
+                    "C",
+                    "D"
+                  ]
+                }
+              ]
+            },
+            "mass_only": null,
+            "mass_only_reason": "невозможно: проверены все 2 точек излома; дальше набор допустимых планов не меняется",
+            "pareto": [
+              {
+                "add_mass_kg": 0,
+                "add_time_min": 10,
+                "new_limits": {
+                  "mass_kg": 45,
+                  "time_min": 35
+                },
+                "plan": {
+                  "vehicles": [
+                    {
+                      "id": "V1",
+                      "selected": [
+                        "A"
+                      ],
+                      "mass_kg": 30,
+                      "time_min": 15
+                    },
+                    {
+                      "id": "V2",
+                      "selected": [
+                        "B",
+                        "C"
+                      ],
+                      "mass_kg": 45,
+                      "time_min": 35
+                    }
+                  ],
+                  "selected": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "urgent": 3,
+                  "mass_kg": 75,
+                  "time_min": 50
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "calc_ms": 0.4,
+    "note": "минимум по каждой машине отдельно; точка должна попасть в ОПТИМАЛЬНЫЙ план после полного пересчёта"
+  }
+}

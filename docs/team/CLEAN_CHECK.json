@@ -1,0 +1,23 @@
+{
+  "status": "VERIFIED",
+  "python_install": "new venv; pip install -r requirements-lock.txt -r requirements-nn-lock.txt",
+  "frontend_install": "separate source copy; npm ci; no node_modules or dist copied",
+  "tests_passed": 62,
+  "tests_failed": 0,
+  "tests_seconds": 14.925,
+  "engine_tests_passed": 19,
+  "frontend_build_seconds": 10.83,
+  "frontend_asset": "index-CdZbTgpK.js",
+  "source_copy_matches": true,
+  "experiment_rows": 36,
+  "core_smoke": "15/15",
+  "real_http_requests": 31,
+  "main_sqlite_api_unchanged": true,
+  "main_version": 2,
+  "locks_sha256": {
+    "requirements-lock.txt": "45108843c7a35fd09ad834bd84d5f9f5c1345f2b736c4e547839396ca4b57a3d",
+    "requirements-nn-lock.txt": "72623915b29262904b5826fbd7aa293dbc428be02852bfa7125706929a6dd7eb",
+    "frontend/package-lock.json": "d66f25cba26479120adc190c4a2499cce1965f5bea005bc739db88cc5b77534d"
+  },
+  "latest_source_rechecked": "New COIN6ca + mainc358eff copied into same isolated, clean-installed environment; lockfiles unchanged; build and tests repeated"
+}

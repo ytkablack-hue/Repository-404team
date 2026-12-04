@@ -1,0 +1,251 @@
+{
+  "category": "vehicles",
+  "version": "1.0.0",
+  "assets": [
+    {
+      "asset_id": "truck_large",
+      "file_path": "vehicles/truck_large.glb",
+      "category": "vehicles",
+      "description": "Large rear-loader garbage truck, 6x4, cab-over, tipping compactor body",
+      "dimensions_m": {
+        "width_x": 2.66,
+        "height_y": 3.31,
+        "length_z": 10.47
+      },
+      "materials": [
+        "GT_PaintedMetal_Graphite",
+        "GT_RawMetal",
+        "GT_PaintedMetal_White",
+        "GT_Glass",
+        "GT_Light_Headlamp",
+        "GT_StateIndicator",
+        "GT_Rubber",
+        "GT_PaintedMetal_Green",
+        "GT_Light_Tail"
+      ],
+      "animations": [
+        {
+          "name": "WheelSpin",
+          "duration_s": 1.0,
+          "loop": true
+        },
+        {
+          "name": "SteerSweep",
+          "duration_s": 3.0,
+          "loop": false
+        },
+        {
+          "name": "Loading",
+          "duration_s": 5.0,
+          "loop": false
+        },
+        {
+          "name": "Unloading",
+          "duration_s": 11.0,
+          "loop": false
+        }
+      ],
+      "interactive_nodes": {
+        "cab": [
+          "Cab"
+        ],
+        "state_lamp": [
+          "StateLamp"
+        ],
+        "steer": [
+          "Steer_F_L",
+          "Steer_F_R"
+        ],
+        "wheel": [
+          "Wheel_F_L",
+          "Wheel_F_R",
+          "Wheel_R1_L",
+          "Wheel_R1_R",
+          "Wheel_R2_L",
+          "Wheel_R2_R"
+        ],
+        "tipper": [
+          "Body_Tipper"
+        ],
+        "body": [
+          "Body"
+        ],
+        "tailgate": [
+          "Tailgate"
+        ],
+        "packer": [
+          "Packer"
+        ],
+        "lifter": [
+          "Lifter"
+        ]
+      },
+      "triangles": 2260,
+      "file_bytes": 144684,
+      "origin": "bottom-centre on ground",
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "truck_medium",
+      "file_path": "vehicles/truck_medium.glb",
+      "category": "vehicles",
+      "description": "Medium rear-loader garbage truck, 4x2, cab-over, tipping compactor body",
+      "dimensions_m": {
+        "width_x": 2.56,
+        "height_y": 3.16,
+        "length_z": 8.27
+      },
+      "materials": [
+        "GT_PaintedMetal_Graphite",
+        "GT_RawMetal",
+        "GT_PaintedMetal_White",
+        "GT_Glass",
+        "GT_Light_Headlamp",
+        "GT_StateIndicator",
+        "GT_Rubber",
+        "GT_PaintedMetal_Green",
+        "GT_Light_Tail"
+      ],
+      "animations": [
+        {
+          "name": "WheelSpin",
+          "duration_s": 1.0,
+          "loop": true
+        },
+        {
+          "name": "SteerSweep",
+          "duration_s": 3.0,
+          "loop": false
+        },
+        {
+          "name": "Loading",
+          "duration_s": 5.0,
+          "loop": false
+        },
+        {
+          "name": "Unloading",
+          "duration_s": 11.0,
+          "loop": false
+        }
+      ],
+      "interactive_nodes": {
+        "cab": [
+          "Cab"
+        ],
+        "state_lamp": [
+          "StateLamp"
+        ],
+        "steer": [
+          "Steer_F_L",
+          "Steer_F_R"
+        ],
+        "wheel": [
+          "Wheel_F_L",
+          "Wheel_F_R",
+          "Wheel_R1_L",
+          "Wheel_R1_R"
+        ],
+        "tipper": [
+          "Body_Tipper"
+        ],
+        "body": [
+          "Body"
+        ],
+        "tailgate": [
+          "Tailgate"
+        ],
+        "packer": [
+          "Packer"
+        ],
+        "lifter": [
+          "Lifter"
+        ]
+      },
+      "triangles": 1700,
+      "file_bytes": 115136,
+      "origin": "bottom-centre on ground",
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "truck_compact",
+      "file_path": "vehicles/truck_compact.glb",
+      "category": "vehicles",
+      "description": "Compact collection truck, 4x2, narrow body for tight streets",
+      "dimensions_m": {
+        "width_x": 2.16,
+        "height_y": 2.708,
+        "length_z": 6.07
+      },
+      "materials": [
+        "GT_PaintedMetal_Graphite",
+        "GT_RawMetal",
+        "GT_PaintedMetal_White",
+        "GT_Glass",
+        "GT_Light_Headlamp",
+        "GT_StateIndicator",
+        "GT_Rubber",
+        "GT_PaintedMetal_Green",
+        "GT_Light_Tail"
+      ],
+      "animations": [
+        {
+          "name": "WheelSpin",
+          "duration_s": 1.0,
+          "loop": true
+        },
+        {
+          "name": "SteerSweep",
+          "duration_s": 3.0,
+          "loop": false
+        },
+        {
+          "name": "Loading",
+          "duration_s": 5.0,
+          "loop": false
+        },
+        {
+          "name": "Unloading",
+          "duration_s": 11.0,
+          "loop": false
+        }
+      ],
+      "interactive_nodes": {
+        "cab": [
+          "Cab"
+        ],
+        "state_lamp": [
+          "StateLamp"
+        ],
+        "steer": [
+          "Steer_F_L",
+          "Steer_F_R"
+        ],
+        "wheel": [
+          "Wheel_F_L",
+          "Wheel_F_R",
+          "Wheel_R1_L",
+          "Wheel_R1_R"
+        ],
+        "tipper": [
+          "Body_Tipper"
+        ],
+        "body": [
+          "Body"
+        ],
+        "tailgate": [
+          "Tailgate"
+        ],
+        "packer": [
+          "Packer"
+        ],
+        "lifter": [
+          "Lifter"
+        ]
+      },
+      "triangles": 1700,
+      "file_bytes": 115704,
+      "origin": "bottom-centre on ground",
+      "version": "1.0.0"
+    }
+  ]
+}

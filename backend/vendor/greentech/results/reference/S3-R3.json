@@ -1,0 +1,85 @@
+{
+ "scenario": "S3-R3",
+ "input": {
+  "urgent_threshold_pct": 85,
+  "vehicles": [
+   {
+    "id": "V1",
+    "mass_kg": 40,
+    "time_min": 25
+   },
+   {
+    "id": "V2",
+    "mass_kg": 45,
+    "time_min": 30
+   }
+  ],
+  "points": [
+   {
+    "id": "P1",
+    "fill_pct": 97,
+    "mass_kg": 15,
+    "time_min": 10
+   },
+   {
+    "id": "P2",
+    "fill_pct": 97,
+    "mass_kg": 5,
+    "time_min": 15
+   },
+   {
+    "id": "P3",
+    "fill_pct": 50,
+    "mass_kg": 15,
+    "time_min": 15
+   },
+   {
+    "id": "P4",
+    "fill_pct": 80,
+    "mass_kg": 15,
+    "time_min": 10
+   },
+   {
+    "id": "P5",
+    "fill_pct": 97,
+    "mass_kg": 25,
+    "time_min": 15
+   },
+   {
+    "id": "P6",
+    "fill_pct": 80,
+    "mass_kg": 25,
+    "time_min": 10
+   },
+   {
+    "id": "P7",
+    "fill_pct": 80,
+    "mass_kg": 20,
+    "time_min": 10
+   }
+  ],
+  "served": {
+   "V1": [
+    "P1"
+   ]
+  }
+ },
+ "metrics": {
+  "urgent": 3,
+  "mass_kg": 70,
+  "time_min": 50
+ },
+ "plan": {
+  "V1": [
+   "P1",
+   "P5"
+  ],
+  "V2": [
+   "P2",
+   "P6"
+  ]
+ },
+ "optimal_plans": 2,
+ "checked_plans": 729,
+ "time_ms": 8.32
+}

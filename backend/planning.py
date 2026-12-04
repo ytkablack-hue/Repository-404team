@@ -1,4 +1,4 @@
-"""Adapter to the unchanged team kernel from origin/main df9e8fc."""
+"""Adapter to the team branch-and-bound search from main archive 2777a23."""
 from importlib import import_module
 from fractions import Fraction
 
@@ -9,52 +9,38 @@ class OptimizerUnavailable(Exception):
     pass
 
 
-def team_solver(shift: Shift):
-    done = {v.point_id for v in shift.completed}
-    if sum(p.id not in done for p in shift.points) > MAX_FREE_POINTS:
-        raise ValueError(f"points: at most {MAX_FREE_POINTS} uncompleted points are supported")
+def core_plan(shift):
     try:
-        module = import_module("backend.greenpulse.optimizer")
+        module = import_module("backend.core_bridge")
+        return module.plan(shift)
     except ModuleNotFoundError as exc:
-        if exc.name not in {"backend.greenpulse", "backend.greenpulse.optimizer"}:
+        if exc.name not in {"backend.core_bridge", "backend.vendor.greentech.core.api", "backend.greenpulse.optimizer"}:
             raise
-        raise OptimizerUnavailable("Team kernel backend.greenpulse.optimizer is not installed") from exc
-    if not callable(getattr(module, "optimize", None)):
-        raise ValueError("Team kernel must export callable optimize(points, vehicles)")
-    # Reverse ID order makes the kernel's first equal optimum satisfy the
-    # single-truck alphabetical tie-break (positive loads exclude prefix ties).
-    points = [module.Point(p.id, p.name, p.material, p.fill,
-                           Fraction(str(p.mass)), Fraction(str(p.time)))
-              for p in sorted(shift.points, key=lambda p: p.id, reverse=True) if p.id not in done]
-    vehicles = []
-    for truck in shift.trucks:
-        history = [v for v in shift.completed if v.truck_id == truck.id]
-        mass = Fraction(str(truck.mass_limit)) - sum(Fraction(str(v.mass)) for v in history)
-        time = Fraction(str(truck.time_limit)) - sum(Fraction(str(v.time)) for v in history)
-        vehicles.append(module.Vehicle(truck.id, max(0, mass), max(0, time), mass >= 0 and time >= 0))
-    if len(vehicles) == 1:
-        unused = "__disabled__"
-        while unused == vehicles[0].id:
-            unused += "_"
-        vehicles.append(module.Vehicle(unused, 0, 0, False))
-    result = module.optimize(points, vehicles)
-    return {t.id: sorted(result.assignments[t.id]) for t in shift.trucks}
+        raise OptimizerUnavailable("Team core/api.py is not installed") from exc
+
+
+def team_solver(shift: Shift):
+    from .core_bridge import assignments
+    return assignments(core_plan(shift))
 
 
 def optimizer_status():
     try:
-        module = import_module("backend.greenpulse.optimizer")
-        if not callable(getattr(module, "optimize", None)):
-            return {"optimizer": "invalid", "optimizer_ready": False}
-    except ModuleNotFoundError:
-        return {"optimizer": "missing", "optimizer_ready": False}
+        module=import_module("backend.core_bridge").core()
+        return {"optimizer":"core.api.plan", "optimizer_ready":callable(module.plan),
+                "max_exact_free_points":module.BIG_SHIFT_FREE_POINTS,
+                "exact_deadline_ms":int(module.EXACT_DEADLINE_S*1000)}
     except Exception:
-        return {"optimizer": "invalid", "optimizer_ready": False}
-    return {"optimizer": "greenpulse.optimize", "optimizer_ready": True}
+        return {"optimizer":"missing", "optimizer_ready":False}
 
 
 def make_plan(shift: Shift, solver=team_solver):
-    assignments = solver(shift.model_copy(deep=True))
+    core_result = core_plan(shift.model_copy(deep=True)) if solver is team_solver else None
+    if core_result is not None:
+        from .core_bridge import assignments as core_assignments
+        assignments = core_assignments(core_result)
+    else:
+        assignments = solver(shift.model_copy(deep=True))
     points = {p.id: p for p in shift.points}
     done = {v.point_id for v in shift.completed}
     if not isinstance(assignments, dict) or set(assignments) != {t.id for t in shift.trucks}:
@@ -75,7 +61,7 @@ def make_plan(shift: Shift, solver=team_solver):
         mass = actual_mass + sum(Fraction(str(points[p].mass)) for p in ids)
         time = actual_time + sum(Fraction(str(points[p].time)) for p in ids)
         mass_limit, time_limit = Fraction(str(truck.mass_limit)), Fraction(str(truck.time_limit))
-        if ids and (mass > mass_limit or time > time_limit):
+        if ids and (not truck.available or mass > mass_limit or time > time_limit):
             raise ValueError(f"optimizer: new assignment exceeds {truck.id} limits")
         rows.append(dict(truck_id=truck.id, planned=ids,
                          completed=[v.model_dump() for v in history],
@@ -93,7 +79,7 @@ def make_plan(shift: Shift, solver=team_solver):
         for truck, row in zip(shift.trucks, rows):
             reasons[truck.id] = [name for name, exceeded in (
                 ("mass", row["mass"] + Fraction(str(point.mass)) > Fraction(str(truck.mass_limit))),
-                ("time", row["time"] + Fraction(str(point.time)) > Fraction(str(truck.time_limit)))) if exceeded]
+                ("time", row["time"] + Fraction(str(point.time)) > Fraction(str(truck.time_limit)))) if exceeded] + ([] if truck.available else ["unavailable"])
         deferred.append(dict(point_id=point.id, urgent=point.fill >= 85,
                              reasons=reasons, scope="addition_to_current_plan"))
     total_mass, total_time = sum(r["mass"] for r in rows), sum(r["time"] for r in rows)
@@ -101,6 +87,8 @@ def make_plan(shift: Shift, solver=team_solver):
         for field in ("actual_mass", "actual_time", "mass", "time", "remaining_mass", "remaining_time", "excess_mass", "excess_time"):
             row[field] = float(row[field])
     return dict(trucks=rows, deferred=deferred, inputs=shift.model_dump(),
+                **({"core":core_result,"model":core_result["model"],"model_reason":core_result["model_reason"],
+                    "optimal_guaranteed":core_result["optimal_guaranteed"],"calc_ms":core_result["calc_ms"]} if core_result else {}),
                 urgent=sum(v.fill >= 85 for v in shift.completed) +
                        sum(points[p].fill >= 85 for row in rows for p in row["planned"]),
                 mass=float(total_mass), time=float(total_time),

@@ -1,0 +1,120 @@
+{
+  "request": {
+    "shift": {
+      "urgent_threshold_pct": 85,
+      "vehicles": [
+        {
+          "id": "V1",
+          "mass_kg": 30,
+          "time_min": 20
+        },
+        {
+          "id": "V2",
+          "mass_kg": 45,
+          "time_min": 35
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "name": "Корпус 1",
+          "material": "Бумага",
+          "fill_pct": 90,
+          "mass_kg": 30,
+          "time_min": 15
+        },
+        {
+          "id": "B",
+          "name": "Столовая",
+          "material": "Пластик",
+          "fill_pct": 95,
+          "mass_kg": 20,
+          "time_min": 20
+        },
+        {
+          "id": "C",
+          "name": "Общежитие",
+          "material": "Стекло",
+          "fill_pct": 88,
+          "mass_kg": 25,
+          "time_min": 15
+        },
+        {
+          "id": "D",
+          "name": "Корпус 2",
+          "material": "Бумага",
+          "fill_pct": 60,
+          "mass_kg": 10,
+          "time_min": 10
+        }
+      ]
+    },
+    "plan": {
+      "V1": [
+        "A"
+      ],
+      "V2": [
+        "B",
+        "C"
+      ]
+    }
+  },
+  "response": {
+    "ok": true,
+    "api_version": "1.0",
+    "plan": {
+      "V1": [
+        "A"
+      ],
+      "V2": [
+        "B",
+        "C"
+      ]
+    },
+    "p_all_ok": 0.13155,
+    "ci95": [
+      0.1268655467461186,
+      0.1362344532538814
+    ],
+    "vehicles": [
+      {
+        "vehicle": "V1",
+        "p_mass_ok": 0.5031,
+        "p_time_ok": 0.97695,
+        "p_ok": 0.49105,
+        "mass_kg_p95": 32.70000996081856,
+        "time_min_p95": 18.961789680040884,
+        "limits": {
+          "mass_kg": 30.0,
+          "time_min": 20.0
+        }
+      },
+      {
+        "vehicle": "V2",
+        "p_mass_ok": 0.50345,
+        "p_time_ok": 0.5205,
+        "p_ok": 0.26275,
+        "mass_kg_p95": 48.07016108634572,
+        "time_min_p95": 41.5309297076388,
+        "limits": {
+          "mass_kg": 45.0,
+          "time_min": 35.0
+        }
+      }
+    ],
+    "weakest": {
+      "vehicle": "V1",
+      "limit": "mass",
+      "p_ok": 0.5031
+    },
+    "model": {
+      "scenarios": 20000,
+      "seed": 2026,
+      "time_cv": 0.15,
+      "mass_rel_error": 0.1,
+      "traffic_common_share": 0.0,
+      "served_known_exactly": true
+    },
+    "calc_ms": 0.4
+  }
+}

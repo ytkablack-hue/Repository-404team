@@ -1,0 +1,112 @@
+{
+  "runs": [
+    {
+      "id": "КП-1", "shift": "shift_base.json",
+      "source": "Проверка прототипа, контрольный прогон 1 (одна машина)",
+      "steps": [
+        { "action": "set_limits", "vehicle": "V1", "mass_kg": 50, "time_min": 35,
+          "expect": { "selected": ["A", "B"], "urgent": 2, "mass_kg": 50, "time_min": 35,
+                      "deferred_reasons": { "C": { "V1": ["mass", "time"] } } },
+          "expected_text": "A+B: две срочные точки, 50 кг, 35 минут. C нельзя добавить ни по весу, ни по времени." }
+      ]
+    },
+    {
+      "id": "КП-2", "shift": "shift_base.json",
+      "source": "Проверка прототипа, контрольный прогон 2 (одна машина)",
+      "steps": [
+        { "action": "set_limits", "vehicle": "V1", "time_min": 30,
+          "expect": { "selected": ["A", "D"], "urgent": 1, "mass_kg": 40, "time_min": 25,
+                      "combo_violations": { "V1": { "A+C": ["mass"] } } },
+          "expected_text": "A+D: одна срочная точка, 40 кг, 25 минут. A+C превышает лимит массы." }
+      ]
+    },
+    {
+      "id": "КП-3", "shift": "shift_base.json",
+      "source": "Проверка прототипа, контрольный прогон 3 (одна машина)",
+      "steps": [
+        { "action": "set_limits", "vehicle": "V1", "time_min": 9,
+          "expect": { "selected": [], "urgent": 0, "mass_kg": 0, "time_min": 0, "empty": true },
+          "expected_text": "Нет доступных заездов. Итоги равны нулю, прежний план снят." }
+      ]
+    },
+    {
+      "id": "КП-4", "shift": "shift_base.json",
+      "source": "Проверка прототипа, контрольный прогон 4 — перепланирование (одна машина)",
+      "steps": [
+        { "action": "check",
+          "expect": { "selected": ["A", "B"], "mass_kg": 50, "time_min": 35 },
+          "expected_text": "Стартовый план A+B при 50 кг и 35 минутах." },
+        { "action": "mark_served", "point": "A" },
+        { "action": "set_limits", "vehicle": "V1", "time_min": 30,
+          "expect": { "selected": ["A", "D"], "mass_kg": 40, "time_min": 25,
+                      "vehicles": { "V1": { "served": ["A"], "added": ["D"],
+                                            "remaining_after_served": { "mass_kg": 20, "time_min": 15 } } } },
+          "expected_text": "После A остаётся 20 кг и 15 минут. Из новых заездов подходит D: весь рейс A+D = 40 кг и 25 минут." },
+        { "action": "set_limits", "vehicle": "V1", "mass_kg": 25,
+          "expect": { "selected": ["A"], "mass_kg": 30, "time_min": 15,
+                      "vehicles": { "V1": { "served": ["A"], "added": [],
+                                            "overflow": { "mass_kg": 5, "time_min": 0 }, "additions_blocked": true } } },
+          "expected_text": "При лимите 25 кг уже загруженные 30 кг дают превышение 5 кг. Новые точки не добавляются." }
+      ]
+    },
+    {
+      "id": "СР-1", "shift": "shift_base.json",
+      "source": "Сравнительный эксперимент (одна машина): улучшенный выигрывает",
+      "steps": [
+        { "action": "set_limits", "vehicle": "V1", "mass_kg": 45, "time_min": 35,
+          "expect": { "selected": ["B", "C"], "urgent": 2, "mass_kg": 45, "time_min": 35,
+                      "baseline": { "selected": ["A", "D"], "urgent": 1 } },
+          "expected_text": "Базовый план A+D вывозит одну срочную точку; улучшенный B+C — две." }
+      ]
+    },
+    {
+      "id": "СР-2", "shift": "shift_base.json",
+      "source": "Сравнительный эксперимент (одна машина): оба способа равны — смена выбрана нами",
+      "steps": [
+        { "action": "check",
+          "expect": { "selected": ["A", "B"], "urgent": 2, "mass_kg": 50, "time_min": 35,
+                      "baseline": { "selected": ["A", "B"], "urgent": 2 } },
+          "expected_text": "При 50 кг / 35 мин оба способа дают A+B." }
+      ]
+    },
+    {
+      "id": "ДМ-1", "shift": "shift_fleet.json",
+      "source": "Обязательное испытание: контрольная смена, две машины",
+      "steps": [
+        { "action": "check",
+          "expect": { "urgent": 3, "mass_kg": 75,
+                      "vehicles": { "V1": { "selected": ["A"], "mass_kg": 30, "time_min": 15 },
+                                    "V2": { "selected": ["B", "C"], "mass_kg": 45, "time_min": 35 } } },
+          "expected_text": "V1 (30 кг/20 мин) забирает A, V2 (45 кг/35 мин) — B и C. Три срочные точки, 75 кг. Загрузка и время каждой машины отдельно." }
+      ]
+    },
+    {
+      "id": "ДМ-2", "shift": "shift_fleet.json",
+      "source": "Обязательное испытание: поломка после старта",
+      "steps": [
+        { "action": "mark_served", "point": "A" },
+        { "action": "set_limits", "vehicle": "V2", "time_min": 25,
+          "expect": { "urgent": 2, "mass_kg": 65,
+                      "vehicles": { "V1": { "selected": ["A"], "served": ["A"], "added": [],
+                                            "remaining_after_served": { "mass_kg": 0, "time_min": 5 } },
+                                    "V2": { "selected": ["C", "D"], "mass_kg": 35, "time_min": 25 } },
+                      "history_has_served": { "V1": "A" } },
+          "expected_text": "A у первой машины выполнен, вторая сокращена до 25 мин. Первая загружена полностью. Остаток второй — C и D, 35 кг за 25 мин. Смена: две срочные, 65 кг. Выполненный заезд сохранён в истории." }
+      ]
+    },
+    {
+      "id": "ДМ-3", "shift": "shift_fleet.json",
+      "source": "Наш сценарий: превышение у одной машины не блокирует другую",
+      "steps": [
+        { "action": "mark_served", "point": "A" },
+        { "action": "set_limits", "vehicle": "V2", "time_min": 25 },
+        { "action": "set_limits", "vehicle": "V1", "mass_kg": 25,
+          "expect": { "urgent": 2, "mass_kg": 65,
+                      "vehicles": { "V1": { "selected": ["A"], "overflow": { "mass_kg": 5, "time_min": 0 },
+                                            "additions_blocked": true },
+                                    "V2": { "selected": ["C", "D"], "additions_blocked": false } } },
+          "expected_text": "V1: 30 кг при лимите 25 → превышение 5 кг, новые заезды V1 запрещены. V2 продолжает план C+D." }
+      ]
+    }
+  ]
+}

@@ -44,7 +44,7 @@ def baseline(shift, mode, single_solver=reference):
             continue
         for truck in shift.trucks:
             weight, minutes = Fraction(str(point.mass)), Fraction(str(point.time))
-            if mass[truck.id]+weight <= Fraction(str(truck.mass_limit)) and time[truck.id]+minutes <= Fraction(str(truck.time_limit)):
+            if truck.available and mass[truck.id]+weight <= Fraction(str(truck.mass_limit)) and time[truck.id]+minutes <= Fraction(str(truck.time_limit)):
                 assignments[truck.id].append(point.id)
                 mass[truck.id] += weight
                 time[truck.id] += minutes
@@ -160,10 +160,10 @@ def run(prepare=False, output=None):
                            violations=sum(r["violations"] for r in rows if r["mode"] == m),
                            errors=sum(r["errors"] for r in rows if r["mode"] == m)) for m in "ABC"}
         (output / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-        source_paths = ["backend/greenpulse/optimizer.py", "backend/planning.py", "backend/experiment.py",
+        source_paths = ["backend/vendor/greentech/core/api.py", "backend/vendor/greentech/core/optimizer.py", "backend/planning.py", "backend/experiment.py",
                         "backend/reference.py", "data/experiment_sets.json"]
         provenance = dict(run_utc=datetime.now(timezone.utc).isoformat(), python=sys.version,
-                          kernel="backend.greenpulse.optimizer.optimize", kernel_source_commit="df9e8fcd079e452f65e38443626d3cef0119ebba",
+                          kernel="core.api.plan", kernel_source_commit="acf5c4cd9c7a625164b213652a4759f0d40bc19c",
                           timing="perf_counter_ns around solver call; elapsed_ms in milliseconds",
                           A="ID order, first fitting truck", B="team kernel for second truck then first", C="joint team kernel",
                           sha256={path:hashlib.sha256((ROOT/path).read_bytes()).hexdigest() for path in source_paths})

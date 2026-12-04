@@ -41,7 +41,8 @@
           {
             "id": "M1",
             "mass_limit": 45,
-            "time_limit": 35.0
+            "time_limit": 35.0,
+            "available": true
           }
         ],
         "completed": [],
@@ -130,7 +131,8 @@
               {
                 "id": "M1",
                 "mass_limit": 45,
-                "time_limit": 35.0
+                "time_limit": 35.0,
+                "available": true
               }
             ],
             "completed": [],
@@ -223,7 +225,8 @@
               {
                 "id": "M1",
                 "mass_limit": 45,
-                "time_limit": 35.0
+                "time_limit": 35.0,
+                "available": true
               }
             ],
             "completed": [],
@@ -316,12 +319,138 @@
               {
                 "id": "M1",
                 "mass_limit": 45,
-                "time_limit": 35.0
+                "time_limit": 35.0,
+                "available": true
               }
             ],
             "completed": [],
             "version": 0
           },
+          "core": {
+            "ok": true,
+            "api_version": "1.0",
+            "model": "exact",
+            "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+            "optimal_guaranteed": true,
+            "calc_ms": 0.3,
+            "vehicles": [
+              {
+                "id": "M1",
+                "limits": {
+                  "mass_kg": 45,
+                  "time_min": 35
+                },
+                "selected": [
+                  "B",
+                  "C"
+                ],
+                "served": [],
+                "added": [
+                  "B",
+                  "C"
+                ],
+                "urgent": 2,
+                "mass_kg": 45,
+                "time_min": 35,
+                "left": {
+                  "mass_kg": 0,
+                  "time_min": 0
+                },
+                "remaining_after_served": {
+                  "mass_kg": 45,
+                  "time_min": 35
+                },
+                "overflow": {
+                  "mass_kg": 0,
+                  "time_min": 0
+                },
+                "additions_blocked": false,
+                "notes": []
+              }
+            ],
+            "selected": [
+              "B",
+              "C"
+            ],
+            "urgent": 2,
+            "mass_kg": 45,
+            "time_min": 35,
+            "deferred": [
+              {
+                "id": "A",
+                "urgent": true,
+                "blocked_by": {
+                  "M1": [
+                    "mass",
+                    "time"
+                  ]
+                },
+                "explanation": "M1: не хватает остатка по массе, не хватает остатка по времени"
+              },
+              {
+                "id": "D",
+                "urgent": false,
+                "blocked_by": {
+                  "M1": [
+                    "mass",
+                    "time"
+                  ]
+                },
+                "explanation": "M1: не хватает остатка по массе, не хватает остатка по времени"
+              }
+            ],
+            "empty": false,
+            "empty_reason": null,
+            "input": {
+              "points": [
+                {
+                  "id": "A",
+                  "name": "Корпус 1",
+                  "material": "Бумага",
+                  "fill_pct": 90.0,
+                  "mass_kg": 30.0,
+                  "time_min": 15.0
+                },
+                {
+                  "id": "B",
+                  "name": "Столовая",
+                  "material": "Пластик",
+                  "fill_pct": 95.0,
+                  "mass_kg": 20.0,
+                  "time_min": 20.0
+                },
+                {
+                  "id": "C",
+                  "name": "Общежитие",
+                  "material": "Стекло",
+                  "fill_pct": 88.0,
+                  "mass_kg": 25.0,
+                  "time_min": 15.0
+                },
+                {
+                  "id": "D",
+                  "name": "Корпус 2",
+                  "material": "Бумага",
+                  "fill_pct": 60.0,
+                  "mass_kg": 10.0,
+                  "time_min": 10.0
+                }
+              ],
+              "vehicles": [
+                {
+                  "id": "M1",
+                  "mass_kg": 45,
+                  "time_min": 35.0
+                }
+              ],
+              "served": {},
+              "urgent_threshold_pct": 85
+            }
+          },
+          "model": "exact",
+          "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+          "optimal_guaranteed": true,
+          "calc_ms": 0.3,
           "urgent": 2,
           "mass": 45.0,
           "time": 35.0,
@@ -369,7 +498,8 @@
           {
             "id": "M1",
             "mass_limit": 50,
-            "time_limit": 35.0
+            "time_limit": 35.0,
+            "available": true
           }
         ],
         "completed": [],
@@ -458,7 +588,8 @@
               {
                 "id": "M1",
                 "mass_limit": 50,
-                "time_limit": 35.0
+                "time_limit": 35.0,
+                "available": true
               }
             ],
             "completed": [],
@@ -551,7 +682,8 @@
               {
                 "id": "M1",
                 "mass_limit": 50,
-                "time_limit": 35.0
+                "time_limit": 35.0,
+                "available": true
               }
             ],
             "completed": [],
@@ -644,12 +776,138 @@
               {
                 "id": "M1",
                 "mass_limit": 50,
-                "time_limit": 35.0
+                "time_limit": 35.0,
+                "available": true
               }
             ],
             "completed": [],
             "version": 0
           },
+          "core": {
+            "ok": true,
+            "api_version": "1.0",
+            "model": "exact",
+            "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+            "optimal_guaranteed": true,
+            "calc_ms": 18.0,
+            "vehicles": [
+              {
+                "id": "M1",
+                "limits": {
+                  "mass_kg": 50,
+                  "time_min": 35
+                },
+                "selected": [
+                  "A",
+                  "B"
+                ],
+                "served": [],
+                "added": [
+                  "A",
+                  "B"
+                ],
+                "urgent": 2,
+                "mass_kg": 50,
+                "time_min": 35,
+                "left": {
+                  "mass_kg": 0,
+                  "time_min": 0
+                },
+                "remaining_after_served": {
+                  "mass_kg": 50,
+                  "time_min": 35
+                },
+                "overflow": {
+                  "mass_kg": 0,
+                  "time_min": 0
+                },
+                "additions_blocked": false,
+                "notes": []
+              }
+            ],
+            "selected": [
+              "A",
+              "B"
+            ],
+            "urgent": 2,
+            "mass_kg": 50,
+            "time_min": 35,
+            "deferred": [
+              {
+                "id": "C",
+                "urgent": true,
+                "blocked_by": {
+                  "M1": [
+                    "mass",
+                    "time"
+                  ]
+                },
+                "explanation": "M1: не хватает остатка по массе, не хватает остатка по времени"
+              },
+              {
+                "id": "D",
+                "urgent": false,
+                "blocked_by": {
+                  "M1": [
+                    "mass",
+                    "time"
+                  ]
+                },
+                "explanation": "M1: не хватает остатка по массе, не хватает остатка по времени"
+              }
+            ],
+            "empty": false,
+            "empty_reason": null,
+            "input": {
+              "points": [
+                {
+                  "id": "A",
+                  "name": "Корпус 1",
+                  "material": "Бумага",
+                  "fill_pct": 90.0,
+                  "mass_kg": 30.0,
+                  "time_min": 15.0
+                },
+                {
+                  "id": "B",
+                  "name": "Столовая",
+                  "material": "Пластик",
+                  "fill_pct": 95.0,
+                  "mass_kg": 20.0,
+                  "time_min": 20.0
+                },
+                {
+                  "id": "C",
+                  "name": "Общежитие",
+                  "material": "Стекло",
+                  "fill_pct": 88.0,
+                  "mass_kg": 25.0,
+                  "time_min": 15.0
+                },
+                {
+                  "id": "D",
+                  "name": "Корпус 2",
+                  "material": "Бумага",
+                  "fill_pct": 60.0,
+                  "mass_kg": 10.0,
+                  "time_min": 10.0
+                }
+              ],
+              "vehicles": [
+                {
+                  "id": "M1",
+                  "mass_kg": 50,
+                  "time_min": 35.0
+                }
+              ],
+              "served": {},
+              "urgent_threshold_pct": 85
+            }
+          },
+          "model": "exact",
+          "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+          "optimal_guaranteed": true,
+          "calc_ms": 18.0,
           "urgent": 2,
           "mass": 50.0,
           "time": 35.0,
@@ -706,12 +964,14 @@
         {
           "id": "M1",
           "mass_limit": 6.0,
-          "time_limit": 6.0
+          "time_limit": 6.0,
+          "available": true
         },
         {
           "id": "M2",
           "mass_limit": 10.0,
-          "time_limit": 10.0
+          "time_limit": 10.0,
+          "available": true
         }
       ],
       "completed": [],
@@ -831,12 +1091,14 @@
             {
               "id": "M1",
               "mass_limit": 6.0,
-              "time_limit": 6.0
+              "time_limit": 6.0,
+              "available": true
             },
             {
               "id": "M2",
               "mass_limit": 10.0,
-              "time_limit": 10.0
+              "time_limit": 10.0,
+              "available": true
             }
           ],
           "completed": [],
@@ -960,12 +1222,14 @@
             {
               "id": "M1",
               "mass_limit": 6.0,
-              "time_limit": 6.0
+              "time_limit": 6.0,
+              "available": true
             },
             {
               "id": "M2",
               "mass_limit": 10.0,
-              "time_limit": 10.0
+              "time_limit": 10.0,
+              "available": true
             }
           ],
           "completed": [],
@@ -1089,17 +1353,197 @@
             {
               "id": "M1",
               "mass_limit": 6.0,
-              "time_limit": 6.0
+              "time_limit": 6.0,
+              "available": true
             },
             {
               "id": "M2",
               "mass_limit": 10.0,
-              "time_limit": 10.0
+              "time_limit": 10.0,
+              "available": true
             }
           ],
           "completed": [],
           "version": 0
         },
+        "core": {
+          "ok": true,
+          "api_version": "1.0",
+          "model": "exact",
+          "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+          "optimal_guaranteed": true,
+          "calc_ms": 0.4,
+          "vehicles": [
+            {
+              "id": "M1",
+              "limits": {
+                "mass_kg": 6,
+                "time_min": 6
+              },
+              "selected": [
+                "B"
+              ],
+              "served": [],
+              "added": [
+                "B"
+              ],
+              "urgent": 1,
+              "mass_kg": 6,
+              "time_min": 6,
+              "left": {
+                "mass_kg": 0,
+                "time_min": 0
+              },
+              "remaining_after_served": {
+                "mass_kg": 6,
+                "time_min": 6
+              },
+              "overflow": {
+                "mass_kg": 0,
+                "time_min": 0
+              },
+              "additions_blocked": false,
+              "notes": []
+            },
+            {
+              "id": "M2",
+              "limits": {
+                "mass_kg": 10,
+                "time_min": 10
+              },
+              "selected": [
+                "C",
+                "D"
+              ],
+              "served": [],
+              "added": [
+                "C",
+                "D"
+              ],
+              "urgent": 2,
+              "mass_kg": 10,
+              "time_min": 10,
+              "left": {
+                "mass_kg": 0,
+                "time_min": 0
+              },
+              "remaining_after_served": {
+                "mass_kg": 10,
+                "time_min": 10
+              },
+              "overflow": {
+                "mass_kg": 0,
+                "time_min": 0
+              },
+              "additions_blocked": false,
+              "notes": []
+            }
+          ],
+          "selected": [
+            "B",
+            "C",
+            "D"
+          ],
+          "urgent": 3,
+          "mass_kg": 16,
+          "time_min": 16,
+          "deferred": [
+            {
+              "id": "A",
+              "urgent": true,
+              "blocked_by": {
+                "M1": [
+                  "mass",
+                  "time"
+                ],
+                "M2": [
+                  "mass",
+                  "time"
+                ]
+              },
+              "explanation": "M1: не хватает остатка по массе, не хватает остатка по времени; M2: не хватает остатка по массе, не хватает остатка по времени"
+            },
+            {
+              "id": "E",
+              "urgent": false,
+              "blocked_by": {
+                "M1": [
+                  "alone_mass",
+                  "alone_time"
+                ],
+                "M2": [
+                  "alone_mass",
+                  "alone_time"
+                ]
+              },
+              "explanation": "M1: тяжелее остатка лимита массы даже без других новых точек, дольше остатка лимита времени даже без других новых точек; M2: тяжелее остатка лимита массы даже без других новых точек, дольше остатка лимита времени даже без других новых точек"
+            }
+          ],
+          "empty": false,
+          "empty_reason": null,
+          "input": {
+            "points": [
+              {
+                "id": "A",
+                "name": "A",
+                "material": "paper",
+                "fill_pct": 90.0,
+                "mass_kg": 4.0,
+                "time_min": 4.0
+              },
+              {
+                "id": "B",
+                "name": "B",
+                "material": "paper",
+                "fill_pct": 90.0,
+                "mass_kg": 6.0,
+                "time_min": 6.0
+              },
+              {
+                "id": "C",
+                "name": "C",
+                "material": "paper",
+                "fill_pct": 90.0,
+                "mass_kg": 5.0,
+                "time_min": 5.0
+              },
+              {
+                "id": "D",
+                "name": "D",
+                "material": "paper",
+                "fill_pct": 90.0,
+                "mass_kg": 5.0,
+                "time_min": 5.0
+              },
+              {
+                "id": "E",
+                "name": "E",
+                "material": "paper",
+                "fill_pct": 60.0,
+                "mass_kg": 30.0,
+                "time_min": 30.0
+              }
+            ],
+            "vehicles": [
+              {
+                "id": "M1",
+                "mass_kg": 6.0,
+                "time_min": 6.0
+              },
+              {
+                "id": "M2",
+                "mass_kg": 10.0,
+                "time_min": 10.0
+              }
+            ],
+            "served": {},
+            "urgent_threshold_pct": 85
+          }
+        },
+        "model": "exact",
+        "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+        "optimal_guaranteed": true,
+        "calc_ms": 0.4,
         "urgent": 3,
         "mass": 16.0,
         "time": 16.0,

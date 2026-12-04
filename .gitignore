@@ -7,3 +7,10 @@ __pycache__/
 node_modules/
 frontend/dist/
 .qa-clean*/
+
+**/dist/
+.greenpulse-logs/
+*.log
+*.tsbuildinfo
+
+release/

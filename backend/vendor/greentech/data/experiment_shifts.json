@@ -1,0 +1,311 @@
+{
+ "protocol": {
+  "runs": [
+   "исходный",
+   "V2 −5 мин",
+   "1-й заезд плана C выполнен + V2 −5 мин"
+  ],
+  "reduce_vehicle": "V2",
+  "reduce_time_min": 5,
+  "first_trip_rule": "первая по алфавиту точка из плана C исходного прогона; фиксируется за машиной, которой её отдал C"
+ },
+ "urgent_threshold_pct": 85,
+ "shifts": [
+  {
+   "id": "S1",
+   "title": "Ограничение по массе",
+   "note": "время с большим запасом (90 мин), всё решает масса",
+   "vehicles": [
+    {
+     "id": "V1",
+     "mass_kg": 35,
+     "time_min": 90
+    },
+    {
+     "id": "V2",
+     "mass_kg": 55,
+     "time_min": 90
+    }
+   ],
+   "points": [
+    {
+     "id": "P1",
+     "fill_pct": 90,
+     "mass_kg": 5,
+     "time_min": 5
+    },
+    {
+     "id": "P2",
+     "fill_pct": 60,
+     "mass_kg": 10,
+     "time_min": 5
+    },
+    {
+     "id": "P3",
+     "fill_pct": 86,
+     "mass_kg": 20,
+     "time_min": 5
+    },
+    {
+     "id": "P4",
+     "fill_pct": 60,
+     "mass_kg": 15,
+     "time_min": 10
+    },
+    {
+     "id": "P5",
+     "fill_pct": 95,
+     "mass_kg": 15,
+     "time_min": 5
+    },
+    {
+     "id": "P6",
+     "fill_pct": 86,
+     "mass_kg": 25,
+     "time_min": 10
+    },
+    {
+     "id": "P7",
+     "fill_pct": 86,
+     "mass_kg": 20,
+     "time_min": 15
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "title": "Ограничение по времени",
+   "note": "масса с большим запасом (200 кг), всё решает время",
+   "vehicles": [
+    {
+     "id": "V1",
+     "mass_kg": 200,
+     "time_min": 30
+    },
+    {
+     "id": "V2",
+     "mass_kg": 200,
+     "time_min": 40
+    }
+   ],
+   "points": [
+    {
+     "id": "P1",
+     "fill_pct": 85,
+     "mass_kg": 25,
+     "time_min": 5
+    },
+    {
+     "id": "P2",
+     "fill_pct": 60,
+     "mass_kg": 20,
+     "time_min": 25
+    },
+    {
+     "id": "P3",
+     "fill_pct": 90,
+     "mass_kg": 20,
+     "time_min": 20
+    },
+    {
+     "id": "P4",
+     "fill_pct": 85,
+     "mass_kg": 10,
+     "time_min": 20
+    },
+    {
+     "id": "P5",
+     "fill_pct": 85,
+     "mass_kg": 15,
+     "time_min": 25
+    },
+    {
+     "id": "P6",
+     "fill_pct": 60,
+     "mass_kg": 25,
+     "time_min": 5
+    },
+    {
+     "id": "P7",
+     "fill_pct": 70,
+     "mass_kg": 20,
+     "time_min": 10
+    },
+    {
+     "id": "P8",
+     "fill_pct": 70,
+     "mass_kg": 25,
+     "time_min": 20
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "title": "Точное заполнение машины",
+   "note": "в оптимуме V1 загружена ровно на 40 кг и 25 мин",
+   "vehicles": [
+    {
+     "id": "V1",
+     "mass_kg": 40,
+     "time_min": 25
+    },
+    {
+     "id": "V2",
+     "mass_kg": 45,
+     "time_min": 35
+    }
+   ],
+   "points": [
+    {
+     "id": "P1",
+     "fill_pct": 97,
+     "mass_kg": 15,
+     "time_min": 10
+    },
+    {
+     "id": "P2",
+     "fill_pct": 97,
+     "mass_kg": 5,
+     "time_min": 15
+    },
+    {
+     "id": "P3",
+     "fill_pct": 50,
+     "mass_kg": 15,
+     "time_min": 15
+    },
+    {
+     "id": "P4",
+     "fill_pct": 80,
+     "mass_kg": 15,
+     "time_min": 10
+    },
+    {
+     "id": "P5",
+     "fill_pct": 97,
+     "mass_kg": 25,
+     "time_min": 15
+    },
+    {
+     "id": "P6",
+     "fill_pct": 80,
+     "mass_kg": 25,
+     "time_min": 10
+    },
+    {
+     "id": "P7",
+     "fill_pct": 80,
+     "mass_kg": 20,
+     "time_min": 10
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "title": "Точка недоступна обеим машинам",
+   "note": "P2 (срочная, 60 кг) тяжелее лимита любой машины",
+   "vehicles": [
+    {
+     "id": "V1",
+     "mass_kg": 40,
+     "time_min": 25
+    },
+    {
+     "id": "V2",
+     "mass_kg": 40,
+     "time_min": 30
+    }
+   ],
+   "points": [
+    {
+     "id": "P1",
+     "fill_pct": 99,
+     "mass_kg": 20,
+     "time_min": 10
+    },
+    {
+     "id": "P2",
+     "fill_pct": 98,
+     "mass_kg": 60,
+     "time_min": 15
+    },
+    {
+     "id": "P3",
+     "fill_pct": 90,
+     "mass_kg": 5,
+     "time_min": 5
+    },
+    {
+     "id": "P4",
+     "fill_pct": 90,
+     "mass_kg": 20,
+     "time_min": 20
+    },
+    {
+     "id": "P5",
+     "fill_pct": 90,
+     "mass_kg": 15,
+     "time_min": 5
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "K1",
+   "title": "Сравнение со страницы «Проверка прототипа»: одна машина 45 кг / 35 мин",
+   "vehicles": [
+    {
+     "id": "V1",
+     "mass_kg": 45,
+     "time_min": 35
+    }
+   ],
+   "points_from": "shift_base.json",
+   "served": {},
+   "expect": "базовый A+D — 1 срочная; улучшенный B+C — 2"
+  },
+  {
+   "id": "K2",
+   "title": "Контрольная смена «Обязательное испытание»: две машины",
+   "vehicles": [
+    {
+     "id": "V1",
+     "mass_kg": 30,
+     "time_min": 20
+    },
+    {
+     "id": "V2",
+     "mass_kg": 45,
+     "time_min": 35
+    }
+   ],
+   "points_from": "shift_base.json",
+   "served": {},
+   "expect": "V1: A; V2: B+C; 3 срочные, 75 кг"
+  },
+  {
+   "id": "K3",
+   "title": "Поломка после старта: A у V1 выполнен, V2 → 25 мин",
+   "vehicles": [
+    {
+     "id": "V1",
+     "mass_kg": 30,
+     "time_min": 20
+    },
+    {
+     "id": "V2",
+     "mass_kg": 45,
+     "time_min": 25
+    }
+   ],
+   "points_from": "shift_base.json",
+   "served": {
+    "V1": [
+     "A"
+    ]
+   },
+   "expect": "V1: A; V2: C+D; 2 срочные, 65 кг"
+  }
+ ]
+}

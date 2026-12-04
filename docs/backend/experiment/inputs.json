@@ -48,12 +48,14 @@
         {
           "id": "M1",
           "mass_limit": 30.0,
-          "time_limit": 60.0
+          "time_limit": 60.0,
+          "available": true
         },
         {
           "id": "M2",
           "mass_limit": 45.0,
-          "time_limit": 60.0
+          "time_limit": 60.0,
+          "available": true
         }
       ],
       "completed": [],
@@ -109,12 +111,14 @@
         {
           "id": "M1",
           "mass_limit": 30.0,
-          "time_limit": 60.0
+          "time_limit": 60.0,
+          "available": true
         },
         {
           "id": "M2",
           "mass_limit": 45.0,
-          "time_limit": 55.0
+          "time_limit": 55.0,
+          "available": true
         }
       ],
       "completed": [],
@@ -170,12 +174,14 @@
         {
           "id": "M1",
           "mass_limit": 30.0,
-          "time_limit": 60.0
+          "time_limit": 60.0,
+          "available": true
         },
         {
           "id": "M2",
           "mass_limit": 45.0,
-          "time_limit": 55.0
+          "time_limit": 55.0,
+          "available": true
         }
       ],
       "completed": [
@@ -240,12 +246,14 @@
         {
           "id": "M1",
           "mass_limit": 100.0,
-          "time_limit": 20.0
+          "time_limit": 20.0,
+          "available": true
         },
         {
           "id": "M2",
           "mass_limit": 100.0,
-          "time_limit": 30.0
+          "time_limit": 30.0,
+          "available": true
         }
       ],
       "completed": [],
@@ -301,12 +309,14 @@
         {
           "id": "M1",
           "mass_limit": 100.0,
-          "time_limit": 20.0
+          "time_limit": 20.0,
+          "available": true
         },
         {
           "id": "M2",
           "mass_limit": 100.0,
-          "time_limit": 25.0
+          "time_limit": 25.0,
+          "available": true
         }
       ],
       "completed": [],
@@ -362,12 +372,14 @@
         {
           "id": "M1",
           "mass_limit": 100.0,
-          "time_limit": 20.0
+          "time_limit": 20.0,
+          "available": true
         },
         {
           "id": "M2",
           "mass_limit": 100.0,
-          "time_limit": 25.0
+          "time_limit": 25.0,
+          "available": true
         }
       ],
       "completed": [
@@ -432,12 +444,14 @@
         {
           "id": "M1",
           "mass_limit": 6.0,
-          "time_limit": 6.0
+          "time_limit": 6.0,
+          "available": true
         },
         {
           "id": "M2",
           "mass_limit": 10.0,
-          "time_limit": 10.0
+          "time_limit": 10.0,
+          "available": true
         }
       ],
       "completed": [],
@@ -493,12 +507,14 @@
         {
           "id": "M1",
           "mass_limit": 6.0,
-          "time_limit": 6.0
+          "time_limit": 6.0,
+          "available": true
         },
         {
           "id": "M2",
           "mass_limit": 10.0,
-          "time_limit": 5.0
+          "time_limit": 5.0,
+          "available": true
         }
       ],
       "completed": [],
@@ -554,12 +570,14 @@
         {
           "id": "M1",
           "mass_limit": 6.0,
-          "time_limit": 6.0
+          "time_limit": 6.0,
+          "available": true
         },
         {
           "id": "M2",
           "mass_limit": 10.0,
-          "time_limit": 5.0
+          "time_limit": 5.0,
+          "available": true
         }
       ],
       "completed": [
@@ -624,12 +642,14 @@
         {
           "id": "M1",
           "mass_limit": 30.0,
-          "time_limit": 20.0
+          "time_limit": 20.0,
+          "available": true
         },
         {
           "id": "M2",
           "mass_limit": 45.0,
-          "time_limit": 35.0
+          "time_limit": 35.0,
+          "available": true
         }
       ],
       "completed": [],
@@ -685,12 +705,14 @@
         {
           "id": "M1",
           "mass_limit": 30.0,
-          "time_limit": 20.0
+          "time_limit": 20.0,
+          "available": true
         },
         {
           "id": "M2",
           "mass_limit": 45.0,
-          "time_limit": 30.0
+          "time_limit": 30.0,
+          "available": true
         }
       ],
       "completed": [],
@@ -746,12 +768,14 @@
         {
           "id": "M1",
           "mass_limit": 30.0,
-          "time_limit": 20.0
+          "time_limit": 20.0,
+          "available": true
         },
         {
           "id": "M2",
           "mass_limit": 45.0,
-          "time_limit": 30.0
+          "time_limit": 30.0,
+          "available": true
         }
       ],
       "completed": [

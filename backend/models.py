@@ -7,7 +7,7 @@ ID = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 Positive = Annotated[float, Field(strict=True, gt=0, allow_inf_nan=False)]
 Limit = Annotated[float, Field(strict=True, ge=0, allow_inf_nan=False)]
 Fill = Annotated[float, Field(strict=True, ge=0, le=100, allow_inf_nan=False)]
-MAX_FREE_POINTS = 8
+MAX_FREE_POINTS = 200
 
 
 class Model(BaseModel):
@@ -27,6 +27,7 @@ class Truck(Model):
     id: ID
     mass_limit: Limit
     time_limit: Limit
+    available: bool = True
 
 
 class CompletedVisit(Model):
@@ -40,7 +41,7 @@ class CompletedVisit(Model):
 
 class Shift(Model):
     points: list[Point]
-    trucks: Annotated[list[Truck], Field(min_length=1, max_length=2)]
+    trucks: Annotated[list[Truck], Field(min_length=1, max_length=8)]
     completed: list[CompletedVisit] = Field(default_factory=list)
     version: Annotated[int, Field(strict=True, ge=0)] = 0
 
@@ -71,7 +72,7 @@ class Shift(Model):
             sequences.add(visit.sequence)
         free = [p.id for p in self.points if p.id not in seen]
         if len(free) > MAX_FREE_POINTS:
-            raise ValueError(f"points: exact planning supports at most {MAX_FREE_POINTS} uncompleted points; got {len(free)}. Remove/defer extra points before saving.")
+            raise ValueError(f"points: planning supports at most {MAX_FREE_POINTS} uncompleted points; got {len(free)}. Remove/defer extra points before saving.")
         return self
 
 

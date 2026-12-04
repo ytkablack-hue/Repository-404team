@@ -88,7 +88,7 @@ def create_app(db_path=None, solver=team_solver):
 
     @app.get("/api/health")
     def health():
-        return {"status": "ok", **optimizer_status(), "contract": "shift-v1", "max_free_points":MAX_FREE_POINTS}
+        return {"status": "ok", **optimizer_status(), "contract": "shift-v1", "max_free_points":MAX_FREE_POINTS,"neural":getattr(app.state,"nn_status",None)}
 
     @app.get("/api/shift")
     def get_shift():
@@ -138,6 +138,8 @@ def create_app(db_path=None, solver=team_solver):
         shift = saved_shift(saved)
         if shift.version != request.version:
             raise Conflict("version: stale recovery state, reload GET /api/shift")
+        if sum(p.id not in {v.point_id for v in shift.completed} for p in shift.points)>8:
+            raise HTTPException(422,"Interactive restore: at most 8 uncompleted points")
         return compute(lambda: recovery(shift, saved["plan"], solver))
 
     @app.get("/api/experiments")
@@ -147,4 +149,7 @@ def create_app(db_path=None, solver=team_solver):
             raise HTTPException(503, "A/B/C experiment not run: team optimizer is not integrated")
         return json.loads(result.read_text(encoding="utf-8"))
 
+    app.state.store = store
+    app.state.calculate = calculate
+    app.state.compute = compute
     return app

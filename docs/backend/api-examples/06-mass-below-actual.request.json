@@ -37,7 +37,8 @@
     {
       "id": "M1",
       "mass_limit": 25,
-      "time_limit": 30.0
+      "time_limit": 30.0,
+      "available": true
     }
   ],
   "completed": [

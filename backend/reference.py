@@ -28,7 +28,7 @@ def reference(shift: Shift) -> dict[str, list[str]]:
             assigned = [p for p, choice in zip(points, choices) if choice == number]
             mass = sum(Fraction(str(v.mass)) for v in history)
             time = sum(Fraction(str(v.time)) for v in history)
-            if assigned and (mass + sum(weights[p.id] for p in assigned) > Fraction(str(truck.mass_limit))
+            if assigned and (not truck.available or mass + sum(weights[p.id] for p in assigned) > Fraction(str(truck.mass_limit))
                              or time + sum(minutes[p.id] for p in assigned) > Fraction(str(truck.time_limit))):
                 valid = False
                 break

@@ -1,0 +1,2 @@
+import type { ReactNode } from 'react'
+export function Environment({children}:{children?:ReactNode}){return <><color attach="background" args={['#a7c5c4']}/><fog attach="fog" args={['#a7c5c4',90,260]}/><ambientLight intensity={1.35}/><directionalLight position={[45,70,30]} intensity={2.1} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048}/><hemisphereLight args={['#e8f5f1','#647568',.55]}/>{children}</>}

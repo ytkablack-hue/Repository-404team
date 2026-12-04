@@ -1,0 +1,2 @@
+# Optional CPU neural planner. Without it the core selects heuristic.
+torch==2.15.0

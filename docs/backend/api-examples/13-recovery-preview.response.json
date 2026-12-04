@@ -11,7 +11,7 @@
         "dimension": "time_limit",
         "increase": 10.0,
         "increase_exact": "10",
-        "new_limit": 35.0,
+        "new_limit": 35,
         "unit": "мин",
         "plan": {
           "trucks": [
@@ -110,12 +110,14 @@
               {
                 "id": "M1",
                 "mass_limit": 30.0,
-                "time_limit": 20.0
+                "time_limit": 20.0,
+                "available": true
               },
               {
                 "id": "M2",
                 "mass_limit": 45.0,
-                "time_limit": 35.0
+                "time_limit": 35,
+                "available": true
               }
             ],
             "completed": [
@@ -130,6 +132,165 @@
             ],
             "version": 7
           },
+          "core": {
+            "ok": true,
+            "api_version": "1.0",
+            "model": "exact",
+            "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+            "optimal_guaranteed": true,
+            "calc_ms": 0.5,
+            "vehicles": [
+              {
+                "id": "M1",
+                "limits": {
+                  "mass_kg": 30,
+                  "time_min": 20
+                },
+                "selected": [
+                  "A"
+                ],
+                "served": [
+                  "A"
+                ],
+                "added": [],
+                "urgent": 1,
+                "mass_kg": 30,
+                "time_min": 15,
+                "left": {
+                  "mass_kg": 0,
+                  "time_min": 5
+                },
+                "remaining_after_served": {
+                  "mass_kg": 0,
+                  "time_min": 5
+                },
+                "overflow": {
+                  "mass_kg": 0,
+                  "time_min": 0
+                },
+                "additions_blocked": false,
+                "notes": []
+              },
+              {
+                "id": "M2",
+                "limits": {
+                  "mass_kg": 45,
+                  "time_min": 35
+                },
+                "selected": [
+                  "B",
+                  "C"
+                ],
+                "served": [],
+                "added": [
+                  "B",
+                  "C"
+                ],
+                "urgent": 2,
+                "mass_kg": 45,
+                "time_min": 35,
+                "left": {
+                  "mass_kg": 0,
+                  "time_min": 0
+                },
+                "remaining_after_served": {
+                  "mass_kg": 45,
+                  "time_min": 35
+                },
+                "overflow": {
+                  "mass_kg": 0,
+                  "time_min": 0
+                },
+                "additions_blocked": false,
+                "notes": []
+              }
+            ],
+            "selected": [
+              "A",
+              "B",
+              "C"
+            ],
+            "urgent": 3,
+            "mass_kg": 75,
+            "time_min": 50,
+            "deferred": [
+              {
+                "id": "D",
+                "urgent": false,
+                "blocked_by": {
+                  "M1": [
+                    "alone_mass",
+                    "alone_time"
+                  ],
+                  "M2": [
+                    "mass",
+                    "time"
+                  ]
+                },
+                "explanation": "M1: тяжелее остатка лимита массы даже без других новых точек, дольше остатка лимита времени даже без других новых точек; M2: не хватает остатка по массе, не хватает остатка по времени"
+              }
+            ],
+            "empty": false,
+            "empty_reason": null,
+            "input": {
+              "points": [
+                {
+                  "id": "A",
+                  "name": "Корпус 1",
+                  "material": "Бумага",
+                  "fill_pct": 90.0,
+                  "mass_kg": 30.0,
+                  "time_min": 15.0
+                },
+                {
+                  "id": "B",
+                  "name": "Столовая",
+                  "material": "Пластик",
+                  "fill_pct": 95.0,
+                  "mass_kg": 20.0,
+                  "time_min": 20.0
+                },
+                {
+                  "id": "C",
+                  "name": "Общежитие",
+                  "material": "Стекло",
+                  "fill_pct": 88.0,
+                  "mass_kg": 25.0,
+                  "time_min": 15.0
+                },
+                {
+                  "id": "D",
+                  "name": "Корпус 2",
+                  "material": "Бумага",
+                  "fill_pct": 60.0,
+                  "mass_kg": 10.0,
+                  "time_min": 10.0
+                }
+              ],
+              "vehicles": [
+                {
+                  "id": "M1",
+                  "mass_kg": 30.0,
+                  "time_min": 20.0
+                },
+                {
+                  "id": "M2",
+                  "mass_kg": 45.0,
+                  "time_min": 35
+                }
+              ],
+              "served": {
+                "M1": [
+                  "A"
+                ]
+              },
+              "urgent_threshold_pct": 85
+            }
+          },
+          "model": "exact",
+          "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+          "optimal_guaranteed": true,
+          "calc_ms": 0.5,
           "urgent": 3,
           "mass": 75.0,
           "time": 50.0,
@@ -139,5 +300,232 @@
     ],
     "mass_limit": []
   },
-  "scope": "minimum increase of one constraint; all other limits and completed snapshots fixed"
+  "scope": "core.restore: minimum per target/truck/constraint; other limits and completed snapshots fixed",
+  "restore": {
+    "ok": true,
+    "api_version": "1.0",
+    "current": {
+      "vehicles": [
+        {
+          "id": "M1",
+          "selected": [
+            "A"
+          ],
+          "mass_kg": 30,
+          "time_min": 15
+        },
+        {
+          "id": "M2",
+          "selected": [
+            "C",
+            "D"
+          ],
+          "mass_kg": 35,
+          "time_min": 25
+        }
+      ],
+      "selected": [
+        "A",
+        "C",
+        "D"
+      ],
+      "urgent": 2,
+      "mass_kg": 65,
+      "time_min": 40
+    },
+    "points": [
+      {
+        "id": "B",
+        "already_in_plan": false,
+        "vehicles": [
+          {
+            "vehicle": "M1",
+            "time_only": null,
+            "time_only_reason": "невозможно: проверены все 8 точек излома; дальше набор допустимых планов не меняется",
+            "mass_only": null,
+            "mass_only_reason": "невозможно: проверены все 8 точек излома; дальше набор допустимых планов не меняется",
+            "pareto": [
+              {
+                "add_mass_kg": 20,
+                "add_time_min": 15,
+                "new_limits": {
+                  "mass_kg": 50,
+                  "time_min": 35
+                },
+                "plan": {
+                  "vehicles": [
+                    {
+                      "id": "M1",
+                      "selected": [
+                        "A",
+                        "B"
+                      ],
+                      "mass_kg": 50,
+                      "time_min": 35
+                    },
+                    {
+                      "id": "M2",
+                      "selected": [
+                        "C",
+                        "D"
+                      ],
+                      "mass_kg": 35,
+                      "time_min": 25
+                    }
+                  ],
+                  "selected": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ],
+                  "urgent": 3,
+                  "mass_kg": 85,
+                  "time_min": 60
+                }
+              },
+              {
+                "add_mass_kg": 25,
+                "add_time_min": 10,
+                "new_limits": {
+                  "mass_kg": 55,
+                  "time_min": 30
+                },
+                "plan": {
+                  "vehicles": [
+                    {
+                      "id": "M1",
+                      "selected": [
+                        "A",
+                        "C"
+                      ],
+                      "mass_kg": 55,
+                      "time_min": 30
+                    },
+                    {
+                      "id": "M2",
+                      "selected": [
+                        "B"
+                      ],
+                      "mass_kg": 20,
+                      "time_min": 20
+                    }
+                  ],
+                  "selected": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "urgent": 3,
+                  "mass_kg": 75,
+                  "time_min": 50
+                }
+              }
+            ]
+          },
+          {
+            "vehicle": "M2",
+            "time_only": {
+              "add_mass_kg": 0,
+              "add_time_min": 10,
+              "new_limits": {
+                "mass_kg": 45,
+                "time_min": 35
+              },
+              "plan": {
+                "vehicles": [
+                  {
+                    "id": "M1",
+                    "selected": [
+                      "A"
+                    ],
+                    "mass_kg": 30,
+                    "time_min": 15
+                  },
+                  {
+                    "id": "M2",
+                    "selected": [
+                      "B",
+                      "C"
+                    ],
+                    "mass_kg": 45,
+                    "time_min": 35
+                  }
+                ],
+                "selected": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "urgent": 3,
+                "mass_kg": 75,
+                "time_min": 50
+              },
+              "checked_below": [
+                {
+                  "add": 0,
+                  "selected": [
+                    "A",
+                    "C",
+                    "D"
+                  ]
+                },
+                {
+                  "add": 5,
+                  "selected": [
+                    "A",
+                    "C",
+                    "D"
+                  ]
+                }
+              ]
+            },
+            "mass_only": null,
+            "mass_only_reason": "невозможно: проверены все 2 точек излома; дальше набор допустимых планов не меняется",
+            "pareto": [
+              {
+                "add_mass_kg": 0,
+                "add_time_min": 10,
+                "new_limits": {
+                  "mass_kg": 45,
+                  "time_min": 35
+                },
+                "plan": {
+                  "vehicles": [
+                    {
+                      "id": "M1",
+                      "selected": [
+                        "A"
+                      ],
+                      "mass_kg": 30,
+                      "time_min": 15
+                    },
+                    {
+                      "id": "M2",
+                      "selected": [
+                        "B",
+                        "C"
+                      ],
+                      "mass_kg": 45,
+                      "time_min": 35
+                    }
+                  ],
+                  "selected": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "urgent": 3,
+                  "mass_kg": 75,
+                  "time_min": 50
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "calc_ms": 14.1,
+    "note": "минимум по каждой машине отдельно; точка должна попасть в ОПТИМАЛЬНЫЙ план после полного пересчёта"
+  }
 }

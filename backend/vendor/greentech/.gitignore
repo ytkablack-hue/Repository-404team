@@ -1,0 +1,19 @@
+# разметка для дообучения нейросети (8 МБ, пересоздаётся: python nn/gen_labels.py 1000)
+data/train_big.jsonl
+
+# кэш и временные файлы
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+results/bignew_ref.json
+results/stress_failures.json
+greentech.db
+*.log
+
+# окружения и IDE
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store

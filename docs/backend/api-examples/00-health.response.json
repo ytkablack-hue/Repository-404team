@@ -1,7 +1,10 @@
 {
   "status": "ok",
-  "optimizer": "greenpulse.optimize",
+  "optimizer": "core.api.plan",
   "optimizer_ready": true,
+  "max_exact_free_points": 40,
+  "exact_deadline_ms": 300,
   "contract": "shift-v1",
-  "max_free_points": 8
+  "max_free_points": 200,
+  "neural": null
 }

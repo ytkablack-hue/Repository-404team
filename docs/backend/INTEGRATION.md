@@ -1,3 +1,5 @@
+> Исторический контракт backend-qa. Актуальная командная интеграция: [TEAM_INTEGRATION.md](../team/TEAM_INTEGRATION.md).
+
 # EcoDispatch / GREENPULSE — интеграционный контракт
 
 ## Участник №1: реальное ядро

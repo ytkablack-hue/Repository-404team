@@ -1,0 +1,22 @@
+{
+  "status": "VERIFIED_WITH_LIMITATIONS",
+  "coin": "6ca1f93",
+  "latest_repeated": [
+    "four demo scenarios, real ABC",
+    "completed A + V2=25 ->65kg; preview+10 and confirmation ->75kg/3urgent",
+    "100points nn_v2 748.5ms 57urgent479kg, warning shown",
+    "new COIN real routes/start/pause/restart",
+    "real city/assets; shader error found and fixed; fresh browser error log empty"
+  ],
+  "earlier_same_core_checked": [
+    "single official50/35,50/30,50/9,doneA+time30,mass25excess5",
+    "fill101/84/85, duplicateID/time0 preserve plan",
+    "JSON add/delete/time/tie; complete/history/reset",
+    "traffic and availability, analytics, route loads/remains",
+    "return main preserves SQLite snapshot"
+  ],
+  "limitations": [
+    "native prompt dialogs not automated",
+    "full route completion/each animation stop not automated"
+  ]
+}
