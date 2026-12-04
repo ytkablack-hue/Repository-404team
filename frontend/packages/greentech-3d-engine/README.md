@@ -108,7 +108,11 @@ engine.assets.register({
 
 `AssetLoader` caches loads by URL/asset ID, clones model hierarchies for scene instances (including skinned meshes), reports contextual load errors, and releases cached geometries, materials, and textures on engine disposal. The truck renderer selects compact/medium/large assets from `vehicleType`, matches the pack's +Z-forward orientation, plays the embedded `WheelSpin` clip while routed vehicles move, and maps selected/broken/loading states to the pack's `body` and `state_lamp` nodes. Custom material definitions are available through `loadMaterial`.
 
-The application uses a single persistent fullscreen live scene behind floating operational windows. Backend data has no coordinates or ordered routes yet, so production rendering does not place sample objects. Demo fixtures remain available to engine tests and isolated development only. Pack manifests, animation keyframes, previews, and integration notes are retained in `assets/pack1/`.
+The application uses a single persistent fullscreen live scene behind floating operational windows. Asset Pack 1.1.0 supplies its static industrial-yard environment and the registered vehicle/container models. Backend data has no coordinates or ordered routes yet, so production rendering does not place live containers or trucks at guessed positions. Demo fixtures remain available to engine tests and isolated development only. Pack manifests, animation keyframes, previews, and integration notes are retained in `assets/pack1/`.
+
+`ProceduralCity` builds a deterministic surrounding city from `environmentSeed` using instanced roads, buildings, parks, trees, and street lights. The browser stores the seed and the system navigation can regenerate the scenery. `VehicleAnimationController` validates the IDLE → DRIVING → APPROACHING_CONTAINER → STOPPING → SERVICING → LOADING → RETURNING_TO_ROUTE sequence; the truck renderer plays the pack's wheel, steering, loading, and unloading clips for the corresponding motion state. Container models play their lid clips on service state changes and scale their fill gauge from backend fill percentage.
+
+Live route movement and container servicing require route coordinates and matching waypoint IDs. GREENPULSE's current API does not expose those fields, so the engine rejects a start/approach animation command without a real route instead of moving a truck along an invented path. Completed-shift container state can still trigger its lid animation when the backend supplies a placed container.
 
 ## Extending the engine with code modules
 

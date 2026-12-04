@@ -13,7 +13,7 @@ export class GreenTechBackendAdapter {
         const trucks = snapshot.vehicles.flatMap(vehicle => { const position = coordinates[vehicle.id]; if (!position) {
             unplacedIds.push(vehicle.id);
             return [];
-        } const status = vehicle.available ? 'available' : 'unavailable'; return [{ id: vehicle.id, type: 'truck', position, capacityKg: vehicle.max_mass_kg, loadKg: null, vehicleType: undefined, status, speedMps: 0, active: vehicle.available }]; });
+        } const status = vehicle.available ? 'available' : 'unavailable'; return [{ id: vehicle.id, type: 'truck', position, capacityKg: vehicle.max_mass_kg, loadKg: null, vehicleType: undefined, status, speedMps: 0, active: true }]; });
         return { scene: { id: sceneId, name: sceneName, units: 'meters', origin: { x: 0, y: 0, z: 0 }, containers, trucks, ...supplement }, unplacedIds };
     }
     optimize() { return this.post('/optimize', {}); }

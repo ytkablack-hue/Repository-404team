@@ -12,7 +12,7 @@ export function useEngine() { const engine = useContext(Context); if (!engine)
 export function useOptionalEngine() { return useContext(Context); }
 export function EngineCanvas({ engine, data, className, style, onObjectSelect }) {
     useEffect(() => { const unsubscribe = engine.on('object-select', object => onObjectSelect?.(object)); return unsubscribe; }, [engine, onObjectSelect]);
-    return _jsx("div", { className: className, style: { width: '100%', height: '100%', minHeight: 320, ...style }, children: _jsx(Canvas, { shadows: true, dpr: [1, 1.75], camera: { position: [38, 35, 42], fov: 42, near: .1, far: 1200 }, children: _jsxs(EngineProvider, { engine: engine, children: [_jsx(EngineScene, { data: data }), _jsx(CameraControls, {})] }) }) });
+    return _jsx("div", { className: className, style: { width: '100%', height: '100%', minHeight: 320, ...style }, children: _jsx(Canvas, { shadows: true, dpr: [1, 1.5], camera: { position: [72, 64, 84], fov: 45, near: .1, far: 1200 }, children: _jsxs(EngineProvider, { engine: engine, children: [_jsx(EngineScene, { data: data }), _jsx(CameraControls, {})] }) }) });
 }
 function CameraControls() {
     const engine = useEngine(), { camera } = useThree(), controls = useRef(null);

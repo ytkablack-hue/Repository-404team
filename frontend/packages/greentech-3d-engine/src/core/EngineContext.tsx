@@ -12,7 +12,7 @@ export function useEngine():Engine{const engine=useContext(Context);if(!engine)t
 export function useOptionalEngine():Engine|null{return useContext(Context)}
 export function EngineCanvas({engine,data,className,style,onObjectSelect}:{engine:Engine;data:EnterpriseSceneData;className?:string;style?:React.CSSProperties;onObjectSelect?:(object:ObjectSelection|null)=>void}){
   useEffect(()=>{const unsubscribe=engine.on('object-select',object=>onObjectSelect?.(object));return unsubscribe},[engine,onObjectSelect])
-  return <div className={className} style={{width:'100%',height:'100%',minHeight:320,...style}}><Canvas shadows dpr={[1,1.75]} camera={{position:[38,35,42],fov:42,near:.1,far:1200}}><EngineProvider engine={engine}><EngineScene data={data}/><CameraControls/></EngineProvider></Canvas></div>
+  return <div className={className} style={{width:'100%',height:'100%',minHeight:320,...style}}><Canvas shadows dpr={[1,1.5]} camera={{position:[72,64,84],fov:45,near:.1,far:1200}}><EngineProvider engine={engine}><EngineScene data={data}/><CameraControls/></EngineProvider></Canvas></div>
 }
 function CameraControls(){const engine=useEngine(),{camera}=useThree(),controls=useRef<OrbitControlsImpl>(null);useEffect(()=>{const current=controls.current;if(!current)return;engine.attachCamera(new CameraManager(camera,current));return()=>engine.attachCamera(null)},[camera,engine]);return <OrbitControls ref={controls} makeDefault enableDamping dampingFactor={.08} minDistance={4} maxDistance={360} maxPolarAngle={Math.PI*.48}/>
 }

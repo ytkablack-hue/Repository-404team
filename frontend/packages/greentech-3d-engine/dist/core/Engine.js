@@ -71,6 +71,7 @@ const DEFAULT_ASSETS = [
     { id: 'container.mobile', url: '/3d-assets/containers/container_mobile.glb', kind: 'gltf', replaceable: true },
     { id: 'building.factory', url: '/3d-assets/buildings/factory_main.glb', kind: 'gltf', replaceable: true },
     { id: 'building.warehouse', url: '/3d-assets/buildings/warehouse_default.glb', kind: 'gltf', replaceable: true },
+    { id: 'environment.industrial-site', url: '/3d-assets/environment/industrial_site.glb', kind: 'gltf', replaceable: true },
     { id: 'texture.ground', url: '/3d-assets/textures/ground.webp', kind: 'texture', replaceable: true },
     { id: 'material.ground', kind: 'material', color: '#879b87', roughness: .95, mapAssetId: 'texture.ground', replaceable: true }
 ];

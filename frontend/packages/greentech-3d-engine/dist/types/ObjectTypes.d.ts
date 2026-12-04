@@ -2,6 +2,7 @@ export type ObjectKind = 'container' | 'truck' | 'building' | 'loading-point' | 
 export type MaterialKind = 'paper' | 'plastic' | 'glass' | 'metal' | 'mixed' | string;
 export type FillBand = 'low' | 'medium' | 'high' | 'critical';
 export type VehicleStatus = 'available' | 'assigned' | 'driving' | 'loading' | 'unloading' | 'broken' | 'unavailable';
+export type VehicleAnimationState = 'IDLE' | 'DRIVING' | 'APPROACHING_CONTAINER' | 'STOPPING' | 'SERVICING' | 'LOADING' | 'RETURNING_TO_ROUTE' | 'FAILED' | 'COMPLETED';
 export type Vec3 = {
     x: number;
     y: number;
@@ -37,9 +38,11 @@ export type TruckObject = SceneObjectBase & {
     status: VehicleStatus;
     routeId?: string;
     assignedPointIds?: string[];
+    serviceContainerId?: string;
     speedMps: number;
     progress?: number;
     active?: boolean;
+    animationState?: VehicleAnimationState;
 };
 export type BuildingObject = SceneObjectBase & {
     type: 'building';

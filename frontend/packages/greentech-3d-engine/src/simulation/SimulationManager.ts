@@ -5,8 +5,10 @@ import type { GreenTechBackendAdapter } from '../backend/GreenTechBackendAdapter
 import { ContainerState } from './ContainerState'
 import { TrafficSimulation } from './TrafficSimulation'
 import { VehicleFailure } from './VehicleFailure'
+import { VehicleAnimationController } from './VehicleAnimationController'
 
 export class SimulationManager {
+  private readonly vehicleAnimations=new Map<string,VehicleAnimationController>()
   constructor(private engine:Engine,private backend?:GreenTechBackendAdapter){}
   async dispatch(event:SimulationEvent):Promise<SimulationEventResult>{
     this.engine.events.emit('simulation-event',event)
@@ -19,10 +21,22 @@ export class SimulationManager {
       }
       if(event.type==='vehicle-failure'||event.type==='vehicle-restored'){
         const truck=this.engine.getEnterprise()?.trucks.find(x=>x.id===event.vehicleId);if(!truck)throw new Error(`Unknown vehicle ${event.vehicleId}`)
-        const next=event.type==='vehicle-failure'?VehicleFailure.fail(truck):VehicleFailure.restore(truck);this.engine.updateTruck(truck.id,next)
+        const next=event.type==='vehicle-failure'?VehicleFailure.fail(truck):VehicleFailure.restore(truck);this.engine.updateTruck(truck.id,next);if(event.type==='vehicle-failure'&&truck.serviceContainerId){const container=this.engine.getEnterprise()?.containers.find(item=>item.id===truck.serviceContainerId);if(container)this.engine.updateContainer(container.id,{status:'blocked'})}
+        const controller=this.vehicleAnimations.get(truck.id);if(controller){const previous=controller.state,state=event.type==='vehicle-failure'?'FAILED':'IDLE';controller.synchronize(state);this.engine.events.emit('vehicle-animation-state',{vehicleId:truck.id,previous,state})}
         let plan:unknown
         if(this.backend){const snapshot=await this.backend.loadOperations();const vehicle=snapshot.vehicles.find(x=>x.id===truck.id);if(!vehicle)throw new Error(`Vehicle ${truck.id} is not present in backend`);await this.backend.setVehicleAvailability(vehicle,event.type==='vehicle-restored');plan=await this.backend.optimize();this.applyAssignments(plan)}
         return{event,accepted:true,plan}
+      }
+      if(event.type==='vehicle-animation'){
+        const scene=this.engine.getEnterprise(),truck=scene?.trucks.find(item=>item.id===event.vehicleId);if(!scene||!truck)throw new Error(`Unknown vehicle ${event.vehicleId}`)
+        const route=scene.routes.find(item=>item.vehicleId===truck.id);if(['start-route','approach-container','continue-route'].includes(event.command)&&(!route||route.points.length<2))return{event,accepted:false,message:'A real route with at least two coordinates is required'}
+        if(event.command==='approach-container'&&(!event.containerId||!route?.waypointIds.includes(event.containerId)||!scene.containers.some(item=>item.id===event.containerId)))return{event,accepted:false,message:'The selected container must be a waypoint on this vehicle route'}
+        let controller=this.vehicleAnimations.get(truck.id);if(!controller){controller=new VehicleAnimationController();if(truck.animationState)controller.synchronize(truck.animationState);this.vehicleAnimations.set(truck.id,controller)}
+        const result=controller.transition(event.command);if(!result.accepted)return{event,accepted:false,message:`Transition ${event.command} is not valid from ${result.previous}`}
+        const serviceContainerId=event.command==='approach-container'?event.containerId:truck.serviceContainerId;this.engine.updateTruck(truck.id,{animationState:result.state,serviceContainerId:result.state==='COMPLETED'||result.state==='FAILED'?undefined:serviceContainerId})
+        if(serviceContainerId&&(event.command==='service'||event.command==='resume-route'||result.state==='FAILED'))this.engine.updateContainer(serviceContainerId,{status:result.state==='FAILED'?'blocked':event.command==='service'?'collecting':'serviced'})
+        this.engine.events.emit('vehicle-animation-state',{vehicleId:truck.id,previous:result.previous,state:result.state})
+        return{event,accepted:true,message:`${result.previous} → ${result.state}`}
       }
       const scene=this.engine.getEnterprise();if(!scene)throw new Error('Enterprise scene is not loaded')
       const road=scene.roads.find(item=>item.id===event.roadId);if(!road)throw new Error(`Unknown road ${event.roadId}`)

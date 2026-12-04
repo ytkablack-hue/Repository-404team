@@ -51,14 +51,15 @@ Benchmark output is written to `experiments/benchmark.json`, including all 12 sc
 ## Frontend experience — fullscreen 3D digital twin
 
 - The application keeps one full-screen 3D canvas mounted behind compact system overlays and independent floating windows. Overview, Routes, Containers, Transport, Events, and Tools can be open together. Windows support drag, resize, focus ordering, close, minimize, and restore from the dock. Window state is separate from the engine, so opening or closing a window does not reset the scene or camera.
-- The former 2D SVG map and separate Fleet 3D preview are removed. The live scene displays only objects with explicit coordinates supplied by the API. The current API provides no spatial coordinates, facility geometry, or ordered route geometry, so the scene reports that spatial data is missing instead of inventing a layout. Lists, optimizer assignments, event history, analytics, and simulations remain connected to the existing backend.
+- The former 2D SVG map and separate Fleet 3D preview are removed. The live scene uses the supplied static industrial-yard model from Asset Pack 1.1.0. Dynamic containers and vehicles still require explicit API coordinates; the current API provides none, and route geometry/order is also unavailable, so those objects and routes are not placed at guessed positions. Lists, optimizer assignments, event history, analytics, and simulations remain connected to the existing backend.
+- A deterministic, seeded city backdrop generates a connected grid of roads, intersections, parks, buildings, trees, and street lights using instanced geometry. The seed is saved in the browser; the dice control generates a new city without writing data to the backend. The generated town is environmental scenery and is not used to invent optimizer routes.
 - Routes shows actual optimizer assignments grouped by vehicle and labels stops as unordered. Container and Transport windows expose supported fields and identify unavailable telemetry. Tools contains operations, analytics, and history.
 
 ## GREEN TECH 3D engine
 
 The design-independent React Three Fiber library lives at `frontend/packages/greentech-3d-engine`. It provides typed scene data, reusable industrial objects, camera and selection controls, route animation, simulation events, replaceable GLTF assets with procedural fallbacks, and an adapter for the current API. It does not provide dashboard styling or fabricate coordinates/routes absent from the backend.
 
-The supplied GreenTech Asset Pack 1 GLB models remain available under `frontend/public/3d-assets/` for scene objects once the live backend provides their spatial positions. They are not placed into production at guessed coordinates.
+GreenTech Asset Pack 1.1.0 is installed under `frontend/public/3d-assets/`. Its industrial-yard GLB is the static scene environment; refined truck and container GLBs are registered for live objects when the backend supplies spatial positions. PBR texture maps are included with the pack.
 
 From `frontend/`, run `npm run build:engine` to compile it and `npm run test:engine` to run its contract tests. The full `npm run build` compiles both the library and the app. See the package README for integration examples, model registration, scene contracts, and backend limitations.
 

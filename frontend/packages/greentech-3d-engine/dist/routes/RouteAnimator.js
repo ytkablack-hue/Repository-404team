@@ -6,6 +6,7 @@ export class RouteAnimator {
         this.progress = 0;
         this.running = true;
         this.speedMultiplier = 1;
+        this.speedFactor = 0;
         this.previousPosition = null;
         this.blendLeft = 0;
         this.blendDuration = .45;
@@ -17,15 +18,15 @@ export class RouteAnimator {
     setSpeedMultiplier(speed) { if (!Number.isFinite(speed) || speed < 0)
         throw new RangeError('Speed multiplier must be non-negative'); this.speedMultiplier = speed; }
     tick(deltaSeconds) { if (!this.curve || !this.route)
-        return null; if (this.running) {
+        return null; const dt = Math.max(0, deltaSeconds), targetSpeed = this.running ? 1 : 0, rate = targetSpeed > this.speedFactor ? 2.8 : 4.2; this.speedFactor = moveToward(this.speedFactor, targetSpeed, dt * rate); if (this.speedFactor > 0) {
         const speed = this.route.speedMps ?? 0;
-        this.progress += Math.max(0, deltaSeconds) * speed * this.speedMultiplier / Math.max(this.curve.getLength(), .001);
+        this.progress += dt * speed * this.speedMultiplier * this.speedFactor / Math.max(this.curve.getLength(), .001);
         if (this.route.loop)
             this.progress %= 1;
         else
             this.progress = Math.min(1, this.progress);
     } const target = this.curve.getPointAt(this.progress); if (this.blendLeft > 0 && this.previousPosition) {
-        this.blendLeft = Math.max(0, this.blendLeft - Math.max(0, deltaSeconds));
+        this.blendLeft = Math.max(0, this.blendLeft - dt);
         const eased = 1 - this.blendLeft / this.blendDuration;
         target.lerpVectors(this.previousPosition, target, eased);
         if (!this.blendLeft)
@@ -34,4 +35,5 @@ export class RouteAnimator {
     sample() { if (!this.curve)
         return null; return { position: this.curve.getPointAt(this.progress), tangent: this.curve.getTangentAt(this.progress), progress: this.progress }; }
 }
+function moveToward(value, target, delta) { return value < target ? Math.min(target, value + delta) : Math.max(target, value - delta); }
 //# sourceMappingURL=RouteAnimator.js.map

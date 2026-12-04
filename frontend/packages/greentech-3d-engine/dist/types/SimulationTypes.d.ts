@@ -1,5 +1,11 @@
 import type { ContainerObject, RoadObject, TruckObject } from './ObjectTypes';
+import type { VehicleAnimationCommand } from '../simulation/VehicleAnimationController';
 export type SimulationEvent = {
+    type: 'vehicle-animation';
+    vehicleId: string;
+    command: VehicleAnimationCommand;
+    containerId?: string;
+} | {
     type: 'traffic-delay';
     roadId: string;
     delayMinutes: number;

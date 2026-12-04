@@ -11,7 +11,7 @@ export class GreenTechBackendAdapter {
   mapToScene(snapshot:BackendSnapshot,sceneId:string,sceneName:string,coordinates:Record<string,Vec3>,supplement:SceneSupplement={buildings:[],roads:[],loadingPoints:[],unloadingPoints:[],routes:[]}):SceneMapping{
     const unplacedIds:string[]=[]
     const containers=snapshot.points.flatMap(point=>{const position=coordinates[point.id];if(!position){unplacedIds.push(point.id);return[]}const completed=snapshot.shift.completed.some(item=>item.point_id===point.id);return[{id:point.id,name:point.name,type:'container' as const,position,material:point.material,capacityKg:null,estimatedMassKg:point.mass_kg,tripMinutes:point.trip_minutes,fillPercent:point.fill_percent,priority:point.fill_percent>=85?1:0,status:completed?'serviced' as const:'idle' as const}]})
-    const trucks=snapshot.vehicles.flatMap(vehicle=>{const position=coordinates[vehicle.id];if(!position){unplacedIds.push(vehicle.id);return[]}const status:VehicleStatus=vehicle.available?'available':'unavailable';return[{id:vehicle.id,type:'truck' as const,position,capacityKg:vehicle.max_mass_kg,loadKg:null,vehicleType:undefined,status,speedMps:0,active:vehicle.available}]})
+    const trucks=snapshot.vehicles.flatMap(vehicle=>{const position=coordinates[vehicle.id];if(!position){unplacedIds.push(vehicle.id);return[]}const status:VehicleStatus=vehicle.available?'available':'unavailable';return[{id:vehicle.id,type:'truck' as const,position,capacityKg:vehicle.max_mass_kg,loadKg:null,vehicleType:undefined,status,speedMps:0,active:true}]})
     return{scene:{id:sceneId,name:sceneName,units:'meters',origin:{x:0,y:0,z:0},containers,trucks,...supplement},unplacedIds}
   }
   optimize():Promise<DispatchPlan>{return this.post<DispatchPlan>('/optimize',{})}

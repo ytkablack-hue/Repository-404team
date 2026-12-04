@@ -1,6 +1,7 @@
 export { Engine } from './core/Engine';
 export { EngineCanvas, EngineProvider, useEngine, useOptionalEngine } from './core/EngineContext';
 export { EnterpriseScene } from './world/EnterpriseScene';
+export { ProceduralCity, generateCityLayout } from './world/ProceduralCity';
 export { SceneManager } from './core/SceneManager';
 export { CameraManager } from './core/CameraManager';
 export { RouteManager } from './routes/RouteManager';
@@ -24,6 +25,7 @@ export { GreenTechBackendAdapter } from './backend/GreenTechBackendAdapter';
 export { SimulationManager } from './simulation/SimulationManager';
 export { ContainerState } from './simulation/ContainerState';
 export { VehicleFailure } from './simulation/VehicleFailure';
+export { VehicleAnimationController } from './simulation/VehicleAnimationController';
 export { TrafficSimulation } from './simulation/TrafficSimulation';
 export { createDemoEnterprise } from './demo/createDemoEnterprise';
 export { validateSceneData, fillBand } from './core/Validation';

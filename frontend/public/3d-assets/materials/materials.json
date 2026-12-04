@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "materials": [
     {
       "material_id": "GT_Concrete",
@@ -93,6 +93,10 @@
       "usage": "Raw steel: rims, mechanisms, hooks",
       "used_by": [
         "container_large_industrial",
+        "container_metal",
+        "container_mixed",
+        "container_paper",
+        "container_plastic",
         "truck_compact",
         "truck_large",
         "truck_medium"
@@ -218,6 +222,7 @@
       "alpha": 1.0,
       "usage": "Label panels",
       "used_by": [
+        "container_glass",
         "container_metal",
         "container_mixed",
         "container_mobile",
@@ -339,6 +344,144 @@
         "truck_large",
         "truck_medium"
       ]
+    },
+    {
+      "material_id": "GT_Safety_Orange",
+      "base_color_srgb": "#F08A24",
+      "metallic": 0.15,
+      "roughness": 0.52,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Safety rails, reflectors and hazard details",
+      "used_by": [
+        "container_large_industrial",
+        "container_metal",
+        "container_mixed",
+        "container_mobile",
+        "container_paper",
+        "container_plastic",
+        "truck_compact",
+        "truck_large",
+        "truck_medium"
+      ]
+    },
+    {
+      "material_id": "GT_Safety_Yellow",
+      "base_color_srgb": "#F2C230",
+      "metallic": 0.12,
+      "roughness": 0.55,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Warning markings and safety details",
+      "used_by": [
+        "truck_compact",
+        "truck_large",
+        "truck_medium"
+      ]
+    },
+    {
+      "material_id": "GT_Reflective_Red",
+      "base_color_srgb": "#D83A32",
+      "metallic": 0.05,
+      "roughness": 0.3,
+      "emissive_srgb": "#3A0806",
+      "alpha": 1.0,
+      "usage": "Vehicle rear reflectors",
+      "used_by": [
+        "truck_compact",
+        "truck_large",
+        "truck_medium"
+      ]
+    },
+    {
+      "material_id": "GT_Reflective_White",
+      "base_color_srgb": "#F4F0E5",
+      "metallic": 0.05,
+      "roughness": 0.32,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Reflective vehicle markings",
+      "used_by": [
+        "container_large_industrial",
+        "truck_compact",
+        "truck_large",
+        "truck_medium"
+      ]
+    },
+    {
+      "material_id": "GT_Deep_Blue",
+      "base_color_srgb": "#174B78",
+      "metallic": 0.25,
+      "roughness": 0.48,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Industrial facade accent",
+      "used_by": [
+        "container_glass",
+        "container_paper"
+      ]
+    },
+    {
+      "material_id": "GT_Concrete_Light",
+      "base_color_srgb": "#B9B9B2",
+      "metallic": 0.0,
+      "roughness": 0.96,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Light concrete variation",
+      "used_by": []
+    },
+    {
+      "material_id": "GT_Concrete_Dark",
+      "base_color_srgb": "#777B7D",
+      "metallic": 0.0,
+      "roughness": 0.98,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Concrete seams and weathering",
+      "used_by": []
+    },
+    {
+      "material_id": "GT_Rust",
+      "base_color_srgb": "#8C5134",
+      "metallic": 0.25,
+      "roughness": 0.88,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Subtle industrial wear accents",
+      "used_by": []
+    },
+    {
+      "material_id": "GT_Window_Dark",
+      "base_color_srgb": "#263C49",
+      "metallic": 0.25,
+      "roughness": 0.22,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Building windows",
+      "used_by": []
+    },
+    {
+      "material_id": "GT_Roof_Light",
+      "base_color_srgb": "#747B80",
+      "metallic": 0.45,
+      "roughness": 0.68,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Industrial roof panels",
+      "used_by": []
+    },
+    {
+      "material_id": "GT_Grass_Light",
+      "base_color_srgb": "#73934A",
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Vegetation variation",
+      "used_by": []
     }
-  ]
+  ],
+  "texture_manifest": "../textures/texture_manifest.json",
+  "note": "PBR factors plus optional separate seamless procedural PNG maps in textures/. GLB files currently contain factor materials; bitmap maps are not embedded."
 }

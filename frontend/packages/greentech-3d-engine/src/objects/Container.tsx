@@ -1,12 +1,17 @@
+import { useEffect,useRef } from 'react'
+import { AnimationMixer,LoopOnce } from 'three'
 import { fillBand } from '../core/Validation'
 import type { ContainerObject } from '../types/ObjectTypes'
-import { useAssetModel } from '../assets/AssetModel'
+import { useAssetBundle } from '../assets/AssetModel'
 import { useEngine } from '../core/EngineContext'
 import { useSelectableObject } from './selection'
 const bands={low:'#3bbd91',medium:'#d0bb55',high:'#e68c38',critical:'#df5148'}
 export function Container({data}:{data:ContainerObject}){
-  const engine=useEngine(),assetId=engine.models.resolve(`container_${data.material.toLowerCase()}`),model=useAssetModel(engine,assetId),interaction=useSelectableObject({id:data.id,type:'container',data})
+  const engine=useEngine(),assetId=engine.models.resolve(`container_${data.material.toLowerCase()}`),bundle=useAssetBundle(engine,assetId),model=bundle?.scene,interaction=useSelectableObject({id:data.id,type:'container',data})
+  const previousStatus=useRef(data.status),pendingLidAnimation=useRef<'open'|'service'|null>(null)
   const color=bands[fillBand(data.fillPercent)],scale=data.capacityKg?1.5:1.35,fill=Math.max(.05,data.fillPercent/100*scale),{selected,hovered,onPointerDown,onPointerEnter,onPointerLeave}=interaction
+  useEffect(()=>{const previous=previousStatus.current;if(data.status!==previous){pendingLidAnimation.current=data.status==='collecting'?'open':data.status==='serviced'?'service':null;previousStatus.current=data.status}if(!bundle||!pendingLidAnimation.current)return;const animation=pendingLidAnimation.current;pendingLidAnimation.current=null;const mixer=new AnimationMixer(bundle.scene),openClip=bundle.animations.find(clip=>clip.name==='LidOpen'),closeClip=bundle.animations.find(clip=>clip.name==='LidClose'),open=openClip?mixer.clipAction(openClip):null,close=closeClip?mixer.clipAction(closeClip):null;let active=true;const finish=(event:{action:unknown})=>{if(active&&event.action===open&&animation==='service'&&close){close.reset().setLoop(LoopOnce,1);close.clampWhenFinished=true;close.play()}};mixer.addEventListener('finished',finish as never);if(animation==='open'||animation==='service'){open?.reset().setLoop(LoopOnce,1);if(open){open.clampWhenFinished=animation==='open';open.play()}if(animation==='service'&&!open&&close){close.reset().setLoop(LoopOnce,1);close.clampWhenFinished=true;close.play()}}return()=>{active=false;mixer.removeEventListener('finished',finish as never);mixer.stopAllAction()}},[bundle,data.status])
+  useEffect(()=>{bundle?.scene.traverse(object=>{const role=object.userData.gt_role,mesh=object as typeof object&{isMesh?:boolean;material?:any},materials=Array.isArray(mesh.material)?mesh.material:mesh.material?[mesh.material]:[];if(role==='fill_gauge'){object.scale.y=Math.max(.001,data.fillPercent/100);object.visible=data.fillPercent>0}if(role==='fill_gauge'||role==='state_lamp')for(const material of materials){material.color?.set(color);material.emissive?.set(color);material.emissiveIntensity=selected?.35:.12}if(role==='body')for(const material of materials){material.emissive?.set(selected?'#27c982':hovered?'#206b49':'#000000');material.emissiveIntensity=selected?.2:hovered?.1:0}})},[bundle,color,data.fillPercent,hovered,selected])
   return <group position={[data.position.x,data.position.y,data.position.z]} visible={data.visible!==false} onPointerDown={onPointerDown} onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave}>
     {model?<primitive object={model} scale={1.4} position={[0,0,0]}/>:<>
       <mesh position={[0,.72,0]} castShadow receiveShadow><boxGeometry args={[1.8,1.38,1.3]}/><meshStandardMaterial color={hovered||selected?'#e9f5ed':'#687878'} metalness={.35} roughness={.58}/></mesh>

@@ -1,10 +1,12 @@
 import { ContainerState } from './ContainerState';
 import { TrafficSimulation } from './TrafficSimulation';
 import { VehicleFailure } from './VehicleFailure';
+import { VehicleAnimationController } from './VehicleAnimationController';
 export class SimulationManager {
     constructor(engine, backend) {
         this.engine = engine;
         this.backend = backend;
+        this.vehicleAnimations = new Map();
     }
     async dispatch(event) {
         this.engine.events.emit('simulation-event', event);
@@ -24,6 +26,17 @@ export class SimulationManager {
                     throw new Error(`Unknown vehicle ${event.vehicleId}`);
                 const next = event.type === 'vehicle-failure' ? VehicleFailure.fail(truck) : VehicleFailure.restore(truck);
                 this.engine.updateTruck(truck.id, next);
+                if (event.type === 'vehicle-failure' && truck.serviceContainerId) {
+                    const container = this.engine.getEnterprise()?.containers.find(item => item.id === truck.serviceContainerId);
+                    if (container)
+                        this.engine.updateContainer(container.id, { status: 'blocked' });
+                }
+                const controller = this.vehicleAnimations.get(truck.id);
+                if (controller) {
+                    const previous = controller.state, state = event.type === 'vehicle-failure' ? 'FAILED' : 'IDLE';
+                    controller.synchronize(state);
+                    this.engine.events.emit('vehicle-animation-state', { vehicleId: truck.id, previous, state });
+                }
                 let plan;
                 if (this.backend) {
                     const snapshot = await this.backend.loadOperations();
@@ -35,6 +48,32 @@ export class SimulationManager {
                     this.applyAssignments(plan);
                 }
                 return { event, accepted: true, plan };
+            }
+            if (event.type === 'vehicle-animation') {
+                const scene = this.engine.getEnterprise(), truck = scene?.trucks.find(item => item.id === event.vehicleId);
+                if (!scene || !truck)
+                    throw new Error(`Unknown vehicle ${event.vehicleId}`);
+                const route = scene.routes.find(item => item.vehicleId === truck.id);
+                if (['start-route', 'approach-container', 'continue-route'].includes(event.command) && (!route || route.points.length < 2))
+                    return { event, accepted: false, message: 'A real route with at least two coordinates is required' };
+                if (event.command === 'approach-container' && (!event.containerId || !route?.waypointIds.includes(event.containerId) || !scene.containers.some(item => item.id === event.containerId)))
+                    return { event, accepted: false, message: 'The selected container must be a waypoint on this vehicle route' };
+                let controller = this.vehicleAnimations.get(truck.id);
+                if (!controller) {
+                    controller = new VehicleAnimationController();
+                    if (truck.animationState)
+                        controller.synchronize(truck.animationState);
+                    this.vehicleAnimations.set(truck.id, controller);
+                }
+                const result = controller.transition(event.command);
+                if (!result.accepted)
+                    return { event, accepted: false, message: `Transition ${event.command} is not valid from ${result.previous}` };
+                const serviceContainerId = event.command === 'approach-container' ? event.containerId : truck.serviceContainerId;
+                this.engine.updateTruck(truck.id, { animationState: result.state, serviceContainerId: result.state === 'COMPLETED' || result.state === 'FAILED' ? undefined : serviceContainerId });
+                if (serviceContainerId && (event.command === 'service' || event.command === 'resume-route' || result.state === 'FAILED'))
+                    this.engine.updateContainer(serviceContainerId, { status: result.state === 'FAILED' ? 'blocked' : event.command === 'service' ? 'collecting' : 'serviced' });
+                this.engine.events.emit('vehicle-animation-state', { vehicleId: truck.id, previous: result.previous, state: result.state });
+                return { event, accepted: true, message: `${result.previous} → ${result.state}` };
             }
             const scene = this.engine.getEnterprise();
             if (!scene)

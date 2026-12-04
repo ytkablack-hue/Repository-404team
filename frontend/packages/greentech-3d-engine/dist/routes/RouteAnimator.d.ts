@@ -11,6 +11,7 @@ export declare class RouteAnimator {
     private progress;
     private running;
     private speedMultiplier;
+    private speedFactor;
     private previousPosition;
     private blendLeft;
     private readonly blendDuration;

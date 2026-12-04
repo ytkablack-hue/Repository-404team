@@ -1,12 +1,14 @@
 import type { BuildingObject, ContainerObject, RoadObject, TruckObject, Vec3, ZoneObject } from './ObjectTypes';
 import type { EnterpriseRoute } from './RouteTypes';
 import type { SimulationEvent } from './SimulationTypes';
+import type { VehicleAnimationState } from './ObjectTypes';
 export type EngineObjectRecord = ContainerObject | TruckObject | BuildingObject | ZoneObject | RoadObject;
 export type EnterpriseSceneData = {
     id: string;
     name: string;
     units: 'meters';
     origin: Vec3;
+    environmentSeed?: number;
     containers: ContainerObject[];
     trucks: TruckObject[];
     buildings: BuildingObject[];
@@ -35,6 +37,11 @@ export type EngineEventMap = {
     };
     'simulation-event': SimulationEvent;
     'simulation-result': unknown;
+    'vehicle-animation-state': {
+        vehicleId: string;
+        previous: VehicleAnimationState;
+        state: VehicleAnimationState;
+    };
     'asset-error': {
         assetId: string;
         error: unknown;
