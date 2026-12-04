@@ -1,0 +1,198 @@
+[
+  {
+    "scenario": "mass/initial",
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "metrics": [
+      3,
+      75.0,
+      30.0
+    ]
+  },
+  {
+    "scenario": "mass/time_minus_5",
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "metrics": [
+      3,
+      75.0,
+      30.0
+    ]
+  },
+  {
+    "scenario": "mass/completed_time_minus_5",
+    "assignments": {
+      "M1": [],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "metrics": [
+      3,
+      75.0,
+      30.0
+    ]
+  },
+  {
+    "scenario": "time/initial",
+    "assignments": {
+      "M1": [
+        "C",
+        "D"
+      ],
+      "M2": [
+        "B",
+        "E"
+      ]
+    },
+    "metrics": [
+      3,
+      60.0,
+      50.0
+    ]
+  },
+  {
+    "scenario": "time/time_minus_5",
+    "assignments": {
+      "M1": [
+        "B"
+      ],
+      "M2": [
+        "C",
+        "E"
+      ]
+    },
+    "metrics": [
+      3,
+      40.0,
+      40.0
+    ]
+  },
+  {
+    "scenario": "time/completed_time_minus_5",
+    "assignments": {
+      "M1": [
+        "D"
+      ],
+      "M2": [
+        "B"
+      ]
+    },
+    "metrics": [
+      2,
+      50.0,
+      35.0
+    ]
+  },
+  {
+    "scenario": "exact_sequential_loss/initial",
+    "assignments": {
+      "M1": [
+        "B"
+      ],
+      "M2": [
+        "C",
+        "D"
+      ]
+    },
+    "metrics": [
+      3,
+      16.0,
+      16.0
+    ]
+  },
+  {
+    "scenario": "exact_sequential_loss/time_minus_5",
+    "assignments": {
+      "M1": [
+        "B"
+      ],
+      "M2": [
+        "C"
+      ]
+    },
+    "metrics": [
+      2,
+      11.0,
+      11.0
+    ]
+  },
+  {
+    "scenario": "exact_sequential_loss/completed_time_minus_5",
+    "assignments": {
+      "M1": [],
+      "M2": [
+        "C"
+      ]
+    },
+    "metrics": [
+      2,
+      11.0,
+      11.0
+    ]
+  },
+  {
+    "scenario": "unavailable/initial",
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "B",
+        "C"
+      ]
+    },
+    "metrics": [
+      3,
+      75.0,
+      50.0
+    ]
+  },
+  {
+    "scenario": "unavailable/time_minus_5",
+    "assignments": {
+      "M1": [
+        "A"
+      ],
+      "M2": [
+        "C",
+        "D"
+      ]
+    },
+    "metrics": [
+      2,
+      65.0,
+      40.0
+    ]
+  },
+  {
+    "scenario": "unavailable/completed_time_minus_5",
+    "assignments": {
+      "M1": [],
+      "M2": [
+        "C",
+        "D"
+      ]
+    },
+    "metrics": [
+      2,
+      65.0,
+      40.0
+    ]
+  }
+]

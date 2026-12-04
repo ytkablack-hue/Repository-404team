@@ -1,0 +1,30 @@
+[
+  {"name":"mass", "shift":{"points":[
+    {"id":"A","name":"A","material":"paper","fill":90,"mass":30,"time":10},
+    {"id":"B","name":"B","material":"paper","fill":90,"mass":20,"time":10},
+    {"id":"C","name":"C","material":"paper","fill":90,"mass":25,"time":10},
+    {"id":"D","name":"D","material":"paper","fill":60,"mass":10,"time":5},
+    {"id":"E","name":"E","material":"paper","fill":85,"mass":15,"time":10}],
+    "trucks":[{"id":"M1","mass_limit":30,"time_limit":60},{"id":"M2","mass_limit":45,"time_limit":60}]}},
+  {"name":"time", "shift":{"points":[
+    {"id":"A","name":"A","material":"paper","fill":90,"mass":10,"time":20},
+    {"id":"B","name":"B","material":"paper","fill":90,"mass":15,"time":15},
+    {"id":"C","name":"C","material":"paper","fill":90,"mass":15,"time":10},
+    {"id":"D","name":"D","material":"paper","fill":60,"mass":20,"time":10},
+    {"id":"E","name":"E","material":"paper","fill":85,"mass":10,"time":15}],
+    "trucks":[{"id":"M1","mass_limit":100,"time_limit":20},{"id":"M2","mass_limit":100,"time_limit":30}]}},
+  {"name":"exact_sequential_loss", "shift":{"points":[
+    {"id":"A","name":"A","material":"paper","fill":90,"mass":4,"time":4},
+    {"id":"B","name":"B","material":"paper","fill":90,"mass":6,"time":6},
+    {"id":"C","name":"C","material":"paper","fill":90,"mass":5,"time":5},
+    {"id":"D","name":"D","material":"paper","fill":90,"mass":5,"time":5},
+    {"id":"E","name":"E","material":"paper","fill":60,"mass":30,"time":30}],
+    "trucks":[{"id":"M1","mass_limit":6,"time_limit":6},{"id":"M2","mass_limit":10,"time_limit":10}]}},
+  {"name":"unavailable", "shift":{"points":[
+    {"id":"A","name":"A","material":"paper","fill":90,"mass":30,"time":15},
+    {"id":"B","name":"B","material":"paper","fill":95,"mass":20,"time":20},
+    {"id":"C","name":"C","material":"paper","fill":88,"mass":25,"time":15},
+    {"id":"D","name":"D","material":"paper","fill":60,"mass":10,"time":10},
+    {"id":"E","name":"E","material":"paper","fill":100,"mass":100,"time":100}],
+    "trucks":[{"id":"M1","mass_limit":30,"time_limit":20},{"id":"M2","mass_limit":45,"time_limit":35}]}}
+]

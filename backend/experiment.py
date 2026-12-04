@@ -1,0 +1,117 @@
+"""QA baselines, independent expectations, and real C comparison.
+
+--prepare saves 12 inputs + independent reference outputs without claiming C ran.
+Without --prepare, optimizer.py must exist. Times are perf_counter_ns milliseconds.
+"""
+import argparse
+import csv
+import json
+from pathlib import Path
+from time import perf_counter_ns
+
+from .api import initial
+from .models import CompletedVisit, Shift
+from .planning import make_plan, team_solver
+from .reference import reference
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def baseline(shift, mode):
+    if mode == "B":
+        assignments = {t.id: [] for t in shift.trucks}
+        remaining = shift.model_copy(deep=True)
+        for truck in reversed(shift.trucks):
+            single = Shift(points=remaining.points, trucks=[truck], completed=[
+                v for v in shift.completed if v.truck_id == truck.id])
+            # Histories belonging to other trucks exclude those points too.
+            used = {v.point_id for v in shift.completed}
+            single.points = [p for p in single.points if p.id not in used or
+                             any(v.point_id == p.id for v in single.completed)]
+            ids = reference(single)[truck.id]
+            assignments[truck.id] = ids
+            remaining.points = [p for p in remaining.points if p.id not in ids]
+        return assignments
+    assignments = {t.id: [] for t in shift.trucks}
+    mass = {t.id: sum(v.mass for v in shift.completed if v.truck_id == t.id) for t in shift.trucks}
+    time = {t.id: sum(v.time for v in shift.completed if v.truck_id == t.id) for t in shift.trucks}
+    for point in sorted(shift.points, key=lambda p: p.id):
+        if any(v.point_id == point.id for v in shift.completed):
+            continue
+        for truck in shift.trucks:
+            if mass[truck.id]+point.mass <= truck.mass_limit and time[truck.id]+point.time <= truck.time_limit:
+                assignments[truck.id].append(point.id)
+                mass[truck.id] += point.mass
+                time[truck.id] += point.time
+                break
+    return assignments
+
+
+def scenarios():
+    sources = json.loads((ROOT / "data/experiment_sets.json").read_text(encoding="utf-8"))
+    for source in sources:
+        shift = Shift.model_validate(source["shift"])
+        optimal = reference(shift)
+        first = next((truck, point) for truck in shift.trucks for point in shift.points
+                     if point.id in optimal[truck.id])
+        for state in ("initial", "time_minus_5", "completed_time_minus_5"):
+            current = shift.model_copy(deep=True)
+            if state != "initial":
+                current.trucks[1].time_limit -= 5
+            if state == "completed_time_minus_5":
+                truck, point = first
+                current.completed.append(CompletedVisit(point_id=point.id, truck_id=truck.id,
+                    mass=point.mass, time=point.time, fill=point.fill, sequence=1))
+            yield f"{source['name']}/{state}", current
+
+
+def metrics(plan):
+    return [plan["urgent"], plan["mass"], plan["time"]]
+
+
+def run(prepare=False, output=None):
+    output = Path(output or ROOT / "docs/backend/experiment")
+    output.mkdir(parents=True, exist_ok=True)
+    inputs, expected, rows = [], [], []
+    for name, shift in scenarios():
+        truth = make_plan(shift, reference)
+        inputs.append(dict(scenario=name, shift=shift.model_dump()))
+        expected.append(dict(scenario=name, assignments=reference(shift), metrics=metrics(truth)))
+        if prepare:
+            continue
+        for mode in "ABC":
+            solver = team_solver if mode == "C" else lambda s, m=mode: baseline(s, m)
+            start = perf_counter_ns()
+            assignments = solver(shift)
+            elapsed = (perf_counter_ns()-start)/1_000_000
+            try:
+                plan = make_plan(shift, lambda _: assignments)
+                actual = metrics(plan)
+                violation, detail = 0, ""
+            except ValueError as exc:
+                plan, actual, violation, detail = None, None, 1, str(exc)
+            rows.append(dict(scenario=name, mode=mode, expected=metrics(truth), actual=actual,
+                             optimal=actual == metrics(truth), violations=violation,
+                             elapsed_ms=elapsed, assignments=assignments, error=detail,
+                             actual_excess=[] if plan is None else [
+                                 [r["truck_id"], r["excess_mass"], r["excess_time"]] for r in plan["trucks"]]))
+    for filename, content in (("inputs.json", inputs), ("reference.json", expected)):
+        (output / filename).write_text(json.dumps(content, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not prepare:
+        (output / "results.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+        with (output / "results.csv").open("w", encoding="utf-8", newline="") as target:
+            writer = csv.DictWriter(target, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+        summary = {m: dict(optimal=sum(r["optimal"] for r in rows if r["mode"] == m),
+                           violations=sum(r["violations"] for r in rows if r["mode"] == m)) for m in "ABC"}
+        (output / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    return inputs, expected, rows
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(__doc__)
+    parser.add_argument("--prepare", action="store_true")
+    args = parser.parse_args()
+    inputs, expected, rows = run(args.prepare)
+    print(f"{len(inputs)} inputs, {len(expected)} independent references, {len(rows)} actual A/B/C rows")

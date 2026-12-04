@@ -1,0 +1,11 @@
+{
+  "points": [
+    {"id":"A","name":"Корпус 1","material":"Бумага","fill":90,"mass":30,"time":15},
+    {"id":"B","name":"Столовая","material":"Пластик","fill":95,"mass":20,"time":20},
+    {"id":"C","name":"Общежитие","material":"Стекло","fill":88,"mass":25,"time":15},
+    {"id":"D","name":"Корпус 2","material":"Бумага","fill":60,"mass":10,"time":10}
+  ],
+  "trucks": [{"id":"M1","mass_limit":50,"time_limit":35}],
+  "completed": [],
+  "version": 0
+}

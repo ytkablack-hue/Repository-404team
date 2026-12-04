@@ -1,0 +1,770 @@
+[
+  {
+    "scenario": "mass/initial",
+    "shift": {
+      "points": [
+        {
+          "id": "A",
+          "name": "A",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 30.0,
+          "time": 10.0
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 20.0,
+          "time": 10.0
+        },
+        {
+          "id": "C",
+          "name": "C",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 25.0,
+          "time": 10.0
+        },
+        {
+          "id": "D",
+          "name": "D",
+          "material": "paper",
+          "fill": 60.0,
+          "mass": 10.0,
+          "time": 5.0
+        },
+        {
+          "id": "E",
+          "name": "E",
+          "material": "paper",
+          "fill": 85.0,
+          "mass": 15.0,
+          "time": 10.0
+        }
+      ],
+      "trucks": [
+        {
+          "id": "M1",
+          "mass_limit": 30.0,
+          "time_limit": 60.0
+        },
+        {
+          "id": "M2",
+          "mass_limit": 45.0,
+          "time_limit": 60.0
+        }
+      ],
+      "completed": [],
+      "version": 0
+    }
+  },
+  {
+    "scenario": "mass/time_minus_5",
+    "shift": {
+      "points": [
+        {
+          "id": "A",
+          "name": "A",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 30.0,
+          "time": 10.0
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 20.0,
+          "time": 10.0
+        },
+        {
+          "id": "C",
+          "name": "C",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 25.0,
+          "time": 10.0
+        },
+        {
+          "id": "D",
+          "name": "D",
+          "material": "paper",
+          "fill": 60.0,
+          "mass": 10.0,
+          "time": 5.0
+        },
+        {
+          "id": "E",
+          "name": "E",
+          "material": "paper",
+          "fill": 85.0,
+          "mass": 15.0,
+          "time": 10.0
+        }
+      ],
+      "trucks": [
+        {
+          "id": "M1",
+          "mass_limit": 30.0,
+          "time_limit": 60.0
+        },
+        {
+          "id": "M2",
+          "mass_limit": 45.0,
+          "time_limit": 55.0
+        }
+      ],
+      "completed": [],
+      "version": 0
+    }
+  },
+  {
+    "scenario": "mass/completed_time_minus_5",
+    "shift": {
+      "points": [
+        {
+          "id": "A",
+          "name": "A",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 30.0,
+          "time": 10.0
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 20.0,
+          "time": 10.0
+        },
+        {
+          "id": "C",
+          "name": "C",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 25.0,
+          "time": 10.0
+        },
+        {
+          "id": "D",
+          "name": "D",
+          "material": "paper",
+          "fill": 60.0,
+          "mass": 10.0,
+          "time": 5.0
+        },
+        {
+          "id": "E",
+          "name": "E",
+          "material": "paper",
+          "fill": 85.0,
+          "mass": 15.0,
+          "time": 10.0
+        }
+      ],
+      "trucks": [
+        {
+          "id": "M1",
+          "mass_limit": 30.0,
+          "time_limit": 60.0
+        },
+        {
+          "id": "M2",
+          "mass_limit": 45.0,
+          "time_limit": 55.0
+        }
+      ],
+      "completed": [
+        {
+          "point_id": "A",
+          "truck_id": "M1",
+          "mass": 30.0,
+          "time": 10.0,
+          "fill": 90.0,
+          "sequence": 1
+        }
+      ],
+      "version": 0
+    }
+  },
+  {
+    "scenario": "time/initial",
+    "shift": {
+      "points": [
+        {
+          "id": "A",
+          "name": "A",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 10.0,
+          "time": 20.0
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 15.0,
+          "time": 15.0
+        },
+        {
+          "id": "C",
+          "name": "C",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 15.0,
+          "time": 10.0
+        },
+        {
+          "id": "D",
+          "name": "D",
+          "material": "paper",
+          "fill": 60.0,
+          "mass": 20.0,
+          "time": 10.0
+        },
+        {
+          "id": "E",
+          "name": "E",
+          "material": "paper",
+          "fill": 85.0,
+          "mass": 10.0,
+          "time": 15.0
+        }
+      ],
+      "trucks": [
+        {
+          "id": "M1",
+          "mass_limit": 100.0,
+          "time_limit": 20.0
+        },
+        {
+          "id": "M2",
+          "mass_limit": 100.0,
+          "time_limit": 30.0
+        }
+      ],
+      "completed": [],
+      "version": 0
+    }
+  },
+  {
+    "scenario": "time/time_minus_5",
+    "shift": {
+      "points": [
+        {
+          "id": "A",
+          "name": "A",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 10.0,
+          "time": 20.0
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 15.0,
+          "time": 15.0
+        },
+        {
+          "id": "C",
+          "name": "C",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 15.0,
+          "time": 10.0
+        },
+        {
+          "id": "D",
+          "name": "D",
+          "material": "paper",
+          "fill": 60.0,
+          "mass": 20.0,
+          "time": 10.0
+        },
+        {
+          "id": "E",
+          "name": "E",
+          "material": "paper",
+          "fill": 85.0,
+          "mass": 10.0,
+          "time": 15.0
+        }
+      ],
+      "trucks": [
+        {
+          "id": "M1",
+          "mass_limit": 100.0,
+          "time_limit": 20.0
+        },
+        {
+          "id": "M2",
+          "mass_limit": 100.0,
+          "time_limit": 25.0
+        }
+      ],
+      "completed": [],
+      "version": 0
+    }
+  },
+  {
+    "scenario": "time/completed_time_minus_5",
+    "shift": {
+      "points": [
+        {
+          "id": "A",
+          "name": "A",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 10.0,
+          "time": 20.0
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 15.0,
+          "time": 15.0
+        },
+        {
+          "id": "C",
+          "name": "C",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 15.0,
+          "time": 10.0
+        },
+        {
+          "id": "D",
+          "name": "D",
+          "material": "paper",
+          "fill": 60.0,
+          "mass": 20.0,
+          "time": 10.0
+        },
+        {
+          "id": "E",
+          "name": "E",
+          "material": "paper",
+          "fill": 85.0,
+          "mass": 10.0,
+          "time": 15.0
+        }
+      ],
+      "trucks": [
+        {
+          "id": "M1",
+          "mass_limit": 100.0,
+          "time_limit": 20.0
+        },
+        {
+          "id": "M2",
+          "mass_limit": 100.0,
+          "time_limit": 25.0
+        }
+      ],
+      "completed": [
+        {
+          "point_id": "C",
+          "truck_id": "M1",
+          "mass": 15.0,
+          "time": 10.0,
+          "fill": 90.0,
+          "sequence": 1
+        }
+      ],
+      "version": 0
+    }
+  },
+  {
+    "scenario": "exact_sequential_loss/initial",
+    "shift": {
+      "points": [
+        {
+          "id": "A",
+          "name": "A",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 4.0,
+          "time": 4.0
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 6.0,
+          "time": 6.0
+        },
+        {
+          "id": "C",
+          "name": "C",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 5.0,
+          "time": 5.0
+        },
+        {
+          "id": "D",
+          "name": "D",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 5.0,
+          "time": 5.0
+        },
+        {
+          "id": "E",
+          "name": "E",
+          "material": "paper",
+          "fill": 60.0,
+          "mass": 30.0,
+          "time": 30.0
+        }
+      ],
+      "trucks": [
+        {
+          "id": "M1",
+          "mass_limit": 6.0,
+          "time_limit": 6.0
+        },
+        {
+          "id": "M2",
+          "mass_limit": 10.0,
+          "time_limit": 10.0
+        }
+      ],
+      "completed": [],
+      "version": 0
+    }
+  },
+  {
+    "scenario": "exact_sequential_loss/time_minus_5",
+    "shift": {
+      "points": [
+        {
+          "id": "A",
+          "name": "A",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 4.0,
+          "time": 4.0
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 6.0,
+          "time": 6.0
+        },
+        {
+          "id": "C",
+          "name": "C",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 5.0,
+          "time": 5.0
+        },
+        {
+          "id": "D",
+          "name": "D",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 5.0,
+          "time": 5.0
+        },
+        {
+          "id": "E",
+          "name": "E",
+          "material": "paper",
+          "fill": 60.0,
+          "mass": 30.0,
+          "time": 30.0
+        }
+      ],
+      "trucks": [
+        {
+          "id": "M1",
+          "mass_limit": 6.0,
+          "time_limit": 6.0
+        },
+        {
+          "id": "M2",
+          "mass_limit": 10.0,
+          "time_limit": 5.0
+        }
+      ],
+      "completed": [],
+      "version": 0
+    }
+  },
+  {
+    "scenario": "exact_sequential_loss/completed_time_minus_5",
+    "shift": {
+      "points": [
+        {
+          "id": "A",
+          "name": "A",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 4.0,
+          "time": 4.0
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 6.0,
+          "time": 6.0
+        },
+        {
+          "id": "C",
+          "name": "C",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 5.0,
+          "time": 5.0
+        },
+        {
+          "id": "D",
+          "name": "D",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 5.0,
+          "time": 5.0
+        },
+        {
+          "id": "E",
+          "name": "E",
+          "material": "paper",
+          "fill": 60.0,
+          "mass": 30.0,
+          "time": 30.0
+        }
+      ],
+      "trucks": [
+        {
+          "id": "M1",
+          "mass_limit": 6.0,
+          "time_limit": 6.0
+        },
+        {
+          "id": "M2",
+          "mass_limit": 10.0,
+          "time_limit": 5.0
+        }
+      ],
+      "completed": [
+        {
+          "point_id": "B",
+          "truck_id": "M1",
+          "mass": 6.0,
+          "time": 6.0,
+          "fill": 90.0,
+          "sequence": 1
+        }
+      ],
+      "version": 0
+    }
+  },
+  {
+    "scenario": "unavailable/initial",
+    "shift": {
+      "points": [
+        {
+          "id": "A",
+          "name": "A",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 30.0,
+          "time": 15.0
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "material": "paper",
+          "fill": 95.0,
+          "mass": 20.0,
+          "time": 20.0
+        },
+        {
+          "id": "C",
+          "name": "C",
+          "material": "paper",
+          "fill": 88.0,
+          "mass": 25.0,
+          "time": 15.0
+        },
+        {
+          "id": "D",
+          "name": "D",
+          "material": "paper",
+          "fill": 60.0,
+          "mass": 10.0,
+          "time": 10.0
+        },
+        {
+          "id": "E",
+          "name": "E",
+          "material": "paper",
+          "fill": 100.0,
+          "mass": 100.0,
+          "time": 100.0
+        }
+      ],
+      "trucks": [
+        {
+          "id": "M1",
+          "mass_limit": 30.0,
+          "time_limit": 20.0
+        },
+        {
+          "id": "M2",
+          "mass_limit": 45.0,
+          "time_limit": 35.0
+        }
+      ],
+      "completed": [],
+      "version": 0
+    }
+  },
+  {
+    "scenario": "unavailable/time_minus_5",
+    "shift": {
+      "points": [
+        {
+          "id": "A",
+          "name": "A",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 30.0,
+          "time": 15.0
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "material": "paper",
+          "fill": 95.0,
+          "mass": 20.0,
+          "time": 20.0
+        },
+        {
+          "id": "C",
+          "name": "C",
+          "material": "paper",
+          "fill": 88.0,
+          "mass": 25.0,
+          "time": 15.0
+        },
+        {
+          "id": "D",
+          "name": "D",
+          "material": "paper",
+          "fill": 60.0,
+          "mass": 10.0,
+          "time": 10.0
+        },
+        {
+          "id": "E",
+          "name": "E",
+          "material": "paper",
+          "fill": 100.0,
+          "mass": 100.0,
+          "time": 100.0
+        }
+      ],
+      "trucks": [
+        {
+          "id": "M1",
+          "mass_limit": 30.0,
+          "time_limit": 20.0
+        },
+        {
+          "id": "M2",
+          "mass_limit": 45.0,
+          "time_limit": 30.0
+        }
+      ],
+      "completed": [],
+      "version": 0
+    }
+  },
+  {
+    "scenario": "unavailable/completed_time_minus_5",
+    "shift": {
+      "points": [
+        {
+          "id": "A",
+          "name": "A",
+          "material": "paper",
+          "fill": 90.0,
+          "mass": 30.0,
+          "time": 15.0
+        },
+        {
+          "id": "B",
+          "name": "B",
+          "material": "paper",
+          "fill": 95.0,
+          "mass": 20.0,
+          "time": 20.0
+        },
+        {
+          "id": "C",
+          "name": "C",
+          "material": "paper",
+          "fill": 88.0,
+          "mass": 25.0,
+          "time": 15.0
+        },
+        {
+          "id": "D",
+          "name": "D",
+          "material": "paper",
+          "fill": 60.0,
+          "mass": 10.0,
+          "time": 10.0
+        },
+        {
+          "id": "E",
+          "name": "E",
+          "material": "paper",
+          "fill": 100.0,
+          "mass": 100.0,
+          "time": 100.0
+        }
+      ],
+      "trucks": [
+        {
+          "id": "M1",
+          "mass_limit": 30.0,
+          "time_limit": 20.0
+        },
+        {
+          "id": "M2",
+          "mass_limit": 45.0,
+          "time_limit": 30.0
+        }
+      ],
+      "completed": [
+        {
+          "point_id": "A",
+          "truck_id": "M1",
+          "mass": 30.0,
+          "time": 15.0,
+          "fill": 90.0,
+          "sequence": 1
+        }
+      ],
+      "version": 0
+    }
+  }
+]
