@@ -21,8 +21,8 @@
 | Текущая фаза | Phase 1/2 реализованы и проверены с QA injection; Phase 3 BLOCKED; Phase 4 подготовлена |
 | Рабочая ветка | feature/backend-qa; upstream origin/feature/backend-qa |
 | SHA базы | db742c36ea0428a66cdeedf7e3b11dda34d05056, origin/main |
-| Последний наш опубликованный SHA | 0d227815e6149f31da06e75c927abfadb4851253; следующая QA-поправка подготовлена к commit/push |
-| Последний проверенный SHA/состояние | 0d22781 + QA-поправки эксперимента; 14 passed, HTTP smoke passed |
+| Последний опубликованный SHA кода | f20f53448fb0af426d3ebfc3f21e67aa1fa14057; последующее обновление только этой памяти |
+| Последний проверенный SHA/состояние | f20f53448fb0af426d3ebfc3f21e67aa1fa14057; 14 passed, HTTP smoke passed |
 | Последний успешный тестовый запуск | 14 passed, 0 failed, 0.478 s; HTTP smoke passed |
 | Текущий статус | IN PROGRESS: backend проверен, полная интеграция BLOCKED |
 | Следующее критическое действие | Подключить ядро №1 после появления ветки, согласовать контракт с №1/№3 |
@@ -202,3 +202,10 @@ API proposed-v1, маршруты/JSON/ошибки описаны в README.md 
 
 - Регрессия QA-поправки: 14 passed, 0 failed, 0.478 s (python -m unittest discover -s tests -v), реальный HTTP smoke passed. --prepare пересоздал 12 входов/12 эталонов и controls-reference.json; 0 вымышленных C-строк.
 - После фазы выполнен git fetch --all --prune: origin/main=db742c3, origin/feature/backend-qa=0d22781; иных веток/кода команды нет. Интеграционные блокеры сохраняются. Git author подтверждён, этот блокер снят.
+
+
+## Подтверждённая публикация QA-версии
+- git push origin feature/backend-qa успешно опубликовал f20f53448fb0af426d3ebfc3f21e67aa1fa14057; локальный HEAD и origin/feature/backend-qa совпали, рабочее дерево было чистым.
+- Коммиты 0d22781 (backend) и f20f534 (QA-отчёт/исправление harness) созданы с подтверждённым локальным авторством. main не менялся; PR не создавался.
+- Этот завершающий коммит обновляет только память публикации; код/результаты проверки остаются версией f20f534. Полный финальный HEAD доступен git rev-parse HEAD.
+- Дальнейшая работа по Phase 3 требует ветку или файлы ядра №1 и React №3; они отсутствуют в доступном origin. Доступные независимые действия по backend/QA выполнены, production расчёт и 36 строк C по-прежнему BLOCKED.
