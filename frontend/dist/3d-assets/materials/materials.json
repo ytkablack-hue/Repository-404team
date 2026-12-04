@@ -1,0 +1,344 @@
+{
+  "version": "1.0.0",
+  "materials": [
+    {
+      "material_id": "GT_Concrete",
+      "base_color_srgb": "#9A9C9E",
+      "metallic": 0.0,
+      "roughness": 0.92,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Concrete surfaces, plinths, roads (stage 2)",
+      "used_by": []
+    },
+    {
+      "material_id": "GT_Asphalt",
+      "base_color_srgb": "#2B2D30",
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Asphalt roads, parking (stage 2)",
+      "used_by": []
+    },
+    {
+      "material_id": "GT_PaintedMetal_Green",
+      "base_color_srgb": "#2E7D4F",
+      "metallic": 0.55,
+      "roughness": 0.45,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Industrial green painted steel: truck bodies, large containers",
+      "used_by": [
+        "container_large_industrial",
+        "truck_compact",
+        "truck_large",
+        "truck_medium"
+      ]
+    },
+    {
+      "material_id": "GT_PaintedMetal_Graphite",
+      "base_color_srgb": "#34383D",
+      "metallic": 0.6,
+      "roughness": 0.5,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Graphite painted steel: frames, bumpers, trim",
+      "used_by": [
+        "container_glass",
+        "container_large_industrial",
+        "container_metal",
+        "container_mixed",
+        "container_mobile",
+        "container_paper",
+        "container_plastic",
+        "truck_compact",
+        "truck_large",
+        "truck_medium"
+      ]
+    },
+    {
+      "material_id": "GT_PaintedMetal_White",
+      "base_color_srgb": "#E6E8EA",
+      "metallic": 0.4,
+      "roughness": 0.4,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Neutral white painted steel: truck cabs",
+      "used_by": [
+        "truck_compact",
+        "truck_large",
+        "truck_medium"
+      ]
+    },
+    {
+      "material_id": "GT_PaintedMetal_Silver",
+      "base_color_srgb": "#8F959B",
+      "metallic": 0.7,
+      "roughness": 0.4,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Silver painted steel: metal-waste container",
+      "used_by": [
+        "container_metal"
+      ]
+    },
+    {
+      "material_id": "GT_RawMetal",
+      "base_color_srgb": "#A9AEB3",
+      "metallic": 1.0,
+      "roughness": 0.35,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Raw steel: rims, mechanisms, hooks",
+      "used_by": [
+        "container_large_industrial",
+        "truck_compact",
+        "truck_large",
+        "truck_medium"
+      ]
+    },
+    {
+      "material_id": "GT_Glass",
+      "base_color_srgb": "#A8C8D8",
+      "metallic": 0.0,
+      "roughness": 0.05,
+      "emissive_srgb": null,
+      "alpha": 0.35,
+      "usage": "Glass (alpha blend, double sided)",
+      "used_by": [
+        "truck_compact",
+        "truck_large",
+        "truck_medium"
+      ]
+    },
+    {
+      "material_id": "GT_Rubber",
+      "base_color_srgb": "#1B1C1E",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Tyres, casters",
+      "used_by": [
+        "container_metal",
+        "container_mixed",
+        "container_mobile",
+        "container_paper",
+        "container_plastic",
+        "truck_compact",
+        "truck_large",
+        "truck_medium"
+      ]
+    },
+    {
+      "material_id": "GT_Plastic_Yellow",
+      "base_color_srgb": "#D9A21B",
+      "metallic": 0.0,
+      "roughness": 0.55,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Plastic-waste container body",
+      "used_by": [
+        "container_plastic"
+      ]
+    },
+    {
+      "material_id": "GT_Plastic_Blue",
+      "base_color_srgb": "#2F6DB5",
+      "metallic": 0.0,
+      "roughness": 0.55,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Paper-waste container body",
+      "used_by": [
+        "container_paper"
+      ]
+    },
+    {
+      "material_id": "GT_Plastic_Green",
+      "base_color_srgb": "#3E8E5A",
+      "metallic": 0.0,
+      "roughness": 0.55,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Glass-waste container body",
+      "used_by": [
+        "container_glass"
+      ]
+    },
+    {
+      "material_id": "GT_Plastic_Grey",
+      "base_color_srgb": "#8A9097",
+      "metallic": 0.0,
+      "roughness": 0.55,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Neutral grey plastic",
+      "used_by": [
+        "container_mobile"
+      ]
+    },
+    {
+      "material_id": "GT_Plastic_Dark",
+      "base_color_srgb": "#3A3F44",
+      "metallic": 0.0,
+      "roughness": 0.55,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Mixed-waste container body",
+      "used_by": [
+        "container_mixed",
+        "container_mobile"
+      ]
+    },
+    {
+      "material_id": "GT_Plastic_Graphite",
+      "base_color_srgb": "#2A2D31",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Lids, handles",
+      "used_by": [
+        "container_glass",
+        "container_metal",
+        "container_mixed",
+        "container_mobile",
+        "container_paper",
+        "container_plastic"
+      ]
+    },
+    {
+      "material_id": "GT_Plastic_White",
+      "base_color_srgb": "#E8E8E6",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Label panels",
+      "used_by": [
+        "container_metal",
+        "container_mixed",
+        "container_mobile",
+        "container_paper",
+        "container_plastic"
+      ]
+    },
+    {
+      "material_id": "GT_Grass",
+      "base_color_srgb": "#4E7D38",
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Grass (stage 2)",
+      "used_by": []
+    },
+    {
+      "material_id": "GT_Soil",
+      "base_color_srgb": "#5B4636",
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Soil (stage 2)",
+      "used_by": []
+    },
+    {
+      "material_id": "GT_Roofing",
+      "base_color_srgb": "#55595E",
+      "metallic": 0.4,
+      "roughness": 0.7,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Roofing (stage 2)",
+      "used_by": []
+    },
+    {
+      "material_id": "GT_Opening_Dark",
+      "base_color_srgb": "#0E0F10",
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "emissive_srgb": null,
+      "alpha": 1.0,
+      "usage": "Dark openings / slots",
+      "used_by": [
+        "container_glass",
+        "container_large_industrial",
+        "container_metal",
+        "container_mixed",
+        "container_mobile",
+        "container_paper",
+        "container_plastic"
+      ]
+    },
+    {
+      "material_id": "GT_StateIndicator",
+      "base_color_srgb": "#FFFFFF",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "emissive_srgb": "#FFFFFF",
+      "alpha": 1.0,
+      "usage": "Status lamp. Clone and tint for Normal/Warning/Critical/Disabled",
+      "used_by": [
+        "container_glass",
+        "container_large_industrial",
+        "container_metal",
+        "container_mixed",
+        "container_mobile",
+        "container_paper",
+        "container_plastic",
+        "truck_compact",
+        "truck_large",
+        "truck_medium"
+      ]
+    },
+    {
+      "material_id": "GT_FillIndicator",
+      "base_color_srgb": "#2EBD6B",
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "emissive_srgb": "#2EBD6B",
+      "alpha": 1.0,
+      "usage": "Fill-level bar. Clone and tint by fill ratio",
+      "used_by": [
+        "container_glass",
+        "container_large_industrial",
+        "container_metal",
+        "container_mixed",
+        "container_mobile",
+        "container_paper",
+        "container_plastic"
+      ]
+    },
+    {
+      "material_id": "GT_Light_Headlamp",
+      "base_color_srgb": "#FFF4D6",
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "emissive_srgb": "#FFF4D6",
+      "alpha": 1.0,
+      "usage": "Headlamps",
+      "used_by": [
+        "truck_compact",
+        "truck_large",
+        "truck_medium"
+      ]
+    },
+    {
+      "material_id": "GT_Light_Tail",
+      "base_color_srgb": "#B3261E",
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "emissive_srgb": "#B3261E",
+      "alpha": 1.0,
+      "usage": "Tail lamps",
+      "used_by": [
+        "truck_compact",
+        "truck_large",
+        "truck_medium"
+      ]
+    }
+  ]
+}
