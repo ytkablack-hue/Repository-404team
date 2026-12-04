@@ -1,4 +1,5 @@
 from typing import Annotated, Literal
+from math import fsum, isfinite
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
@@ -44,6 +45,15 @@ class Shift(Model):
 
     @model_validator(mode="after")
     def check_ids(self):
+        # JSON output uses finite doubles; reject aggregate overflow at input,
+        # rather than losing the last correct state during serialization.
+        for field in ("mass", "time"):
+            try:
+                total = fsum(getattr(item, field) for item in [*self.points, *self.completed])
+            except OverflowError:
+                total = float("inf")
+            if not isfinite(total):
+                raise ValueError(f"points/completed.{field}: total exceeds supported finite range")
         for field in ("points", "trucks"):
             ids = [item.id for item in getattr(self, field)]
             if len(ids) != len(set(ids)):

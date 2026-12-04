@@ -8,6 +8,7 @@ import csv
 import json
 from pathlib import Path
 from time import perf_counter_ns
+from fractions import Fraction
 
 from .api import initial
 from .models import CompletedVisit, Shift
@@ -33,16 +34,17 @@ def baseline(shift, mode):
             remaining.points = [p for p in remaining.points if p.id not in ids]
         return assignments
     assignments = {t.id: [] for t in shift.trucks}
-    mass = {t.id: sum(v.mass for v in shift.completed if v.truck_id == t.id) for t in shift.trucks}
-    time = {t.id: sum(v.time for v in shift.completed if v.truck_id == t.id) for t in shift.trucks}
+    mass = {t.id: sum(Fraction(str(v.mass)) for v in shift.completed if v.truck_id == t.id) for t in shift.trucks}
+    time = {t.id: sum(Fraction(str(v.time)) for v in shift.completed if v.truck_id == t.id) for t in shift.trucks}
     for point in sorted(shift.points, key=lambda p: p.id):
         if any(v.point_id == point.id for v in shift.completed):
             continue
         for truck in shift.trucks:
-            if mass[truck.id]+point.mass <= truck.mass_limit and time[truck.id]+point.time <= truck.time_limit:
+            weight, minutes = Fraction(str(point.mass)), Fraction(str(point.time))
+            if mass[truck.id]+weight <= Fraction(str(truck.mass_limit)) and time[truck.id]+minutes <= Fraction(str(truck.time_limit)):
                 assignments[truck.id].append(point.id)
-                mass[truck.id] += point.mass
-                time[truck.id] += point.time
+                mass[truck.id] += weight
+                time[truck.id] += minutes
                 break
     return assignments
 
@@ -53,8 +55,11 @@ def scenarios(initial_solver=reference):
         shift = Shift.model_validate(source["shift"])
         optimal = initial_solver(shift.model_copy(deep=True))
         make_plan(shift, lambda _: optimal)
-        truck, point_id = next((truck, optimal[truck.id][0]) for truck in shift.trucks
-                               if optimal[truck.id])
+        first_visit = next(((truck, optimal[truck.id][0]) for truck in shift.trucks
+                            if optimal[truck.id]), None)
+        if first_visit is None:
+            raise ValueError(f"{source['name']}: initial solver returned no visit to complete")
+        truck, point_id = first_visit
         first = truck, next(p for p in shift.points if p.id == point_id)
         for state in ("initial", "time_minus_5", "completed_time_minus_5"):
             current = shift.model_copy(deep=True)
@@ -69,6 +74,15 @@ def scenarios(initial_solver=reference):
 
 def metrics(plan):
     return [plan["urgent"], plan["mass"], plan["time"]]
+
+
+def exact_metrics(shift, assignments):
+    """Compare objectives before JSON float rounding can hide a difference."""
+    selected = {pid for route in assignments.values() for pid in route}
+    visits = [*shift.completed, *(p for p in shift.points if p.id in selected)]
+    return [sum(v.fill >= 85 for v in visits),
+            str(sum(Fraction(str(v.mass)) for v in visits)),
+            str(sum(Fraction(str(v.time)) for v in visits))]
 
 
 def controls(prepare):
@@ -100,23 +114,31 @@ def run(prepare=False, output=None):
     inputs, expected, rows = [], [], []
     for name, shift in scenarios(reference if prepare else team_solver):
         truth = make_plan(shift, reference)
+        expected_exact = exact_metrics(shift, reference(shift))
         inputs.append(dict(scenario=name, shift=shift.model_dump()))
-        expected.append(dict(scenario=name, assignments=reference(shift), metrics=metrics(truth)))
+        expected.append(dict(scenario=name, assignments=reference(shift), metrics=metrics(truth), exact_metrics=expected_exact))
         if prepare:
             continue
         for mode in "ABC":
             solver = team_solver if mode == "C" else lambda s, m=mode: baseline(s, m)
             start = perf_counter_ns()
-            assignments = solver(shift.model_copy(deep=True))
-            elapsed = (perf_counter_ns()-start)/1_000_000
+            assignments = None
+            elapsed = None
             try:
+                assignments = solver(shift.model_copy(deep=True))
+                elapsed = (perf_counter_ns()-start)/1_000_000
                 plan = make_plan(shift, lambda _: assignments)
                 actual = metrics(plan)
+                actual_exact = exact_metrics(shift, assignments)
                 violation, detail = 0, ""
-            except ValueError as exc:
-                plan, actual, violation, detail = None, None, 1, str(exc)
+            except Exception as exc:
+                if elapsed is None:
+                    elapsed = (perf_counter_ns()-start)/1_000_000
+                plan, actual, actual_exact = None, None, None
+                violation, detail = int(assignments is not None), f"{type(exc).__name__}: {exc}"
             rows.append(dict(scenario=name, mode=mode, expected=metrics(truth), actual=actual,
-                             optimal=actual == metrics(truth), violations=violation,
+                             expected_exact=expected_exact, actual_exact=actual_exact,
+                             optimal=actual_exact == expected_exact, violations=violation, errors=int(bool(detail)),
                              elapsed_ms=elapsed, assignments=assignments, error=detail,
                              actual_excess=[] if plan is None else [
                                  [r["truck_id"], r["excess_mass"], r["excess_time"]] for r in plan["trucks"]]))
@@ -132,7 +154,8 @@ def run(prepare=False, output=None):
             writer.writeheader()
             writer.writerows(rows)
         summary = {m: dict(optimal=sum(r["optimal"] for r in rows if r["mode"] == m),
-                           violations=sum(r["violations"] for r in rows if r["mode"] == m)) for m in "ABC"}
+                           violations=sum(r["violations"] for r in rows if r["mode"] == m),
+                           errors=sum(r["errors"] for r in rows if r["mode"] == m)) for m in "ABC"}
         (output / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return inputs, expected, rows
 

@@ -17,13 +17,13 @@
 
 | Поле | Значение |
 |---|---|
-| Последнее обновление (Астана) | 04.12.2026 12:23 |
+| Последнее обновление (Астана) | 04.12.2026 12:33 |
 | Текущая фаза | Phase 1/2 реализованы и проверены с QA injection; Phase 3 BLOCKED; Phase 4 подготовлена |
 | Рабочая ветка | feature/backend-qa; upstream origin/feature/backend-qa |
 | SHA базы | db742c36ea0428a66cdeedf7e3b11dda34d05056, origin/main |
 | Последний опубликованный SHA кода | f20f53448fb0af426d3ebfc3f21e67aa1fa14057; последующее обновление только этой памяти |
-| Последний проверенный SHA/состояние | f20f53448fb0af426d3ebfc3f21e67aa1fa14057; 14 passed, HTTP smoke passed |
-| Последний успешный тестовый запуск | 14 passed, 0 failed, 0.478 s; HTTP smoke passed |
+| Последний проверенный SHA/состояние | e27842c + audit changes; 28 passed, HTTP smoke passed; см. AUDIT.md |
+| Последний успешный тестовый запуск | 28 passed, 0 failed, 1.695 s; HTTP smoke passed |
 | Текущий статус | IN PROGRESS: backend проверен, полная интеграция BLOCKED |
 | Следующее критическое действие | Подключить ядро №1 после появления ветки, согласовать контракт с №1/№3 |
 | Блокер | Нет optimizer/React команды; контракт proposed-v1 не согласован |
@@ -67,25 +67,25 @@ API proposed-v1, маршруты/JSON/ошибки описаны в README.md 
 
 | ID | Проверка и ожидаемый результат | Статус | Доказательство |
 |---|---|---|---|
-| O1 | 50 кг/35 мин → A+B; 2 срочные, 50 кг, 35 мин | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py; 13 passed; oracle/API injection, C не проверен |
-| O2 | 50 кг/30 мин → A+D; 1 срочная, 40 кг, 25 мин | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py; 13 passed; oracle/API injection, C не проверен |
-| O3 | 50 кг/9 мин → пустой план с объяснением; нулевые итоги | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py; 13 passed; oracle/API injection, C не проверен |
-| O4 | Выполнить A при 50/35, снизить время до 30 → A+D; A в истории, 40 кг/25 мин | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py; 13 passed; oracle/API injection, C не проверен |
-| O5 | После O4 снизить массу до 25 → факт A 30 кг, превышение 5 кг, новых нет | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py; 13 passed; oracle/API injection, C не проверен |
-| O6 | 45 кг/35 мин: базовый A+D (1 срочная) против C B+C (2 срочные); 50/35 — оба A+B | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py; 13 passed; oracle/API injection, C не проверен |
-| O7 | Граница 85%, тай-брейк по массе/времени/ID | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py; 13 passed; oracle/API injection, C не проверен |
-| F1 | 30 кг/20 мин и 45 кг/35 мин: 1:A, 2:B+C; 3 срочные, 75 кг, 50 мин | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py; 13 passed; oracle/API injection, C не проверен |
-| F2 | Выполнить A, лимит времени M2=25 → M2:C+D, итого 2 срочные, 65 кг, 40 мин | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py; 13 passed; oracle/API injection, C не проверен |
+| O1 | 50 кг/35 мин → A+B; 2 срочные, 50 кг, 35 мин | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py + tests/test_audit.py; 28 passed; oracle/API injection, C не проверен |
+| O2 | 50 кг/30 мин → A+D; 1 срочная, 40 кг, 25 мин | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py + tests/test_audit.py; 28 passed; oracle/API injection, C не проверен |
+| O3 | 50 кг/9 мин → пустой план с объяснением; нулевые итоги | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py + tests/test_audit.py; 28 passed; oracle/API injection, C не проверен |
+| O4 | Выполнить A при 50/35, снизить время до 30 → A+D; A в истории, 40 кг/25 мин | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py + tests/test_audit.py; 28 passed; oracle/API injection, C не проверен |
+| O5 | После O4 снизить массу до 25 → факт A 30 кг, превышение 5 кг, новых нет | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py + tests/test_audit.py; 28 passed; oracle/API injection, C не проверен |
+| O6 | 45 кг/35 мин: базовый A+D (1 срочная) против C B+C (2 срочные); 50/35 — оба A+B | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py + tests/test_audit.py; 28 passed; oracle/API injection, C не проверен |
+| O7 | Граница 85%, тай-брейк по массе/времени/ID | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py + tests/test_audit.py; 28 passed; oracle/API injection, C не проверен |
+| F1 | 30 кг/20 мин и 45 кг/35 мин: 1:A, 2:B+C; 3 срочные, 75 кг, 50 мин | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py + tests/test_audit.py; 28 passed; oracle/API injection, C не проверен |
+| F2 | Выполнить A, лимит времени M2=25 → M2:C+D, итого 2 срочные, 65 кг, 40 мин | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py + tests/test_audit.py; 28 passed; oracle/API injection, C не проверен |
 | F3 | Проверенный собственный пример проигрыша B перед C | IN PROGRESS | См. итог сессии: QA подтверждена, командный C не интегрирован |
-| F4 | Две машины: каждый лимит отдельно, нет двойных назначений | IN PROGRESS | См. итог сессии: QA подтверждена, командный C не интегрирован |
-| V1 | Дубли ID/пустые ID/0–100% валидация | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py; 13 passed; oracle/API injection, C не проверен |
-| V2 | Неположительные масса/время точек, нечисловые/нефинитные значения, неверные лимиты | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py; 13 passed; oracle/API injection, C не проверен |
-| V3 | Ошибка ввода → понятное поле, последний корректный результат неизменен | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py; 13 passed; oracle/API injection, C не проверен |
-| V4 | Причина отложения срочной точки (масса/время/оба) | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py; 13 passed; oracle/API injection, C не проверен |
-| S1 | После перезапуска сохраняются смена и история | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py; 13 passed; oracle/API injection, C не проверен |
-| S2 | Завершение точки один раз; дубль/некорректный заезд не меняет фактическую массу/время | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py; 13 passed; oracle/API injection, C не проверен |
-| S3 | Фактическая история неизменна при изменении входных данных | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py; 13 passed; oracle/API injection, C не проверен |
-| S4 | API принимает реальные валидные данные, отдаёт реальные расчёты, ошибки корректны | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py; 13 passed; oracle/API injection, C не проверен |
+| F4 | Две машины: каждый лимит отдельно, нет двойных назначений | VERIFIED adapter | tests/test_audit.py::test_fleet_duplicate_wrong_truck_and_solver_mutation; C NOT RUN |
+| V1 | Дубли ID/пустые ID/0–100% валидация | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py + tests/test_audit.py; 28 passed; oracle/API injection, C не проверен |
+| V2 | Неположительные масса/время точек, нечисловые/нефинитные значения, неверные лимиты | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py + tests/test_audit.py; 28 passed; oracle/API injection, C не проверен |
+| V3 | Ошибка ввода → понятное поле, последний корректный результат неизменен | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py + tests/test_audit.py; 28 passed; oracle/API injection, C не проверен |
+| V4 | Причина отложения срочной точки (масса/время/оба) | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py + tests/test_audit.py; 28 passed; oracle/API injection, C не проверен |
+| S1 | После перезапуска сохраняются смена и история | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py + tests/test_audit.py; 28 passed; oracle/API injection, C не проверен |
+| S2 | Завершение точки один раз; дубль/некорректный заезд не меняет фактическую массу/время | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py + tests/test_audit.py; 28 passed; oracle/API injection, C не проверен |
+| S3 | Фактическая история неизменна при изменении входных данных | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py + tests/test_audit.py; 28 passed; oracle/API injection, C не проверен |
+| S4 | API принимает реальные валидные данные, отдаёт реальные расчёты, ошибки корректны | VERIFIED (QA) | tests/test_backend.py + tests/test_experiment.py + tests/test_audit.py; 28 passed; oracle/API injection, C не проверен |
 | E1 | Независимый эталон перебирает 0/1/2, не импортирует C | VERIFIED | tests/test_experiment.py::test_independent_reference_has_no_core_import |
 | E2 | 4 набора по 5–8 точек × 3 состояния = 12; одинаковые входы для A/B/C | IN PROGRESS | См. итог сессии: QA подтверждена, командный C не интегрирован |
 | E3 | 36 строк: сценарий, режим, ожидание/факт, метрики, время | BLOCKED | Отсутствует командное ядро C/UI; результатов нет |
@@ -110,7 +110,7 @@ API proposed-v1, маршруты/JSON/ошибки описаны в README.md 
 
 | Дата/время | Ветка или PR | SHA | Файлы/функции | Решение (использовать/отложить/отклонить) и причина | Проверка/конфликт |
 |---|---|---|---|---|---|
-| — | main | — | При подготовке ТЗ был минимальный README | Перепроверить актуальное состояние | NOT RUN |
+| 04.12 12:31 | origin/main, origin/feature/backend-qa | db742c3, e27842c | main: README; наша ветка: backend/QA | Новых веток C/React нет | Интеграция BLOCKED отсутствием кода |
 
 Не выдавать факт fetch за интеграцию. Указать точный источник при переносе коммита, версию адаптера, результат тестов.
 
@@ -118,7 +118,7 @@ API proposed-v1, маршруты/JSON/ошибки описаны в README.md 
 
 | Дата/время (Астана) | SHA или рабочая версия | Команда/сценарий | Итог (число passed/failed) | Фактическое доказательство / замечание |
 |---|---|---|---|---|
-| — | — | — | NOT RUN | Не проверялось |
+| 04.12 12:32 | e27842c + audit changes | unittest discover + real HTTP smoke + experiment --prepare | 28 passed, 0 failed; smoke passed; 12 refs, 0 C rows | AUDIT.md, tests/test_audit.py; 160 route-pair cases внутри одного теста |
 
 Записывать каждую значимую проверку, в том числе провал, исправление и повторный прогон. Сохранять полный отчёт при необходимости отдельным файлом; не загромождать этот документ всей консолью.
 
@@ -209,3 +209,19 @@ API proposed-v1, маршруты/JSON/ошибки описаны в README.md 
 - Коммиты 0d22781 (backend) и f20f534 (QA-отчёт/исправление harness) созданы с подтверждённым локальным авторством. main не менялся; PR не создавался.
 - Этот завершающий коммит обновляет только память публикации; код/результаты проверки остаются версией f20f534. Полный финальный HEAD доступен git rev-parse HEAD.
 - Дальнейшая работа по Phase 3 требует ветку или файлы ядра №1 и React №3; они отсутствуют в доступном origin. Доступные независимые действия по backend/QA выполнены, production расчёт и 36 строк C по-прежнему BLOCKED.
+
+## Дополнительный аудит — 04.12.2026 12:25 Астана
+- По запросу пользователя выполняется аудит каждого обязательного требования, границ/ошибок и независимого эталона; ядро/React не дублируются. Fetch: origin/main=db742c3, наша=e27842c; иных веток пока нет. Интеграция/36 реальных прогонов ожидают код команды.
+- Воспроизведён FAILED decimal-case: два срочных заезда массой 0.1+0.2 при лимите 0.3. Эталон выбирает только B; adapter отклоняет A+B. Причина: binary float sum >0.3. Начато исправление через точную рациональную арифметику десятичного представления входа (stdlib Fraction), без epsilon.
+- Проверяются также ошибки solver/SQLite, stale version до расчёта, конкурентный CAS, обе стороны превышения, история и schema границы. Пишется отдельный аудит docs/backend/AUDIT.md с привязкой к каждому обязательному требованию.
+- Исправления написаны: Fraction-суммы/сравнения в независимом reference, adapter и QA baseline A; solver получает копию Shift. Агрегатное переполнение диапазона JSON float отклоняется моделью с полем mass/time. Сбой solver =>502, SQLite error =>503, stale version проверяется до вычисления и повторно CAS в транзакции.
+- Первый аудит-прогон: 24 теста, 1 error в cleanup нового теста (тест сам оставил SQLite connection открытым); функциональные assertions прошли. Исправлено явное закрытие тестового подключения. Результат пока FAILED до повторного запуска.
+- Независимая перекрёстная проверка reference: 160 воспроизводимых случайных смен через другую схему перечисления (сначала допустимые подмножества каждого рейса, затем непересекающиеся пары). Основной C не используется и не реализуется.
+- Повтор аудита: 24 passed, 0 failed, 1.724 s; HTTP smoke passed; --prepare =>12 входов/12 эталонов/0 реальных строк C. Дробное точное заполнение исправлено; реальное минимальное превышение .29999999999999993 всё ещё запрещается.
+- Независимая route-pair проверка 160 смен (seed=404), CAS двух потоков, rollback отказа INSERT и ошибки JSON serialization прошли. Добавлены отдельные проверки приоритета срочности над большой массой, трёх вариантов причин отложения и снимков fill/time при изменении исходных показаний; далее повтор тестов.
+- Регрессия после расширения контроля: 26 passed, 0 failed, 1.431 s; HTTP smoke passed. Повторный fetch: новых веток команды нет.
+- Дополнительно найден риск ложного optimal в эксперименте: итоговые JSON float могут округлить разные цели до одинаковых чисел (например 1e16 + 0.1). Добавлено сравнение exact_metrics до округления; отчёт хранит expected_exact/actual_exact. Ошибка solver в отдельном прогоне теперь записывается в строку, не прерывает все остальные прогоны. Отсутствие первого заезда в исходном плане даёт явную ошибку с ID набора. Проверки далее.
+- Регрессия точных целей: 27 passed, 0 failed, 1.594 s; --prepare пересоздал 12 входов/эталонов, добавлены exact_metrics. Полных C-результатов нет.
+- Создан docs/backend/AUDIT.md: полная матрица обязательных требований кейса, дефекты/исправления, границы, метод независимой сверки и конкретные блокеры. Результаты solver errors отделены от недопустимых возвращённых планов; единица violations явно определена как число прогонов с invalid plan. Добавлен изолированный тест записи ошибки одного режима без потери остальных результатов (временные файлы с меткой unit-test, НЕ реальный эксперимент C).
+
+- Финальный аудит-прогон: 28 passed, 0 failed, 1.695 s; HTTP smoke passed; git diff --check passed. AUDIT.md содержит отдельные разделы по требованиям, границам/ошибкам, эталону и интеграции. Ни ядро, ни React не дублировались.

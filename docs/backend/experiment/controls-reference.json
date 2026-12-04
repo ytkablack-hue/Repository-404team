@@ -57,14 +57,14 @@
                 "D"
               ],
               "completed": [],
-              "actual_mass": 0,
-              "actual_time": 0,
+              "actual_mass": 0.0,
+              "actual_time": 0.0,
               "mass": 40.0,
               "time": 25.0,
               "remaining_mass": 5.0,
               "remaining_time": 10.0,
-              "excess_mass": 0,
-              "excess_time": 0
+              "excess_mass": 0.0,
+              "excess_time": 0.0
             }
           ],
           "deferred": [
@@ -150,14 +150,14 @@
                 "C"
               ],
               "completed": [],
-              "actual_mass": 0,
-              "actual_time": 0,
+              "actual_mass": 0.0,
+              "actual_time": 0.0,
               "mass": 45.0,
               "time": 35.0,
-              "remaining_mass": 0,
-              "remaining_time": 0,
-              "excess_mass": 0,
-              "excess_time": 0
+              "remaining_mass": 0.0,
+              "remaining_time": 0.0,
+              "excess_mass": 0.0,
+              "excess_time": 0.0
             }
           ],
           "deferred": [
@@ -292,14 +292,14 @@
                 "B"
               ],
               "completed": [],
-              "actual_mass": 0,
-              "actual_time": 0,
+              "actual_mass": 0.0,
+              "actual_time": 0.0,
               "mass": 50.0,
               "time": 35.0,
-              "remaining_mass": 0,
-              "remaining_time": 0,
-              "excess_mass": 0,
-              "excess_time": 0
+              "remaining_mass": 0.0,
+              "remaining_time": 0.0,
+              "excess_mass": 0.0,
+              "excess_time": 0.0
             }
           ],
           "deferred": [
@@ -385,14 +385,14 @@
                 "B"
               ],
               "completed": [],
-              "actual_mass": 0,
-              "actual_time": 0,
+              "actual_mass": 0.0,
+              "actual_time": 0.0,
               "mass": 50.0,
               "time": 35.0,
-              "remaining_mass": 0,
-              "remaining_time": 0,
-              "excess_mass": 0,
-              "excess_time": 0
+              "remaining_mass": 0.0,
+              "remaining_time": 0.0,
+              "excess_mass": 0.0,
+              "excess_time": 0.0
             }
           ],
           "deferred": [
@@ -540,14 +540,14 @@
               "C"
             ],
             "completed": [],
-            "actual_mass": 0,
-            "actual_time": 0,
+            "actual_mass": 0.0,
+            "actual_time": 0.0,
             "mass": 5.0,
             "time": 5.0,
             "remaining_mass": 1.0,
             "remaining_time": 1.0,
-            "excess_mass": 0,
-            "excess_time": 0
+            "excess_mass": 0.0,
+            "excess_time": 0.0
           },
           {
             "truck_id": "M2",
@@ -556,14 +556,14 @@
               "B"
             ],
             "completed": [],
-            "actual_mass": 0,
-            "actual_time": 0,
+            "actual_mass": 0.0,
+            "actual_time": 0.0,
             "mass": 10.0,
             "time": 10.0,
-            "remaining_mass": 0,
-            "remaining_time": 0,
-            "excess_mass": 0,
-            "excess_time": 0
+            "remaining_mass": 0.0,
+            "remaining_time": 0.0,
+            "excess_mass": 0.0,
+            "excess_time": 0.0
           }
         ],
         "deferred": [
@@ -669,14 +669,14 @@
               "B"
             ],
             "completed": [],
-            "actual_mass": 0,
-            "actual_time": 0,
+            "actual_mass": 0.0,
+            "actual_time": 0.0,
             "mass": 6.0,
             "time": 6.0,
-            "remaining_mass": 0,
-            "remaining_time": 0,
-            "excess_mass": 0,
-            "excess_time": 0
+            "remaining_mass": 0.0,
+            "remaining_time": 0.0,
+            "excess_mass": 0.0,
+            "excess_time": 0.0
           },
           {
             "truck_id": "M2",
@@ -685,14 +685,14 @@
               "D"
             ],
             "completed": [],
-            "actual_mass": 0,
-            "actual_time": 0,
+            "actual_mass": 0.0,
+            "actual_time": 0.0,
             "mass": 10.0,
             "time": 10.0,
-            "remaining_mass": 0,
-            "remaining_time": 0,
-            "excess_mass": 0,
-            "excess_time": 0
+            "remaining_mass": 0.0,
+            "remaining_time": 0.0,
+            "excess_mass": 0.0,
+            "excess_time": 0.0
           }
         ],
         "deferred": [

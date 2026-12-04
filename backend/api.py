@@ -1,5 +1,6 @@
 import json
 import os
+import sqlite3
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -39,11 +40,19 @@ def create_app(db_path=None, solver=team_solver):
     async def unavailable(_, exc):
         return JSONResponse(status_code=503, content={"detail": str(exc)})
 
+    @app.exception_handler(sqlite3.Error)
+    async def storage_error(_, exc):
+        return JSONResponse(status_code=503, content={"detail": "SQLite unavailable; retry the request. No successful write was confirmed."})
+
     def calculate(shift):
         try:
             return make_plan(shift, solver)
+        except OptimizerUnavailable:
+            raise
         except ValueError as exc:
             raise HTTPException(502, f"Invalid optimizer result: {exc}") from exc
+        except Exception as exc:
+            raise HTTPException(502, "Optimizer calculation failed; saved shift unchanged") from exc
 
     def load():
         saved = store.read()
@@ -52,6 +61,9 @@ def create_app(db_path=None, solver=team_solver):
         return saved
 
     def save(shift):
+        current = store.read()
+        if (current["shift"]["version"] if current else 0) != shift.version:
+            raise Conflict("version: stale state, reload GET /api/shift")
         return store.write(shift.version, {"shift": shift.model_dump(), "plan": calculate(shift)})
 
     @app.get("/api/health")

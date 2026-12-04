@@ -3,17 +3,46 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from backend.experiment import baseline, make_plan, metrics, run, scenarios
+from backend.experiment import baseline, exact_metrics, make_plan, metrics, run, scenarios
 from backend.reference import reference
 
 
 class ExperimentChecks(unittest.TestCase):
+    def test_failed_mode_is_recorded_without_losing_other_results(self):
+        from backend.api import initial
+        # One isolated harness unit test, not a real C experiment; files are temporary.
+        shift = initial("fleet")
+        with tempfile.TemporaryDirectory() as temp, \
+                patch("backend.experiment.scenarios", return_value=iter([("unit-test", shift)])), \
+                patch("backend.experiment.controls", return_value={"status": "unit-test"}), \
+                patch("backend.experiment.team_solver", side_effect=RuntimeError("test core failure")):
+            _, _, rows = run(output=temp)
+            self.assertEqual(len(rows), 3)
+            self.assertEqual([r["errors"] for r in rows], [0, 0, 1])
+            self.assertEqual(rows[2]["violations"], 0)
+            self.assertIn("test core failure", rows[2]["error"])
+            summary = json.loads((Path(temp)/"summary.json").read_text())
+            self.assertEqual(summary["C"], {"optimal": 0, "violations": 0, "errors": 1})
+
+    def test_objective_comparison_does_not_round_away_a_difference(self):
+        from backend.api import initial
+        shift = initial()
+        shift.points = shift.points[:2]
+        shift.points[0].mass = shift.points[0].time = 1e16
+        shift.points[1].mass = shift.points[1].time = .1
+        shift.points[1].fill = 0
+        shift.trucks[0].mass_limit = shift.trucks[0].time_limit = 1e16+2
+        optimal, inferior = {"M1": ["A", "B"]}, {"M1": ["A"]}
+        self.assertEqual(metrics(make_plan(shift, lambda _: optimal)), metrics(make_plan(shift, lambda _: inferior)))
+        self.assertNotEqual(exact_metrics(shift, optimal), exact_metrics(shift, inferior))
+
     def test_independent_reference_has_no_core_import(self):
         tree = ast.parse(Path("backend/reference.py").read_text(encoding="utf-8"))
         modules = [n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)]
         modules += [a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names]
-        self.assertEqual(set(modules), {"itertools", "json", "sys", "models"})
+        self.assertEqual(set(modules), {"itertools", "json", "sys", "fractions", "models"})
 
     def test_twelve_scenarios_and_prepared_artifacts(self):
         cases = list(scenarios())
