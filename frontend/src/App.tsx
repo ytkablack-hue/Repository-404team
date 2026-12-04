@@ -28,4 +28,3 @@ export default function App() {
 }
 function Events({rows}:{rows:any[]}){return <div className="event-list">{rows.length?rows.map((r:any)=><div className="event" key={r.id}><i className="event-dot"/><div><b>{String(r.kind).replaceAll('_',' ')}</b><small>{(r.created_at?new Date(r.created_at+'Z').toLocaleString():`Visit #${r.id}`)} · {JSON.stringify(r.data)}</small></div></div>):<p className="muted">No recorded events yet.</p>}</div>}
 function Deferred({id,why}:{id:string;why:string[]}){return <div className="deferred"><b>{id}</b><span>{why.join(' · ')}</span></div>}
-

@@ -21,11 +21,11 @@
 | Текущая фаза | Phase 3/4 VERIFIED: real kernel + React + SQLite + 36 runs; Phase 5 — передача |
 | Рабочая ветка | feature/backend-qa; upstream origin/feature/backend-qa |
 | SHA базы | db742c3 — стартовая база; выбранные файлы команды из origin/main=df9e8fcd079e452f65e38443626d3cef0119ebba |
-| Последний опубликованный SHA кода | d206b5c649e241d74623fd5155f6b383c4f82db7; последующий коммит только памяти |
-| Последний проверенный SHA/состояние | Интеграционные файлы поверх 3579735; 40 passed, build passed, real browser E2E passed; kernel source df9e8fc |
+| Последний опубликованный SHA кода | b36063b6bd68de5db7d4d4906a72573967437946 (backend c775add + UI b36063b) |
+| Последний проверенный SHA/состояние | b36063b6bd68de5db7d4d4906a72573967437946; 40 passed, build passed, real browser E2E passed; kernel source df9e8fc |
 | Последний успешный тестовый запуск | 40 passed, 0 failed, 2.866 s; build + 27 examples + real HTTP/UI/restart + 36 runs passed |
 | Текущий статус | VERIFIED: backend/kernel/frontend integration и обязательный эксперимент; официальная сдача не выполнялась |
-| Следующее критическое действие | Опубликовать интеграционные commits и передать капитану SHA/README/результаты |
+| Следующее критическое действие | Передать капитану ссылку на нашу ветку, проверенный код b36063b, README/INTEGRATION/результаты |
 | Блокер | Технических блокеров интеграции нет; отдельного письменного подтверждения участников нет, совместимость проверена фактически |
 
 Статусы: NOT RUN (не выполнялось), IN PROGRESS (в работе), VERIFIED (фактически проверено), FAILED (проверка не прошла), BLOCKED (указать конкретный блокер). READY не использовать без указания проверок.
@@ -144,7 +144,7 @@ API shift-v1 описан в README.md, INTEGRATION.md, /docs и 27 api-examples
 
 - Ссылка на нашу ветку: https://github.com/ytkablack-hue/Repository-404team/tree/feature/backend-qa (опубликована).
 - Промежуточный SHA: 0d227815e6149f31da06e75c927abfadb4851253, API/SQLite/валидация/независимый эталон, 13 тестов + HTTP smoke. Следующая QA-поправка: 14 passed; точный HEAD получить git rev-parse HEAD.
-- Финальный конкурсный SHA ещё не назначен. Инструкции запуска: README.md.
+- Проверенная интегрированная версия: b36063b6bd68de5db7d4d4906a72573967437946. Финальный конкурсный SHA назначает капитан; текущий полный HEAD включает последующую запись памяти. Запуск: README.md.
 - Контрольные прогоны: O1–O7/F1/F2 проверены эталоном/API injection; реальный C не интегрирован.
 - Эксперимент: python -m backend.experiment; docs/backend/experiment/{results.json,results.csv,summary.json,provenance.json,controls-results.json}; 36 строк, A4/B10/C12 из12, нарушений/ошибок0.
 - Реальная интеграция UI: VERIFIED, командный React → Vite proxy → наш API → real kernel → SQLite, включая restart. E2E_RESULT.json.
@@ -269,3 +269,10 @@ API shift-v1 описан в README.md, INTEGRATION.md, /docs и 27 api-examples
 - 36 обязательных прогонов выполнены реальным kernel: A4/12, B10/12, C12/12; violations/errors=0. Полные входы/эталоны/строки/контроли/provenance сохранены, пример проигрыша B подтверждён C.
 - Новых изменений origin/main после df9e8fc по последнему fetch нет. Все изменения готовятся к commit/push исключительно feature/backend-qa. PR и официальная сдача не выполняются.
 - Создан backend commit c775addaaef55a5bd05c3290e9672246201833a4: неизменное ядро команды, адаптер, actual-cost API, реальные 36 результатов/provenance и JSON-примеры. Далее отдельный логический commit UI/документации. Dev host ограничен 127.0.0.1; никаких внешних сервисов/платных API не добавлено.
+
+
+## Подтверждённая публикация интеграции
+- git push origin feature/backend-qa успешно опубликовал c775addaaef55a5bd05c3290e9672246201833a4 (ядро/API/36 прогонов) и b36063b6bd68de5db7d4d4906a72573967437946 (UI/документы/E2E). HEAD и origin/feature/backend-qa совпали, рабочее дерево было чистым.
+- При staged diff-check замечена лишняя пустая EOF-строка в перенесённом App.tsx; удалена завершающим форматированием без изменения поведения. Финальный diff-check далее. Повтор функциональных прогонов для этой whitespace-only правки не нужен.
+- main и чужие ветки не изменялись нами; PR не создавался. Сайт/официальные чекпоинты не отправлялись. Все runtime проверки делались с реальным ядром; QA fixtures существуют только внутри тестов, не в production.
+- Технический результат запроса выполнен: новые исходники изучены и интегрированы, JSON-примеры опубликованы, адаптер/реальный E2E/restart проверены, 36 реальных A/B/C строк сохранены. Последующий коммит фиксирует память публикации и EOF-форматирование; проверенный функциональный код соответствует b36063b.
