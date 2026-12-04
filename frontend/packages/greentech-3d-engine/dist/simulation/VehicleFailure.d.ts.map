@@ -1,0 +1,1 @@
+{"version":3,"file":"VehicleFailure.d.ts","sourceRoot":"","sources":["../../src/simulation/VehicleFailure.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,WAAW,EAAE,MAAM,sBAAsB,CAAA;AACvD,qBAAa,cAAc;IACzB,MAAM,CAAC,IAAI,CAAC,OAAO,EAAC,WAAW,GAAE,WAAW;IAC5C,MAAM,CAAC,OAAO,CAAC,OAAO,EAAC,WAAW,GAAE,WAAW;CAChD"}

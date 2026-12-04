@@ -31,3 +31,7 @@ class CompleteTripIn(BaseModel):
 class BreakdownIn(BaseModel):
     vehicle_id: str
     new_max_minutes: float = Field(ge=0)
+
+class TrafficDelayIn(BaseModel):
+    point_ids: list[str] = Field(min_length=1)
+    delay_minutes: float = Field(gt=0, le=240)

@@ -1,0 +1,361 @@
+{
+  "category": "containers",
+  "version": "1.0.0",
+  "assets": [
+    {
+      "asset_id": "container_plastic",
+      "file_path": "containers/container_plastic.glb",
+      "category": "containers",
+      "description": "Wheeled 1100 L plastic-waste container (yellow), hinged lid",
+      "dimensions_m": {
+        "width_x": 1.37,
+        "height_y": 1.32,
+        "length_z": 1.11
+      },
+      "materials": [
+        "GT_Rubber",
+        "GT_PaintedMetal_Graphite",
+        "GT_Plastic_Yellow",
+        "GT_Opening_Dark",
+        "GT_Plastic_White",
+        "GT_Plastic_Graphite",
+        "GT_FillIndicator",
+        "GT_StateIndicator"
+      ],
+      "animations": [
+        {
+          "name": "LidOpen",
+          "duration_s": 1.0,
+          "loop": false
+        },
+        {
+          "name": "LidClose",
+          "duration_s": 0.8,
+          "loop": false
+        }
+      ],
+      "interactive_nodes": {
+        "body": [
+          "Body"
+        ],
+        "lid": [
+          "Lid"
+        ],
+        "fill_gauge": [
+          "FillGauge_Bar"
+        ],
+        "state_lamp": [
+          "StateLamp"
+        ]
+      },
+      "triangles": 452,
+      "file_bytes": 34980,
+      "origin": "bottom-centre on ground",
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "container_paper",
+      "file_path": "containers/container_paper.glb",
+      "category": "containers",
+      "description": "Wheeled 1100 L paper-waste container (blue), hinged lid",
+      "dimensions_m": {
+        "width_x": 1.37,
+        "height_y": 1.32,
+        "length_z": 1.11
+      },
+      "materials": [
+        "GT_Rubber",
+        "GT_PaintedMetal_Graphite",
+        "GT_Plastic_Blue",
+        "GT_Opening_Dark",
+        "GT_Plastic_White",
+        "GT_Plastic_Graphite",
+        "GT_FillIndicator",
+        "GT_StateIndicator"
+      ],
+      "animations": [
+        {
+          "name": "LidOpen",
+          "duration_s": 1.0,
+          "loop": false
+        },
+        {
+          "name": "LidClose",
+          "duration_s": 0.8,
+          "loop": false
+        }
+      ],
+      "interactive_nodes": {
+        "body": [
+          "Body"
+        ],
+        "lid": [
+          "Lid"
+        ],
+        "fill_gauge": [
+          "FillGauge_Bar"
+        ],
+        "state_lamp": [
+          "StateLamp"
+        ]
+      },
+      "triangles": 452,
+      "file_bytes": 34964,
+      "origin": "bottom-centre on ground",
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "container_metal",
+      "file_path": "containers/container_metal.glb",
+      "category": "containers",
+      "description": "Wheeled 1100 L metal-waste container (silver, side ribs), hinged lid",
+      "dimensions_m": {
+        "width_x": 1.37,
+        "height_y": 1.32,
+        "length_z": 1.11
+      },
+      "materials": [
+        "GT_Rubber",
+        "GT_PaintedMetal_Graphite",
+        "GT_PaintedMetal_Silver",
+        "GT_Opening_Dark",
+        "GT_Plastic_White",
+        "GT_Plastic_Graphite",
+        "GT_FillIndicator",
+        "GT_StateIndicator"
+      ],
+      "animations": [
+        {
+          "name": "LidOpen",
+          "duration_s": 1.0,
+          "loop": false
+        },
+        {
+          "name": "LidClose",
+          "duration_s": 0.8,
+          "loop": false
+        }
+      ],
+      "interactive_nodes": {
+        "body": [
+          "Body"
+        ],
+        "lid": [
+          "Lid"
+        ],
+        "fill_gauge": [
+          "FillGauge_Bar"
+        ],
+        "state_lamp": [
+          "StateLamp"
+        ]
+      },
+      "triangles": 524,
+      "file_bytes": 40016,
+      "origin": "bottom-centre on ground",
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "container_mixed",
+      "file_path": "containers/container_mixed.glb",
+      "category": "containers",
+      "description": "Wheeled 1100 L mixed-waste container (dark grey), hinged lid",
+      "dimensions_m": {
+        "width_x": 1.37,
+        "height_y": 1.32,
+        "length_z": 1.11
+      },
+      "materials": [
+        "GT_Rubber",
+        "GT_PaintedMetal_Graphite",
+        "GT_Plastic_Dark",
+        "GT_Opening_Dark",
+        "GT_Plastic_White",
+        "GT_Plastic_Graphite",
+        "GT_FillIndicator",
+        "GT_StateIndicator"
+      ],
+      "animations": [
+        {
+          "name": "LidOpen",
+          "duration_s": 1.0,
+          "loop": false
+        },
+        {
+          "name": "LidClose",
+          "duration_s": 0.8,
+          "loop": false
+        }
+      ],
+      "interactive_nodes": {
+        "body": [
+          "Body"
+        ],
+        "lid": [
+          "Lid"
+        ],
+        "fill_gauge": [
+          "FillGauge_Bar"
+        ],
+        "state_lamp": [
+          "StateLamp"
+        ]
+      },
+      "triangles": 452,
+      "file_bytes": 34964,
+      "origin": "bottom-centre on ground",
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "container_glass",
+      "file_path": "containers/container_glass.glb",
+      "category": "containers",
+      "description": "Glass-waste igloo bottle bank (green) with hatch flap",
+      "dimensions_m": {
+        "width_x": 1.68,
+        "height_y": 1.86,
+        "length_z": 1.685
+      },
+      "materials": [
+        "GT_Plastic_Green",
+        "GT_PaintedMetal_Graphite",
+        "GT_Plastic_Graphite",
+        "GT_Opening_Dark",
+        "GT_FillIndicator",
+        "GT_StateIndicator"
+      ],
+      "animations": [
+        {
+          "name": "LidOpen",
+          "duration_s": 0.8,
+          "loop": false
+        },
+        {
+          "name": "LidClose",
+          "duration_s": 0.6,
+          "loop": false
+        }
+      ],
+      "interactive_nodes": {
+        "body": [
+          "Body"
+        ],
+        "lid": [
+          "Lid"
+        ],
+        "fill_gauge": [
+          "FillGauge_Bar"
+        ],
+        "state_lamp": [
+          "StateLamp"
+        ]
+      },
+      "triangles": 604,
+      "file_bytes": 36544,
+      "origin": "bottom-centre on ground",
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "container_large_industrial",
+      "file_path": "containers/container_large_industrial.glb",
+      "category": "containers",
+      "description": "20 m3 roll-off industrial container with two hinged lid halves and hook bar",
+      "dimensions_m": {
+        "width_x": 2.5,
+        "height_y": 2.11,
+        "length_z": 6.34
+      },
+      "materials": [
+        "GT_PaintedMetal_Graphite",
+        "GT_PaintedMetal_Green",
+        "GT_Opening_Dark",
+        "GT_RawMetal",
+        "GT_FillIndicator",
+        "GT_StateIndicator"
+      ],
+      "animations": [
+        {
+          "name": "LidOpen",
+          "duration_s": 1.0,
+          "loop": false
+        },
+        {
+          "name": "LidClose",
+          "duration_s": 0.8,
+          "loop": false
+        }
+      ],
+      "interactive_nodes": {
+        "body": [
+          "Body"
+        ],
+        "lid": [
+          "Lid_L",
+          "Lid_R"
+        ],
+        "fill_gauge": [
+          "FillGauge_Bar"
+        ],
+        "state_lamp": [
+          "StateLamp"
+        ]
+      },
+      "triangles": 436,
+      "file_bytes": 41072,
+      "origin": "bottom-centre on ground",
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "container_mobile",
+      "file_path": "containers/container_mobile.glb",
+      "category": "containers",
+      "description": "240 L two-wheel mobile container with hinged lid",
+      "dimensions_m": {
+        "width_x": 0.6,
+        "height_y": 0.99,
+        "length_z": 0.815
+      },
+      "materials": [
+        "GT_Plastic_Dark",
+        "GT_Rubber",
+        "GT_Opening_Dark",
+        "GT_Plastic_Graphite",
+        "GT_Plastic_Grey",
+        "GT_Plastic_White",
+        "GT_PaintedMetal_Graphite",
+        "GT_FillIndicator",
+        "GT_StateIndicator"
+      ],
+      "animations": [
+        {
+          "name": "LidOpen",
+          "duration_s": 1.0,
+          "loop": false
+        },
+        {
+          "name": "LidClose",
+          "duration_s": 0.8,
+          "loop": false
+        }
+      ],
+      "interactive_nodes": {
+        "body": [
+          "Body"
+        ],
+        "lid": [
+          "Lid"
+        ],
+        "fill_gauge": [
+          "FillGauge_Bar"
+        ],
+        "state_lamp": [
+          "StateLamp"
+        ]
+      },
+      "triangles": 308,
+      "file_bytes": 26392,
+      "origin": "bottom-centre on ground",
+      "version": "1.0.0"
+    }
+  ]
+}

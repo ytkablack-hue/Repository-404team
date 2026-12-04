@@ -1,0 +1,7 @@
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { useEngine } from '../core/EngineContext';
+import { useSelectableObject } from '../objects/selection';
+import { useAssetModel } from '../assets/AssetModel';
+function Building({ item }) { const engine = useEngine(), { onPointerDown, onPointerEnter, onPointerLeave } = useSelectableObject({ id: item.id, type: 'building', data: item }), assetId = engine.models.resolve(item.kind === 'factory' ? 'factory_main' : 'warehouse_default'), model = useAssetModel(engine, assetId); return _jsx("group", { position: [item.position.x, item.position.y, item.position.z], onPointerDown: onPointerDown, onPointerEnter: onPointerEnter, onPointerLeave: onPointerLeave, children: model ? _jsx("primitive", { object: model, scale: [item.width / 10, item.height / 10, item.depth / 10] }) : _jsxs(_Fragment, { children: [_jsxs("mesh", { castShadow: true, receiveShadow: true, children: [_jsx("boxGeometry", { args: [item.width, item.height, item.depth] }), _jsx("meshStandardMaterial", { color: item.kind === 'factory' ? '#98a8a1' : item.kind === 'warehouse' ? '#c0b897' : '#b7c2bd' })] }), _jsxs("mesh", { position: [0, item.height / 2 + .15, 0], children: [_jsx("boxGeometry", { args: [item.width * 1.04, .3, item.depth * 1.04] }), _jsx("meshStandardMaterial", { color: "#526965" })] })] }) }); }
+export function Buildings({ items }) { return _jsx("group", { children: items.map(item => _jsx(Building, { item: item }, item.id)) }); }
+//# sourceMappingURL=Buildings.js.map

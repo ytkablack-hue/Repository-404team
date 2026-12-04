@@ -1,0 +1,1 @@
+export function Ground({size=260}:{size?:number}){return <group><mesh rotation-x={-Math.PI/2} position-y={-.08} receiveShadow><planeGeometry args={[size,size]}/><meshStandardMaterial color="#879b87" roughness={1}/></mesh><gridHelper args={[size,Math.max(20,Math.round(size/2)),'#8ea18c','#9eae9b']} position-y={-.065}/></group>}

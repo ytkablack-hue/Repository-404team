@@ -1,10 +1,11 @@
 from __future__ import annotations
 import json, os, sqlite3
+from datetime import datetime, timezone
 from contextlib import contextmanager
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from .models import PointIn, VehicleIn, LimitsIn, CompleteTripIn, BreakdownIn
+from .models import PointIn, VehicleIn, LimitsIn, CompleteTripIn, BreakdownIn, TrafficDelayIn
 from .optimizer import Point, Vehicle, optimize, counterfactual
 from .experiments import scenarios
 
@@ -26,7 +27,7 @@ def init():
         c.execute("INSERT OR IGNORE INTO meta VALUES ('shift_state','READY')")
 init()
 app=FastAPI(title="GREENPULSE Dispatch API",version="1.0.0")
-app.add_middleware(CORSMiddleware,allow_origins=["http://localhost:5173"],allow_methods=["*"] ,allow_headers=["*"])
+app.add_middleware(CORSMiddleware,allow_origins=["http://localhost:5173","http://127.0.0.1:5173"],allow_methods=["*"] ,allow_headers=["*"])
 def all_models(table, cls):
     with db() as c:return [cls.model_validate_json(r[0]) for r in c.execute(f"SELECT data FROM {table} ORDER BY id")]
 def event(kind,data):
@@ -67,7 +68,13 @@ def put_vehicle(vehicle_id:str,v:VehicleIn):
     event("limits_changed",v.model_dump());state("DISRUPTED" if fixed() else "PLANNED");return v
 @app.post("/api/optimize")
 def run_optimize():
-    ps,vs=build();plan=optimize(ps,vs,fixed_assignments=fixed());state("IN_PROGRESS" if fixed() else "PLANNED");event("plan_created",{"objective":plan.objective});return plan
+    ps,vs=build();plan=optimize(ps,vs,fixed_assignments=fixed())
+    with db() as c: previous=c.execute("SELECT data FROM events WHERE kind='plan_created' ORDER BY id DESC LIMIT 1").fetchone()
+    changes=None
+    if previous:
+        old=json.loads(previous[0]).get("assignments",{})
+        changes={vid:{"added":sorted(set(plan.assignments.get(vid,[]))-set(old.get(vid,[]))),"removed":sorted(set(old.get(vid,[]))-set(plan.assignments.get(vid,[])))} for vid in plan.assignments}
+    state("IN_PROGRESS" if fixed() else "PLANNED");event("plan_created",{"algorithm":"exact_joint","objective":plan.objective,"assignments":plan.assignments,"changes_from_previous":changes,"computed_at":datetime.now(timezone.utc).isoformat()});return plan
 @app.post("/api/trips/complete")
 def complete_trip(req:CompleteTripIn):
     ps,vs=build();by={p.id:p for p in ps}
@@ -84,6 +91,17 @@ def breakdown(req:BreakdownIn):
     if not v:raise HTTPException(404,"Vehicle not found")
     put_vehicle(req.vehicle_id,VehicleIn(id=v.id,max_mass_kg=v.max_mass_kg,max_minutes=req.new_max_minutes,available=v.available))
     state("DISRUPTED");ps,vs=build();plan=optimize(ps,vs,fixed_assignments=fixed());event("breakdown",req.model_dump());return plan
+@app.post("/api/simulation/traffic")
+def apply_traffic(req:TrafficDelayIn):
+    points=get_points();ids={p.id for p in points}
+    if len(set(req.point_ids))!=len(req.point_ids):raise HTTPException(422,"Point IDs must be unique")
+    unknown=set(req.point_ids)-ids
+    if unknown:raise HTTPException(404,f"Unknown points: {', '.join(sorted(unknown))}")
+    completed_ids=set(fixed())
+    if completed_ids.intersection(req.point_ids):raise HTTPException(409,"Traffic cannot change trips that are already completed")
+    updated=[p.model_copy(update={"trip_minutes":p.trip_minutes+req.delay_minutes}) if p.id in req.point_ids else p for p in points]
+    put_points(updated);event("traffic_delay",{"point_ids":req.point_ids,"delay_minutes":req.delay_minutes,"model":"per_trip_time_delta"})
+    return {"updated_points":req.point_ids,"delay_minutes":req.delay_minutes,"model":"per_trip_time_delta"}
 @app.post("/api/limits")
 def change_limits(req:LimitsIn):
     vs=get_vehicles();v=next((x for x in vs if x.id==req.vehicle_id),None)

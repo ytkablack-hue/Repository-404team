@@ -1,0 +1,3 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+export function Ground({ size = 260 }) { return _jsxs("group", { children: [_jsxs("mesh", { "rotation-x": -Math.PI / 2, "position-y": -.08, receiveShadow: true, children: [_jsx("planeGeometry", { args: [size, size] }), _jsx("meshStandardMaterial", { color: "#879b87", roughness: 1 })] }), _jsx("gridHelper", { args: [size, Math.max(20, Math.round(size / 2)), '#8ea18c', '#9eae9b'], "position-y": -.065 })] }); }
+//# sourceMappingURL=Ground.js.map

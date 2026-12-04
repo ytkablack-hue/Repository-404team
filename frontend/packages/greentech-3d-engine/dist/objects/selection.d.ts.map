@@ -1,0 +1,1 @@
+{"version":3,"file":"selection.d.ts","sourceRoot":"","sources":["../../src/objects/selection.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,UAAU,EAAE,MAAM,oBAAoB,CAAA;AACpD,OAAO,KAAK,EAAE,eAAe,EAAE,MAAM,sBAAsB,CAAA;AAG3D,wBAAgB,mBAAmB,CAAC,MAAM,EAAC,eAAe;;;2BAAkM,UAAU,CAAC,YAAY,CAAC;4BAAkF,UAAU,CAAC,YAAY,CAAC;;EAAwG"}

@@ -1,0 +1,6 @@
+import type { BuildingObject } from '../types/ObjectTypes'
+import { useEngine } from '../core/EngineContext'
+import { useSelectableObject } from '../objects/selection'
+import { useAssetModel } from '../assets/AssetModel'
+function Building({item}:{item:BuildingObject}){const engine=useEngine(),{onPointerDown,onPointerEnter,onPointerLeave}=useSelectableObject({id:item.id,type:'building',data:item}),assetId=engine.models.resolve(item.kind==='factory'?'factory_main':'warehouse_default'),model=useAssetModel(engine,assetId);return <group position={[item.position.x,item.position.y,item.position.z]} onPointerDown={onPointerDown} onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave}>{model?<primitive object={model} scale={[item.width/10,item.height/10,item.depth/10]}/>:<><mesh castShadow receiveShadow><boxGeometry args={[item.width,item.height,item.depth]}/><meshStandardMaterial color={item.kind==='factory'?'#98a8a1':item.kind==='warehouse'?'#c0b897':'#b7c2bd'}/></mesh><mesh position={[0,item.height/2+.15,0]}><boxGeometry args={[item.width*1.04,.3,item.depth*1.04]}/><meshStandardMaterial color="#526965"/></mesh></>}</group>}
+export function Buildings({items}:{items:BuildingObject[]}){return <group>{items.map(item=><Building key={item.id} item={item}/>)}</group>}

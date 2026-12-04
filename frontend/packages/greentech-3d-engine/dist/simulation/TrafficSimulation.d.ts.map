@@ -1,0 +1,1 @@
+{"version":3,"file":"TrafficSimulation.d.ts","sourceRoot":"","sources":["../../src/simulation/TrafficSimulation.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,UAAU,EAAE,MAAM,sBAAsB,CAAA;AACtD,qBAAa,iBAAiB;IAC5B,MAAM,CAAC,KAAK,CAAC,IAAI,EAAC,UAAU,EAAC,YAAY,EAAC,MAAM,GAAE,UAAU;IAC5D,MAAM,CAAC,eAAe,CAAC,IAAI,EAAC,UAAU,EAAC,SAAS,EAAC,OAAO,GAAE,UAAU;CACrE"}

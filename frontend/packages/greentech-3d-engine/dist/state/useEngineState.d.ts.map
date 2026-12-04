@@ -1,0 +1,1 @@
+{"version":3,"file":"useEngineState.d.ts","sourceRoot":"","sources":["../../src/state/useEngineState.ts"],"names":[],"mappings":"AACA,OAAO,KAAK,EAAE,MAAM,EAAE,MAAM,gBAAgB,CAAA;AAC5C,OAAO,KAAK,EAAE,WAAW,EAAE,MAAM,eAAe,CAAA;AAChD,wBAAgB,cAAc,CAAC,CAAC,EAAE,MAAM,EAAC,MAAM,EAAC,QAAQ,EAAC,CAAC,KAAK,EAAC,WAAW,KAAG,CAAC,GAAE,CAAC,CAAwC"}

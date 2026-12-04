@@ -1,0 +1,4 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { useSelectableObject } from './selection';
+export function LoadingPoint({ data }) { const { onPointerDown, onPointerEnter, onPointerLeave } = useSelectableObject({ id: data.id, type: data.type, data }); return _jsxs("group", { position: [data.position.x, data.position.y, data.position.z], onPointerDown: onPointerDown, onPointerEnter: onPointerEnter, onPointerLeave: onPointerLeave, children: [_jsxs("mesh", { "rotation-x": -Math.PI / 2, "position-y": .03, children: [_jsx("circleGeometry", { args: [2.1, 24] }), _jsx("meshStandardMaterial", { color: "#37a77c", transparent: true, opacity: .72 })] }), _jsxs("mesh", { "position-y": .16, children: [_jsx("cylinderGeometry", { args: [.3, .35, .25, 12] }), _jsx("meshStandardMaterial", { color: "#e7f4eb" })] })] }); }
+//# sourceMappingURL=LoadingPoint.js.map

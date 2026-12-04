@@ -1,0 +1,3 @@
+import type { ZoneObject } from '../types/ObjectTypes'
+import { useSelectableObject } from './selection'
+export function LoadingPoint({data}:{data:ZoneObject}){const{onPointerDown,onPointerEnter,onPointerLeave}=useSelectableObject({id:data.id,type:data.type,data});return <group position={[data.position.x,data.position.y,data.position.z]} onPointerDown={onPointerDown} onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave}><mesh rotation-x={-Math.PI/2} position-y={.03}><circleGeometry args={[2.1,24]}/><meshStandardMaterial color="#37a77c" transparent opacity={.72}/></mesh><mesh position-y={.16}><cylinderGeometry args={[.3,.35,.25,12]}/><meshStandardMaterial color="#e7f4eb"/></mesh></group>}

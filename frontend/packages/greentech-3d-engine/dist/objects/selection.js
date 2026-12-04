@@ -1,0 +1,4 @@
+import { useEngineState } from '../state/useEngineState';
+import { useEngine } from '../core/EngineContext';
+export function useSelectableObject(object) { const engine = useEngine(), selected = useEngineState(engine, s => s.selected?.id === object.id), hovered = useEngineState(engine, s => s.hovered?.id === object.id); return { selected, hovered, onPointerDown: (event) => { event.stopPropagation(); engine.selectObject(object.id); }, onPointerEnter: (event) => { event.stopPropagation(); engine.hoverObject(object.id); }, onPointerLeave: () => engine.hoverObject(null) }; }
+//# sourceMappingURL=selection.js.map

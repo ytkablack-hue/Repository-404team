@@ -1,0 +1,3 @@
+import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
+export function Environment({ children }) { return _jsxs(_Fragment, { children: [_jsx("color", { attach: "background", args: ['#a7c5c4'] }), _jsx("fog", { attach: "fog", args: ['#a7c5c4', 90, 260] }), _jsx("ambientLight", { intensity: 1.35 }), _jsx("directionalLight", { position: [45, 70, 30], intensity: 2.1, castShadow: true, "shadow-mapSize-width": 2048, "shadow-mapSize-height": 2048 }), _jsx("hemisphereLight", { args: ['#e8f5f1', '#647568', .55] }), children] }); }
+//# sourceMappingURL=Environment.js.map

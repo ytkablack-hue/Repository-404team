@@ -1,0 +1,45 @@
+import type { EnterpriseSceneData, EngineEventMap, ObjectSelection } from '../types/EngineTypes';
+import type { ContainerObject, TruckObject } from '../types/ObjectTypes';
+import type { EnterpriseRoute } from '../types/RouteTypes';
+import { EventManager } from '../events/EventManager';
+import { RouteManager } from '../routes/RouteManager';
+import { AssetRegistry } from '../assets/AssetRegistry';
+import { AssetLoader } from '../assets/AssetLoader';
+import { ModelRegistry } from '../assets/ModelRegistry';
+import { ModuleRegistry } from '../modules/ModuleRegistry';
+import { CameraManager } from './CameraManager';
+import type { StoreApi } from 'zustand/vanilla';
+import type { EngineState } from '../state/engineStore';
+export declare class Engine {
+    readonly events: EventManager;
+    readonly store: StoreApi<EngineState>;
+    readonly assets: AssetRegistry;
+    readonly assetLoader: AssetLoader;
+    readonly models: ModelRegistry;
+    readonly modules: ModuleRegistry;
+    camera: CameraManager | null;
+    readonly routes: RouteManager;
+    private disposed;
+    constructor();
+    setEnterprise(data: EnterpriseSceneData): void;
+    getEnterprise(): EnterpriseSceneData | null;
+    updateContainer(id: string, patch: Partial<Omit<ContainerObject, 'id' | 'type'>>): void;
+    updateTruck(id: string, patch: Partial<Omit<TruckObject, 'id' | 'type'>>): void;
+    updateRoutes(routes: EnterpriseRoute[]): void;
+    selectObject(id: string | null): ObjectSelection | null;
+    hoverObject(id: string | null): void;
+    selectById(id: string): ObjectSelection | null;
+    attachCamera(manager: CameraManager | null): void;
+    focusObject(id: string): void;
+    getSelectedObject(): ObjectSelection | null;
+    setRunning(running: boolean): void;
+    setSpeedMultiplier(value: number): void;
+    setRouteVisible(routeId: string, visible: boolean): void;
+    on<K extends keyof EngineEventMap>(type: K, listener: (event: EngineEventMap[K]) => void): () => void;
+    registerModule(module: import('../types/EngineTypes').EngineModule): Promise<void>;
+    dispose(): Promise<void>;
+    private assertActive;
+    private findObject;
+    private updateObject;
+}
+//# sourceMappingURL=Engine.d.ts.map

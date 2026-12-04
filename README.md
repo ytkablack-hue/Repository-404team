@@ -27,6 +27,8 @@ npm run dev
 
 Open http://localhost:5173. API documentation is at http://localhost:8000/docs. SQLite data is stored at `backend/greenpulse.sqlite3`; override with `GREENPULSE_DB` to use a different database. The API seeds the provided A–D control case on first startup only.
 
+For a one-step restart, run `Restart-Greenpulse.ps1` from the project folder (or execute `powershell -ExecutionPolicy Bypass -File .\Restart-Greenpulse.ps1`). It restarts the project API/frontend on ports 8000/5173, waits for both health checks, then opens the site. Logs are written to `.greenpulse-logs` in the project folder. Use `-NoBrowser` to restart and check the services without opening a browser.
+
 ## Tests and benchmark
 
 ```powershell
@@ -45,6 +47,24 @@ Benchmark output is written to `experiments/benchmark.json`, including all 12 sc
 4. Simulation → use **What if?** beside a deferred point to see a capacity/time delta and alternate assignment.
 5. Analytics → compare sequential, split optimization, and exact joint search against the enumerated reference across 12 cases. Download the raw data from `GET /api/analytics` or regenerate the JSON file.
 6. History → review plan, trip, and limit events.
+
+## Frontend experience — fullscreen 3D digital twin
+
+- The application keeps one full-screen 3D canvas mounted behind compact system overlays and independent floating windows. Overview, Routes, Containers, Transport, Events, and Tools can be open together. Windows support drag, resize, focus ordering, close, minimize, and restore from the dock. Window state is separate from the engine, so opening or closing a window does not reset the scene or camera.
+- The former 2D SVG map and separate Fleet 3D preview are removed. The live scene displays only objects with explicit coordinates supplied by the API. The current API provides no spatial coordinates, facility geometry, or ordered route geometry, so the scene reports that spatial data is missing instead of inventing a layout. Lists, optimizer assignments, event history, analytics, and simulations remain connected to the existing backend.
+- Routes shows actual optimizer assignments grouped by vehicle and labels stops as unordered. Container and Transport windows expose supported fields and identify unavailable telemetry. Tools contains operations, analytics, and history.
+
+## GREEN TECH 3D engine
+
+The design-independent React Three Fiber library lives at `frontend/packages/greentech-3d-engine`. It provides typed scene data, reusable industrial objects, camera and selection controls, route animation, simulation events, replaceable GLTF assets with procedural fallbacks, and an adapter for the current API. It does not provide dashboard styling or fabricate coordinates/routes absent from the backend.
+
+The supplied GreenTech Asset Pack 1 GLB models remain available under `frontend/public/3d-assets/` for scene objects once the live backend provides their spatial positions. They are not placed into production at guessed coordinates.
+
+From `frontend/`, run `npm run build:engine` to compile it and `npm run test:engine` to run its contract tests. The full `npm run build` compiles both the library and the app. See the package README for integration examples, model registration, scene contracts, and backend limitations.
+
+## Backend model limits
+
+There are no coordinates, road segments, service-capacity field, vehicle type, work windows, unloading point model, or per-run algorithm timing fields in the current API. Those would require product/data-model decisions before a true geographic map, road-level traffic, distance, fuel, or time-window optimizer can be represented. GREENPULSE currently optimizes independent round trips by mass, time, and urgency.
 
 ## API
 
