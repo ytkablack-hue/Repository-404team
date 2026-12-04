@@ -268,3 +268,4 @@ API shift-v1 описан в README.md, INTEGRATION.md, /docs и 27 api-examples
 - 40 тестов passed (2.866 s), frontend tsc+Vite build passed, 27 JSON-примеров actual API passed, реальный browser E2E и restart passed. Отдельная свежая БД проверила StrictMode init version=1 без ошибочного уведомления.
 - 36 обязательных прогонов выполнены реальным kernel: A4/12, B10/12, C12/12; violations/errors=0. Полные входы/эталоны/строки/контроли/provenance сохранены, пример проигрыша B подтверждён C.
 - Новых изменений origin/main после df9e8fc по последнему fetch нет. Все изменения готовятся к commit/push исключительно feature/backend-qa. PR и официальная сдача не выполняются.
+- Создан backend commit c775addaaef55a5bd05c3290e9672246201833a4: неизменное ядро команды, адаптер, actual-cost API, реальные 36 результатов/provenance и JSON-примеры. Далее отдельный логический commit UI/документации. Dev host ограничен 127.0.0.1; никаких внешних сервисов/платных API не добавлено.

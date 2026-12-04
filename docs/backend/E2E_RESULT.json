@@ -1,0 +1,48 @@
+{
+  "status": "VERIFIED",
+  "kernel_source": "origin/main df9e8fcd079e452f65e38443626d3cef0119ebba",
+  "environment": "Windows; browser IAB; Vite proxy; Uvicorn; real kernel; separate SQLite",
+  "initial": {
+    "urgent": 3,
+    "mass": 75,
+    "time": 50
+  },
+  "after_completion_and_breakdown": {
+    "urgent": 2,
+    "mass": 65.0,
+    "time": 40.0
+  },
+  "excess_mass": 5.0,
+  "completed": [
+    {
+      "point_id": "A",
+      "truck_id": "M1",
+      "mass": 30.0,
+      "time": 15.0,
+      "fill": 90.0,
+      "sequence": 1
+    }
+  ],
+  "version": 4,
+  "invalid_fill_status": 422,
+  "restart_preserved_exact_state": true,
+  "proxy_api_sqlite_match": true,
+  "analytics": {
+    "A": 4,
+    "B": 10,
+    "C": 12,
+    "scenarios": 12,
+    "actual_rows": 36
+  },
+  "notes": [
+    "First-load StrictMode conflict handled by reading the already initialized shift.",
+    "Complete button records displayed point values as actual costs; no native prompts.",
+    "A diagnostic console print failed with cp1251 after successful assertions; restart comparison passed."
+  ],
+  "fresh_db_strictmode_initialization": {
+    "version": 1,
+    "mass": 75,
+    "urgent": 3,
+    "visible_conflict": false
+  }
+}
