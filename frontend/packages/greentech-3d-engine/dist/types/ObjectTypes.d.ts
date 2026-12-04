@@ -11,6 +11,7 @@ export type Vec3 = {
 export type SceneObjectBase = {
     id: string;
     position: Vec3;
+    rotation?: number;
     visible?: boolean;
     name?: string;
 };

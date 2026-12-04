@@ -2,6 +2,7 @@ import type { BuildingObject, ContainerObject, RoadObject, TruckObject, Vec3, Zo
 import type { EnterpriseRoute } from './RouteTypes';
 import type { SimulationEvent } from './SimulationTypes';
 import type { VehicleAnimationState } from './ObjectTypes';
+import type { CityLayout, SpatialAnchor } from '../world/CityTypes';
 export type EngineObjectRecord = ContainerObject | TruckObject | BuildingObject | ZoneObject | RoadObject;
 export type EnterpriseSceneData = {
     id: string;
@@ -9,6 +10,11 @@ export type EnterpriseSceneData = {
     units: 'meters';
     origin: Vec3;
     environmentSeed?: number;
+    cityLayout?: CityLayout | null;
+    mapBounds?: {
+        radius: number;
+    };
+    industrialSite?: SpatialAnchor;
     containers: ContainerObject[];
     trucks: TruckObject[];
     buildings: BuildingObject[];
@@ -37,6 +43,15 @@ export type EngineEventMap = {
     };
     'simulation-event': SimulationEvent;
     'simulation-result': unknown;
+    'route-completed': {
+        routeId: string;
+        vehicleId: string;
+    };
+    'route-stop': {
+        routeId: string;
+        vehicleId: string;
+        stopId: string;
+    };
     'vehicle-animation-state': {
         vehicleId: string;
         previous: VehicleAnimationState;

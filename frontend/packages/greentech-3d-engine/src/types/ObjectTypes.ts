@@ -4,7 +4,7 @@ export type FillBand = 'low' | 'medium' | 'high' | 'critical'
 export type VehicleStatus = 'available' | 'assigned' | 'driving' | 'loading' | 'unloading' | 'broken' | 'unavailable'
 export type VehicleAnimationState = 'IDLE'|'DRIVING'|'APPROACHING_CONTAINER'|'STOPPING'|'SERVICING'|'LOADING'|'RETURNING_TO_ROUTE'|'FAILED'|'COMPLETED'
 export type Vec3 = { x:number; y:number; z:number }
-export type SceneObjectBase = { id:string; position:Vec3; visible?:boolean; name?:string }
+export type SceneObjectBase = { id:string; position:Vec3; rotation?:number; visible?:boolean; name?:string }
 export type ContainerObject = SceneObjectBase & {
   type:'container'; material:MaterialKind; capacityKg:number|null; estimatedMassKg?:number; tripMinutes?:number; fillPercent:number
   priority:number; status:'idle'|'scheduled'|'collecting'|'serviced'|'blocked'

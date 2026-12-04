@@ -1,0 +1,48 @@
+INFO:     Will watch for changes in these directories: ['C:\\Users\\icemo\\OneDrive\\Рабочий стол\\razor\\backend']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [16696] using WatchFiles
+INFO:     Started server process [18144]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'greenpulse\routing.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [18144]
+WARNING:  WatchFiles detected changes in 'greenpulse\api.py'. Reloading...
+Process SpawnProcess-2:
+Traceback (most recent call last):
+  File "C:\Users\icemo\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\icemo\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\icemo\AppData\Local\Programs\Python\Python311\Lib\site-packages\uvicorn\_subprocess.py", line 76, in subprocess_started
+    config.configure_logging()
+  File "C:\Users\icemo\AppData\Local\Programs\Python\Python311\Lib\site-packages\uvicorn\config.py", line 397, in configure_logging
+    logging.config.dictConfig(self.log_config)
+  File "C:\Users\icemo\AppData\Local\Programs\Python\Python311\Lib\logging\config.py", line 823, in dictConfig
+    dictConfigClass(config).configure()
+  File "C:\Users\icemo\AppData\Local\Programs\Python\Python311\Lib\logging\config.py", line 546, in configure
+    _clearExistingHandlers()
+  File "C:\Users\icemo\AppData\Local\Programs\Python\Python311\Lib\logging\config.py", line 285, in _clearExistingHandlers
+    logging.shutdown(logging._handlerList[:])
+  File "C:\Users\icemo\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 2170, in shutdown
+    def shutdown(handlerList=_handlerList):
+    
+KeyboardInterrupt
+INFO:     Started server process [15948]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'tests\test_api.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [15948]
+INFO:     Started server process [10072]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'greenpulse\routing.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [10072]
