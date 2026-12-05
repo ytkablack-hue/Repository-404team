@@ -1,5 +1,9 @@
 """Wire adaptation only; all planning/recovery/risk algorithms belong to core/api.py."""
+from contextvars import ContextVar
 from importlib import import_module
+
+# Метод расчёта, выбранный в интерфейсе (auto | exact | nn | heuristic); задаётся на время одного расчёта.
+SOLVER = ContextVar("greenpulse_solver", default="auto")
 
 
 def core():
@@ -27,7 +31,7 @@ def checked(result):
 
 
 def plan(shift, previous=None):
-    return checked(core().plan(core_shift(shift),previous))
+    return checked(core().plan(core_shift(shift),previous,solver=SOLVER.get()))
 
 
 def assignments(result):

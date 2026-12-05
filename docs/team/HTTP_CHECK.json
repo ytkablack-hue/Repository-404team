@@ -21,7 +21,7 @@
           "api_version": "1.0",
           "nn_available": true,
           "error": null,
-          "calc_ms": 2619.3
+          "calc_ms": 2900.7
         }
       }
     },
@@ -216,6 +216,90 @@
       }
     },
     {
+      "method": "GET",
+      "path": "/control-runs",
+      "demo": false,
+      "status": 200,
+      "response": {
+        "rows": [
+          {
+            "id": "КП-1",
+            "title": "Одна машина",
+            "input": "лимиты 50 кг и 35 мин",
+            "expected": "A+B: 2 срочные, 50 кг, 35 мин; C не проходит ни по массе, ни по времени",
+            "actual": "M1: A+B, 50 кг / 35 мин · всего 2 срочн., 50 кг, 35 мин · C: M1: масса: нужно 25 кг, осталось 0 кг; время: нужно 15 мин, осталось 0 мин",
+            "ok": true
+          },
+          {
+            "id": "КП-2",
+            "title": "Сокращение времени",
+            "input": "50 кг, время 30 мин",
+            "expected": "A+D: 1 срочная, 40 кг, 25 мин",
+            "actual": "M1: A+D, 40 кг / 25 мин · всего 1 срочн., 40 кг, 25 мин",
+            "ok": true
+          },
+          {
+            "id": "КП-3",
+            "title": "Нет доступных заездов",
+            "input": "время 9 мин",
+            "expected": "пустой план, итоги равны нулю, причина показана",
+            "actual": "M1: —, 0 кг / 0 мин · всего 0 срочн., 0 кг, 0 мин · Нет доступных заездов. M1: самый короткий заезд D — 10 мин, а остаток времени 9 мин",
+            "ok": true
+          },
+          {
+            "id": "КП-4а",
+            "title": "Начатый рейс",
+            "input": "A выполнена, затем время 30 мин",
+            "expected": "после A остаётся 20 кг и 15 мин, добавляется D: весь рейс A+D = 40 кг и 25 мин",
+            "actual": "M1: A+D (выполнено A), 40 кг / 25 мин · всего 1 срочн., 40 кг, 25 мин",
+            "ok": true
+          },
+          {
+            "id": "КП-4б",
+            "title": "Лимит ниже загруженного",
+            "input": "A выполнена, лимит массы 25 кг",
+            "expected": "превышение 5 кг, новые точки не добавляются",
+            "actual": "M1: A (выполнено A), 30 кг / 15 мин; превышение 5 кг / 0 мин, новые заезды запрещены · всего 1 срочн., 30 кг, 15 мин",
+            "ok": true
+          },
+          {
+            "id": "СР-1",
+            "title": "Сравнение с порядком A, B, C, D",
+            "input": "45 кг, 35 мин",
+            "expected": "базовый порядок A+D (1 срочная); улучшенный B+C (2 срочные)",
+            "actual": "M1: B+C, 45 кг / 35 мин · всего 2 срочн., 45 кг, 35 мин · по порядку: A+D",
+            "ok": true
+          },
+          {
+            "id": "СР-2",
+            "title": "Смена, где способы равны",
+            "input": "50 кг, 35 мин",
+            "expected": "оба способа дают A+B",
+            "actual": "M1: A+B, 50 кг / 35 мин · всего 2 срочн., 50 кг, 35 мин · по порядку: A+B",
+            "ok": true
+          },
+          {
+            "id": "ДМ-1",
+            "title": "Две машины",
+            "input": "V1 30 кг / 20 мин, V2 45 кг / 35 мин",
+            "expected": "V1 — A, V2 — B+C; 3 срочные, 75 кг",
+            "actual": "V1: A, 30 кг / 15 мин; V2: B+C, 45 кг / 35 мин · всего 3 срочн., 75 кг, 50 мин",
+            "ok": true
+          },
+          {
+            "id": "ДМ-2",
+            "title": "Поломка после старта",
+            "input": "A выполнена V1, лимит V2 сокращён до 25 мин",
+            "expected": "V2 — C+D, 35 кг за 25 мин; смена 2 срочные, 65 кг; A сохранена в истории",
+            "actual": "V1: A (выполнено A), 30 кг / 15 мин; V2: C+D, 35 кг / 25 мин · всего 2 срочн., 65 кг, 40 мин",
+            "ok": true
+          }
+        ],
+        "passed": 9,
+        "total": 9
+      }
+    },
+    {
       "method": "POST",
       "path": "/demo/load/1",
       "demo": false,
@@ -266,16 +350,33 @@
             "V1: mass, time (добавление к текущему плану)"
           ]
         },
+        "rejection_text": {
+          "A": [
+            "V1: масса: нужно 30 кг, осталось 0 кг; время: нужно 15 мин, осталось 0 мин"
+          ],
+          "D": [
+            "V1: масса: нужно 10 кг, осталось 0 кг; время: нужно 10 мин, осталось 0 мин"
+          ]
+        },
+        "empty_reason": null,
+        "limits": {
+          "V1": {
+            "mass_kg": 45.0,
+            "time_min": 35.0,
+            "available": true
+          }
+        },
         "objective": {
           "urgent_count": 2,
           "total_mass_kg": 45.0,
           "total_minutes": 35.0
         },
-        "version": 47,
+        "version": 70,
         "model": "exact",
-        "calc_ms": 0.3,
+        "calc_ms": 0.6,
         "optimal_guaranteed": true,
         "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+        "solver": "auto",
         "demo": {
           "demo_id": "1",
           "title": "Одна машина",
@@ -288,7 +389,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.3,
+          "calc_ms": 0.6,
           "vehicles": [
             {
               "id": "V1",
@@ -433,7 +534,7 @@
             "urgent": 1,
             "mass_kg": 40,
             "time_min": 25,
-            "calc_ms": 0.1,
+            "calc_ms": 0.3,
             "loss_vs_C": {
               "urgent": 1,
               "mass_kg": 5,
@@ -500,7 +601,7 @@
           "B": "сначала лучший рейс последней машины, затем предыдущей по оставшимся точкам",
           "C": "совместная оптимизация всех машин (как plan)"
         },
-        "source_version": 47
+        "source_version": 70
       }
     },
     {
@@ -571,16 +672,36 @@
             "V2: mass, time (добавление к текущему плану)"
           ]
         },
+        "rejection_text": {
+          "D": [
+            "V1: масса: нужно 10 кг, осталось 0 кг; время: нужно 10 мин, осталось 5 мин",
+            "V2: масса: нужно 10 кг, осталось 0 кг; время: нужно 10 мин, осталось 0 мин"
+          ]
+        },
+        "empty_reason": null,
+        "limits": {
+          "V1": {
+            "mass_kg": 30.0,
+            "time_min": 20.0,
+            "available": true
+          },
+          "V2": {
+            "mass_kg": 45.0,
+            "time_min": 35.0,
+            "available": true
+          }
+        },
         "objective": {
           "urgent_count": 3,
           "total_mass_kg": 75.0,
           "total_minutes": 50.0
         },
-        "version": 48,
+        "version": 71,
         "model": "exact",
-        "calc_ms": 0.4,
+        "calc_ms": 0.5,
         "optimal_guaranteed": true,
         "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+        "solver": "auto",
         "demo": {
           "demo_id": "2",
           "title": "Две машины",
@@ -593,7 +714,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.4,
+          "calc_ms": 0.5,
           "vehicles": [
             {
               "id": "V1",
@@ -822,16 +943,36 @@
             "V2: mass, time (добавление к текущему плану)"
           ]
         },
+        "rejection_text": {
+          "D": [
+            "V1: масса: нужно 10 кг, осталось 0 кг; время: нужно 10 мин, осталось 5 мин",
+            "V2: масса: нужно 10 кг, осталось 0 кг; время: нужно 10 мин, осталось 0 мин"
+          ]
+        },
+        "empty_reason": null,
+        "limits": {
+          "V1": {
+            "mass_kg": 30.0,
+            "time_min": 20.0,
+            "available": true
+          },
+          "V2": {
+            "mass_kg": 45.0,
+            "time_min": 35.0,
+            "available": true
+          }
+        },
         "objective": {
           "urgent_count": 3,
           "total_mass_kg": 75.0,
           "total_minutes": 50.0
         },
-        "version": 49,
+        "version": 72,
         "model": "exact",
-        "calc_ms": 0.5,
+        "calc_ms": 0.3,
         "optimal_guaranteed": true,
         "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+        "solver": "auto",
         "demo": {
           "demo_id": "2",
           "title": "Две машины",
@@ -844,7 +985,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.5,
+          "calc_ms": 0.3,
           "vehicles": [
             {
               "id": "V1",
@@ -1076,16 +1217,36 @@
             "V2: mass, time (добавление к текущему плану)"
           ]
         },
+        "rejection_text": {
+          "B": [
+            "V1: масса: нужно 20 кг, осталось 0 кг; время: нужно 20 мин, осталось 5 мин",
+            "V2: масса: нужно 20 кг, осталось 10 кг; время: нужно 20 мин, осталось 0 мин"
+          ]
+        },
+        "empty_reason": null,
+        "limits": {
+          "V1": {
+            "mass_kg": 30.0,
+            "time_min": 20.0,
+            "available": true
+          },
+          "V2": {
+            "mass_kg": 45.0,
+            "time_min": 25.0,
+            "available": true
+          }
+        },
         "objective": {
           "urgent_count": 2,
           "total_mass_kg": 65.0,
           "total_minutes": 40.0
         },
-        "version": 50,
+        "version": 73,
         "model": "exact",
-        "calc_ms": 0.5,
+        "calc_ms": 0.3,
         "optimal_guaranteed": true,
         "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+        "solver": "auto",
         "demo": {
           "demo_id": "3",
           "title": "Поломка и восстановление",
@@ -1098,7 +1259,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.5,
+          "calc_ms": 0.3,
           "vehicles": [
             {
               "id": "V1",
@@ -1314,7 +1475,7 @@
               "sequence": 1
             }
           ],
-          "version": 50
+          "version": 73
         },
         "plan": {
           "trucks": [
@@ -1433,7 +1594,7 @@
                 "sequence": 1
               }
             ],
-            "version": 50
+            "version": 73
           },
           "core": {
             "ok": true,
@@ -1441,7 +1602,7 @@
             "model": "exact",
             "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
             "optimal_guaranteed": true,
-            "calc_ms": 0.5,
+            "calc_ms": 0.3,
             "vehicles": [
               {
                 "id": "V1",
@@ -1593,7 +1754,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.5,
+          "calc_ms": 0.3,
           "urgent": 2,
           "mass": 65.0,
           "time": 40.0,
@@ -2072,6 +2233,207 @@
                 "scenario": "3"
               },
               "created_at": "2026-12-04T18:22:40.608518"
+            },
+            {
+              "id": 51,
+              "kind": "recovery_applied",
+              "data": {
+                "version": 50,
+                "dimension": "time_limit",
+                "truck_id": "V2"
+              },
+              "created_at": "2026-12-04T18:22:40.709081"
+            },
+            {
+              "id": 52,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "4"
+              },
+              "created_at": "2026-12-04T18:22:40.740020"
+            },
+            {
+              "id": 53,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-04T18:22:41.892992"
+            },
+            {
+              "id": 54,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-04T18:22:41.972778"
+            },
+            {
+              "id": 55,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-04T18:23:51.576959"
+            },
+            {
+              "id": 56,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T05:14:37.900889"
+            },
+            {
+              "id": 57,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:14:37.992872"
+            },
+            {
+              "id": 58,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:14:38.028004"
+            },
+            {
+              "id": 59,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "3"
+              },
+              "created_at": "2026-12-05T05:14:38.056683"
+            },
+            {
+              "id": 60,
+              "kind": "recovery_applied",
+              "data": {
+                "version": 59,
+                "dimension": "time_limit",
+                "truck_id": "V2"
+              },
+              "created_at": "2026-12-05T05:14:38.199648"
+            },
+            {
+              "id": 61,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "4"
+              },
+              "created_at": "2026-12-05T05:14:38.232185"
+            },
+            {
+              "id": 62,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-05T05:14:39.318693"
+            },
+            {
+              "id": 63,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:14:39.413230"
+            },
+            {
+              "id": 64,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:15:36.748853"
+            },
+            {
+              "id": 65,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:20:37.617249"
+            },
+            {
+              "id": 66,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:21:05.162174"
+            },
+            {
+              "id": 67,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "B",
+                "vehicle_id": "V2",
+                "actual_mass_kg": 20.0,
+                "actual_minutes": 20.0
+              },
+              "created_at": "2026-12-05T05:21:32.563341"
+            },
+            {
+              "id": 68,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "C",
+                "vehicle_id": "V2",
+                "actual_mass_kg": 25.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:21:40.172705"
+            },
+            {
+              "id": 69,
+              "kind": "shift_completed",
+              "data": {},
+              "created_at": "2026-12-05T05:21:45.494535"
+            },
+            {
+              "id": 70,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T05:23:00.378169"
+            },
+            {
+              "id": 71,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:23:00.412887"
+            },
+            {
+              "id": 72,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:23:00.441370"
+            },
+            {
+              "id": 73,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "3"
+              },
+              "created_at": "2026-12-05T05:23:00.469249"
             }
           ],
           "demo_id": "3",
@@ -2087,7 +2449,7 @@
       "demo": true,
       "status": 200,
       "response": {
-        "version": 50,
+        "version": 73,
         "current_urgent": 2,
         "deferred_urgent": [
           "B"
@@ -2218,7 +2580,7 @@
                       "sequence": 1
                     }
                   ],
-                  "version": 50
+                  "version": 73
                 },
                 "core": {
                   "ok": true,
@@ -2226,7 +2588,7 @@
                   "model": "exact",
                   "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
                   "optimal_guaranteed": true,
-                  "calc_ms": 0.3,
+                  "calc_ms": 0.5,
                   "vehicles": [
                     {
                       "id": "V1",
@@ -2378,7 +2740,7 @@
                 "model": "exact",
                 "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
                 "optimal_guaranteed": true,
-                "calc_ms": 0.3,
+                "calc_ms": 0.5,
                 "urgent": 3,
                 "mass": 75.0,
                 "time": 50.0,
@@ -2613,7 +2975,7 @@
               ]
             }
           ],
-          "calc_ms": 14.2,
+          "calc_ms": 18.0,
           "note": "минимум по каждой машине отдельно; точка должна попасть в ОПТИМАЛЬНЫЙ план после полного пересчёта"
         }
       }
@@ -2683,7 +3045,7 @@
               "sequence": 1
             }
           ],
-          "version": 50
+          "version": 73
         },
         "plan": {
           "trucks": [
@@ -2802,7 +3164,7 @@
                 "sequence": 1
               }
             ],
-            "version": 50
+            "version": 73
           },
           "core": {
             "ok": true,
@@ -2810,7 +3172,7 @@
             "model": "exact",
             "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
             "optimal_guaranteed": true,
-            "calc_ms": 0.5,
+            "calc_ms": 0.3,
             "vehicles": [
               {
                 "id": "V1",
@@ -2962,7 +3324,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.5,
+          "calc_ms": 0.3,
           "urgent": 2,
           "mass": 65.0,
           "time": 40.0,
@@ -3441,6 +3803,207 @@
                 "scenario": "3"
               },
               "created_at": "2026-12-04T18:22:40.608518"
+            },
+            {
+              "id": 51,
+              "kind": "recovery_applied",
+              "data": {
+                "version": 50,
+                "dimension": "time_limit",
+                "truck_id": "V2"
+              },
+              "created_at": "2026-12-04T18:22:40.709081"
+            },
+            {
+              "id": 52,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "4"
+              },
+              "created_at": "2026-12-04T18:22:40.740020"
+            },
+            {
+              "id": 53,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-04T18:22:41.892992"
+            },
+            {
+              "id": 54,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-04T18:22:41.972778"
+            },
+            {
+              "id": 55,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-04T18:23:51.576959"
+            },
+            {
+              "id": 56,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T05:14:37.900889"
+            },
+            {
+              "id": 57,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:14:37.992872"
+            },
+            {
+              "id": 58,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:14:38.028004"
+            },
+            {
+              "id": 59,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "3"
+              },
+              "created_at": "2026-12-05T05:14:38.056683"
+            },
+            {
+              "id": 60,
+              "kind": "recovery_applied",
+              "data": {
+                "version": 59,
+                "dimension": "time_limit",
+                "truck_id": "V2"
+              },
+              "created_at": "2026-12-05T05:14:38.199648"
+            },
+            {
+              "id": 61,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "4"
+              },
+              "created_at": "2026-12-05T05:14:38.232185"
+            },
+            {
+              "id": 62,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-05T05:14:39.318693"
+            },
+            {
+              "id": 63,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:14:39.413230"
+            },
+            {
+              "id": 64,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:15:36.748853"
+            },
+            {
+              "id": 65,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:20:37.617249"
+            },
+            {
+              "id": 66,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:21:05.162174"
+            },
+            {
+              "id": 67,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "B",
+                "vehicle_id": "V2",
+                "actual_mass_kg": 20.0,
+                "actual_minutes": 20.0
+              },
+              "created_at": "2026-12-05T05:21:32.563341"
+            },
+            {
+              "id": 68,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "C",
+                "vehicle_id": "V2",
+                "actual_mass_kg": 25.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:21:40.172705"
+            },
+            {
+              "id": 69,
+              "kind": "shift_completed",
+              "data": {},
+              "created_at": "2026-12-05T05:21:45.494535"
+            },
+            {
+              "id": 70,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T05:23:00.378169"
+            },
+            {
+              "id": 71,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:23:00.412887"
+            },
+            {
+              "id": 72,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:23:00.441370"
+            },
+            {
+              "id": 73,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "3"
+              },
+              "created_at": "2026-12-05T05:23:00.469249"
             }
           ],
           "demo_id": "3",
@@ -3532,16 +4095,36 @@
             "V2: mass, time (добавление к текущему плану)"
           ]
         },
+        "rejection_text": {
+          "D": [
+            "V1: масса: нужно 10 кг, осталось 0 кг; время: нужно 10 мин, осталось 5 мин",
+            "V2: масса: нужно 10 кг, осталось 0 кг; время: нужно 10 мин, осталось 0 мин"
+          ]
+        },
+        "empty_reason": null,
+        "limits": {
+          "V1": {
+            "mass_kg": 30.0,
+            "time_min": 20.0,
+            "available": true
+          },
+          "V2": {
+            "mass_kg": 45.0,
+            "time_min": 35.0,
+            "available": true
+          }
+        },
         "objective": {
           "urgent_count": 3,
           "total_mass_kg": 75.0,
           "total_minutes": 50.0
         },
-        "version": 51,
+        "version": 74,
         "model": "exact",
         "calc_ms": 0.3,
         "optimal_guaranteed": true,
         "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+        "solver": "auto",
         "demo": {
           "demo_id": "3",
           "title": "Поломка и восстановление",
@@ -3778,16 +4361,40 @@
             "V2: mass, time (добавление к текущему плану)"
           ]
         },
+        "rejection_text": {
+          "A": [
+            "V1: масса: нужно 4 кг, осталось 0 кг; время: нужно 4 мин, осталось 0 мин",
+            "V2: масса: нужно 4 кг, осталось 0 кг; время: нужно 4 мин, осталось 0 мин"
+          ],
+          "E": [
+            "V1: масса: нужно 30 кг, осталось 0 кг; время: нужно 30 мин, осталось 0 мин",
+            "V2: масса: нужно 30 кг, осталось 0 кг; время: нужно 30 мин, осталось 0 мин"
+          ]
+        },
+        "empty_reason": null,
+        "limits": {
+          "V1": {
+            "mass_kg": 6.0,
+            "time_min": 6.0,
+            "available": true
+          },
+          "V2": {
+            "mass_kg": 10.0,
+            "time_min": 10.0,
+            "available": true
+          }
+        },
         "objective": {
           "urgent_count": 3,
           "total_mass_kg": 16.0,
           "total_minutes": 16.0
         },
-        "version": 52,
+        "version": 75,
         "model": "exact",
         "calc_ms": 0.5,
         "optimal_guaranteed": true,
         "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+        "solver": "auto",
         "demo": {
           "demo_id": "4",
           "title": "Сравнение A/B/C",
@@ -4040,7 +4647,7 @@
             "urgent": 3,
             "mass_kg": 15,
             "time_min": 15,
-            "calc_ms": 0.4,
+            "calc_ms": 0.7,
             "loss_vs_C": {
               "urgent": 0,
               "mass_kg": 1,
@@ -4075,7 +4682,7 @@
             "urgent": 3,
             "mass_kg": 16,
             "time_min": 16,
-            "calc_ms": 0.4,
+            "calc_ms": 0.6,
             "model": "exact",
             "loss_vs_C": {
               "urgent": 0,
@@ -4090,7 +4697,7 @@
           "B": "сначала лучший рейс последней машины, затем предыдущей по оставшимся точкам",
           "C": "совместная оптимизация всех машин (как plan)"
         },
-        "source_version": 52
+        "source_version": 75
       }
     },
     {
@@ -4154,8 +4761,8 @@
           "traffic_common_share": 0.0,
           "served_known_exactly": true
         },
-        "calc_ms": 31.0,
-        "source_version": 52
+        "calc_ms": 5.8,
+        "source_version": 75
       }
     },
     {
@@ -4222,7 +4829,7 @@
             }
           ],
           "completed": [],
-          "version": 52
+          "version": 75
         },
         "plan": {
           "trucks": [
@@ -4348,7 +4955,7 @@
               }
             ],
             "completed": [],
-            "version": 52
+            "version": 75
           },
           "core": {
             "ok": true,
@@ -5024,6 +5631,207 @@
                 "scenario": "4"
               },
               "created_at": "2026-12-04T18:22:40.740020"
+            },
+            {
+              "id": 53,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-04T18:22:41.892992"
+            },
+            {
+              "id": 54,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-04T18:22:41.972778"
+            },
+            {
+              "id": 55,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-04T18:23:51.576959"
+            },
+            {
+              "id": 56,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T05:14:37.900889"
+            },
+            {
+              "id": 57,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:14:37.992872"
+            },
+            {
+              "id": 58,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:14:38.028004"
+            },
+            {
+              "id": 59,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "3"
+              },
+              "created_at": "2026-12-05T05:14:38.056683"
+            },
+            {
+              "id": 60,
+              "kind": "recovery_applied",
+              "data": {
+                "version": 59,
+                "dimension": "time_limit",
+                "truck_id": "V2"
+              },
+              "created_at": "2026-12-05T05:14:38.199648"
+            },
+            {
+              "id": 61,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "4"
+              },
+              "created_at": "2026-12-05T05:14:38.232185"
+            },
+            {
+              "id": 62,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-05T05:14:39.318693"
+            },
+            {
+              "id": 63,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:14:39.413230"
+            },
+            {
+              "id": 64,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:15:36.748853"
+            },
+            {
+              "id": 65,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:20:37.617249"
+            },
+            {
+              "id": 66,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:21:05.162174"
+            },
+            {
+              "id": 67,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "B",
+                "vehicle_id": "V2",
+                "actual_mass_kg": 20.0,
+                "actual_minutes": 20.0
+              },
+              "created_at": "2026-12-05T05:21:32.563341"
+            },
+            {
+              "id": 68,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "C",
+                "vehicle_id": "V2",
+                "actual_mass_kg": 25.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:21:40.172705"
+            },
+            {
+              "id": 69,
+              "kind": "shift_completed",
+              "data": {},
+              "created_at": "2026-12-05T05:21:45.494535"
+            },
+            {
+              "id": 70,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T05:23:00.378169"
+            },
+            {
+              "id": 71,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:23:00.412887"
+            },
+            {
+              "id": 72,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:23:00.441370"
+            },
+            {
+              "id": 73,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "3"
+              },
+              "created_at": "2026-12-05T05:23:00.469249"
+            },
+            {
+              "id": 74,
+              "kind": "recovery_applied",
+              "data": {
+                "version": 73,
+                "dimension": "time_limit",
+                "truck_id": "V2"
+              },
+              "created_at": "2026-12-05T05:23:00.554070"
+            },
+            {
+              "id": 75,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "4"
+              },
+              "created_at": "2026-12-05T05:23:00.587265"
             }
           ],
           "demo_id": "4",
@@ -5047,20 +5855,20 @@
           "mass_kg": 4.0,
           "trip_minutes": 4.0,
           "urgent": true,
-          "x": -13.598,
+          "x": -16.942,
           "y": 0.0,
-          "z": -10.079,
+          "z": -15.547,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.598,
+            "x": -16.942,
             "y": 0.0,
-            "z": -10.079
+            "z": -15.547
           }
         },
         {
@@ -5071,20 +5879,20 @@
           "mass_kg": 6.0,
           "trip_minutes": 6.0,
           "urgent": true,
-          "x": 0.277,
+          "x": -14.181,
           "y": 0.0,
-          "z": -10.057,
+          "z": -15.534,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 0.277,
+            "x": -14.181,
             "y": 0.0,
-            "z": -10.057
+            "z": -15.534
           }
         },
         {
@@ -5095,20 +5903,20 @@
           "mass_kg": 5.0,
           "trip_minutes": 5.0,
           "urgent": true,
-          "x": 13.848,
+          "x": -11.551,
           "y": 0.0,
-          "z": -10.094,
+          "z": -15.556,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.848,
+            "x": -11.551,
             "y": 0.0,
-            "z": -10.094
+            "z": -15.556
           }
         },
         {
@@ -5119,20 +5927,20 @@
           "mass_kg": 5.0,
           "trip_minutes": 5.0,
           "urgent": true,
-          "x": -13.654,
+          "x": -9.166,
           "y": 0.0,
-          "z": -6.835,
+          "z": -15.521,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.654,
+            "x": -9.166,
             "y": 0.0,
-            "z": -6.835
+            "z": -15.521
           }
         },
         {
@@ -5143,20 +5951,20 @@
           "mass_kg": 30.0,
           "trip_minutes": 30.0,
           "urgent": false,
-          "x": 0.094,
+          "x": -6.46,
           "y": 0.0,
-          "z": -6.968,
+          "z": -15.601,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 0.094,
+            "x": -6.46,
             "y": 0.0,
-            "z": -6.968
+            "z": -15.601
           }
         }
       ]
@@ -5244,7 +6052,7 @@
             }
           ],
           "completed": [],
-          "version": 52
+          "version": 75
         },
         "plan": {
           "trucks": [
@@ -5370,7 +6178,7 @@
               }
             ],
             "completed": [],
-            "version": 52
+            "version": 75
           },
           "core": {
             "ok": true,
@@ -6046,6 +6854,207 @@
                 "scenario": "4"
               },
               "created_at": "2026-12-04T18:22:40.740020"
+            },
+            {
+              "id": 53,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-04T18:22:41.892992"
+            },
+            {
+              "id": 54,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-04T18:22:41.972778"
+            },
+            {
+              "id": 55,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-04T18:23:51.576959"
+            },
+            {
+              "id": 56,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T05:14:37.900889"
+            },
+            {
+              "id": 57,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:14:37.992872"
+            },
+            {
+              "id": 58,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:14:38.028004"
+            },
+            {
+              "id": 59,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "3"
+              },
+              "created_at": "2026-12-05T05:14:38.056683"
+            },
+            {
+              "id": 60,
+              "kind": "recovery_applied",
+              "data": {
+                "version": 59,
+                "dimension": "time_limit",
+                "truck_id": "V2"
+              },
+              "created_at": "2026-12-05T05:14:38.199648"
+            },
+            {
+              "id": 61,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "4"
+              },
+              "created_at": "2026-12-05T05:14:38.232185"
+            },
+            {
+              "id": 62,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-05T05:14:39.318693"
+            },
+            {
+              "id": 63,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:14:39.413230"
+            },
+            {
+              "id": 64,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:15:36.748853"
+            },
+            {
+              "id": 65,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:20:37.617249"
+            },
+            {
+              "id": 66,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:21:05.162174"
+            },
+            {
+              "id": 67,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "B",
+                "vehicle_id": "V2",
+                "actual_mass_kg": 20.0,
+                "actual_minutes": 20.0
+              },
+              "created_at": "2026-12-05T05:21:32.563341"
+            },
+            {
+              "id": 68,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "C",
+                "vehicle_id": "V2",
+                "actual_mass_kg": 25.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:21:40.172705"
+            },
+            {
+              "id": 69,
+              "kind": "shift_completed",
+              "data": {},
+              "created_at": "2026-12-05T05:21:45.494535"
+            },
+            {
+              "id": 70,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T05:23:00.378169"
+            },
+            {
+              "id": 71,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:23:00.412887"
+            },
+            {
+              "id": 72,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:23:00.441370"
+            },
+            {
+              "id": 73,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "3"
+              },
+              "created_at": "2026-12-05T05:23:00.469249"
+            },
+            {
+              "id": 74,
+              "kind": "recovery_applied",
+              "data": {
+                "version": 73,
+                "dimension": "time_limit",
+                "truck_id": "V2"
+              },
+              "created_at": "2026-12-05T05:23:00.554070"
+            },
+            {
+              "id": 75,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "4"
+              },
+              "created_at": "2026-12-05T05:23:00.587265"
             }
           ],
           "demo_id": "4",
@@ -6735,16 +7744,396 @@
             "V6: mass, time (добавление к текущему плану)"
           ]
         },
+        "rejection_text": {
+          "P000": [
+            "V1: масса: нужно 3 кг, осталось 0 кг",
+            "V2: масса: нужно 3 кг, осталось 1 кг",
+            "V3: масса: нужно 3 кг, осталось 0 кг",
+            "V4: масса: нужно 3 кг, осталось 0 кг",
+            "V5: масса: нужно 3 кг, осталось 0 кг",
+            "V6: масса: нужно 3 кг, осталось 0 кг; время: нужно 2 мин, осталось 1 мин"
+          ],
+          "P003": [
+            "V1: масса: нужно 6 кг, осталось 0 кг; время: нужно 5 мин, осталось 4 мин",
+            "V2: масса: нужно 6 кг, осталось 1 кг; время: нужно 5 мин, осталось 2 мин",
+            "V3: масса: нужно 6 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V4: масса: нужно 6 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V5: масса: нужно 6 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V6: масса: нужно 6 кг, осталось 0 кг; время: нужно 5 мин, осталось 1 мин"
+          ],
+          "P006": [
+            "V1: масса: нужно 9 кг, осталось 0 кг; время: нужно 8 мин, осталось 4 мин",
+            "V2: масса: нужно 9 кг, осталось 1 кг; время: нужно 8 мин, осталось 2 мин",
+            "V3: масса: нужно 9 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V4: масса: нужно 9 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V5: масса: нужно 9 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V6: масса: нужно 9 кг, осталось 0 кг; время: нужно 8 мин, осталось 1 мин"
+          ],
+          "P008": [
+            "V1: масса: нужно 11 кг, осталось 0 кг; время: нужно 10 мин, осталось 4 мин",
+            "V2: масса: нужно 11 кг, осталось 1 кг; время: нужно 10 мин, осталось 2 мин",
+            "V3: масса: нужно 11 кг, осталось 0 кг; время: нужно 10 мин, осталось 2 мин",
+            "V4: масса: нужно 11 кг, осталось 0 кг; время: нужно 10 мин, осталось 2 мин",
+            "V5: масса: нужно 11 кг, осталось 0 кг; время: нужно 10 мин, осталось 2 мин",
+            "V6: масса: нужно 11 кг, осталось 0 кг; время: нужно 10 мин, осталось 1 мин"
+          ],
+          "P009": [
+            "V1: масса: нужно 12 кг, осталось 0 кг",
+            "V2: масса: нужно 12 кг, осталось 1 кг",
+            "V3: масса: нужно 12 кг, осталось 0 кг",
+            "V4: масса: нужно 12 кг, осталось 0 кг",
+            "V5: масса: нужно 12 кг, осталось 0 кг",
+            "V6: масса: нужно 12 кг, осталось 0 кг; время: нужно 2 мин, осталось 1 мин"
+          ],
+          "P012": [
+            "V1: масса: нужно 3 кг, осталось 0 кг; время: нужно 5 мин, осталось 4 мин",
+            "V2: масса: нужно 3 кг, осталось 1 кг; время: нужно 5 мин, осталось 2 мин",
+            "V3: масса: нужно 3 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V4: масса: нужно 3 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V5: масса: нужно 3 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V6: масса: нужно 3 кг, осталось 0 кг; время: нужно 5 мин, осталось 1 мин"
+          ],
+          "P015": [
+            "V1: масса: нужно 6 кг, осталось 0 кг; время: нужно 8 мин, осталось 4 мин",
+            "V2: масса: нужно 6 кг, осталось 1 кг; время: нужно 8 мин, осталось 2 мин",
+            "V3: масса: нужно 6 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V4: масса: нужно 6 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V5: масса: нужно 6 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V6: масса: нужно 6 кг, осталось 0 кг; время: нужно 8 мин, осталось 1 мин"
+          ],
+          "P018": [
+            "V1: масса: нужно 9 кг, осталось 0 кг",
+            "V2: масса: нужно 9 кг, осталось 1 кг",
+            "V3: масса: нужно 9 кг, осталось 0 кг",
+            "V4: масса: нужно 9 кг, осталось 0 кг",
+            "V5: масса: нужно 9 кг, осталось 0 кг",
+            "V6: масса: нужно 9 кг, осталось 0 кг; время: нужно 2 мин, осталось 1 мин"
+          ],
+          "P021": [
+            "V1: масса: нужно 12 кг, осталось 0 кг; время: нужно 5 мин, осталось 4 мин",
+            "V2: масса: нужно 12 кг, осталось 1 кг; время: нужно 5 мин, осталось 2 мин",
+            "V3: масса: нужно 12 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V4: масса: нужно 12 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V5: масса: нужно 12 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V6: масса: нужно 12 кг, осталось 0 кг; время: нужно 5 мин, осталось 1 мин"
+          ],
+          "P023": [
+            "V1: масса: нужно 14 кг, осталось 0 кг; время: нужно 7 мин, осталось 4 мин",
+            "V2: масса: нужно 14 кг, осталось 1 кг; время: нужно 7 мин, осталось 2 мин",
+            "V3: масса: нужно 14 кг, осталось 0 кг; время: нужно 7 мин, осталось 2 мин",
+            "V4: масса: нужно 14 кг, осталось 0 кг; время: нужно 7 мин, осталось 2 мин",
+            "V5: масса: нужно 14 кг, осталось 0 кг; время: нужно 7 мин, осталось 2 мин",
+            "V6: масса: нужно 14 кг, осталось 0 кг; время: нужно 7 мин, осталось 1 мин"
+          ],
+          "P024": [
+            "V1: масса: нужно 3 кг, осталось 0 кг; время: нужно 8 мин, осталось 4 мин",
+            "V2: масса: нужно 3 кг, осталось 1 кг; время: нужно 8 мин, осталось 2 мин",
+            "V3: масса: нужно 3 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V4: масса: нужно 3 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V5: масса: нужно 3 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V6: масса: нужно 3 кг, осталось 0 кг; время: нужно 8 мин, осталось 1 мин"
+          ],
+          "P027": [
+            "V1: масса: нужно 6 кг, осталось 0 кг",
+            "V2: масса: нужно 6 кг, осталось 1 кг",
+            "V3: масса: нужно 6 кг, осталось 0 кг",
+            "V4: масса: нужно 6 кг, осталось 0 кг",
+            "V5: масса: нужно 6 кг, осталось 0 кг",
+            "V6: масса: нужно 6 кг, осталось 0 кг; время: нужно 2 мин, осталось 1 мин"
+          ],
+          "P030": [
+            "V1: масса: нужно 9 кг, осталось 0 кг; время: нужно 5 мин, осталось 4 мин",
+            "V2: масса: нужно 9 кг, осталось 1 кг; время: нужно 5 мин, осталось 2 мин",
+            "V3: масса: нужно 9 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V4: масса: нужно 9 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V5: масса: нужно 9 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V6: масса: нужно 9 кг, осталось 0 кг; время: нужно 5 мин, осталось 1 мин"
+          ],
+          "P033": [
+            "V1: масса: нужно 12 кг, осталось 0 кг; время: нужно 8 мин, осталось 4 мин",
+            "V2: масса: нужно 12 кг, осталось 1 кг; время: нужно 8 мин, осталось 2 мин",
+            "V3: масса: нужно 12 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V4: масса: нужно 12 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V5: масса: нужно 12 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V6: масса: нужно 12 кг, осталось 0 кг; время: нужно 8 мин, осталось 1 мин"
+          ],
+          "P035": [
+            "V1: масса: нужно 14 кг, осталось 0 кг; время: нужно 10 мин, осталось 4 мин",
+            "V2: масса: нужно 14 кг, осталось 1 кг; время: нужно 10 мин, осталось 2 мин",
+            "V3: масса: нужно 14 кг, осталось 0 кг; время: нужно 10 мин, осталось 2 мин",
+            "V4: масса: нужно 14 кг, осталось 0 кг; время: нужно 10 мин, осталось 2 мин",
+            "V5: масса: нужно 14 кг, осталось 0 кг; время: нужно 10 мин, осталось 2 мин",
+            "V6: масса: нужно 14 кг, осталось 0 кг; время: нужно 10 мин, осталось 1 мин"
+          ],
+          "P036": [
+            "V1: масса: нужно 3 кг, осталось 0 кг",
+            "V2: масса: нужно 3 кг, осталось 1 кг",
+            "V3: масса: нужно 3 кг, осталось 0 кг",
+            "V4: масса: нужно 3 кг, осталось 0 кг",
+            "V5: масса: нужно 3 кг, осталось 0 кг",
+            "V6: масса: нужно 3 кг, осталось 0 кг; время: нужно 2 мин, осталось 1 мин"
+          ],
+          "P039": [
+            "V1: масса: нужно 6 кг, осталось 0 кг; время: нужно 5 мин, осталось 4 мин",
+            "V2: масса: нужно 6 кг, осталось 1 кг; время: нужно 5 мин, осталось 2 мин",
+            "V3: масса: нужно 6 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V4: масса: нужно 6 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V5: масса: нужно 6 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V6: масса: нужно 6 кг, осталось 0 кг; время: нужно 5 мин, осталось 1 мин"
+          ],
+          "P042": [
+            "V1: масса: нужно 9 кг, осталось 0 кг; время: нужно 8 мин, осталось 4 мин",
+            "V2: масса: нужно 9 кг, осталось 1 кг; время: нужно 8 мин, осталось 2 мин",
+            "V3: масса: нужно 9 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V4: масса: нужно 9 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V5: масса: нужно 9 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V6: масса: нужно 9 кг, осталось 0 кг; время: нужно 8 мин, осталось 1 мин"
+          ],
+          "P043": [
+            "V1: масса: нужно 10 кг, осталось 0 кг; время: нужно 9 мин, осталось 4 мин",
+            "V2: масса: нужно 10 кг, осталось 1 кг; время: нужно 9 мин, осталось 2 мин",
+            "V3: масса: нужно 10 кг, осталось 0 кг; время: нужно 9 мин, осталось 2 мин",
+            "V4: масса: нужно 10 кг, осталось 0 кг; время: нужно 9 мин, осталось 2 мин",
+            "V5: масса: нужно 10 кг, осталось 0 кг; время: нужно 9 мин, осталось 2 мин",
+            "V6: масса: нужно 10 кг, осталось 0 кг; время: нужно 9 мин, осталось 1 мин"
+          ],
+          "P044": [
+            "V1: масса: нужно 11 кг, осталось 0 кг; время: нужно 10 мин, осталось 4 мин",
+            "V2: масса: нужно 11 кг, осталось 1 кг; время: нужно 10 мин, осталось 2 мин",
+            "V3: масса: нужно 11 кг, осталось 0 кг; время: нужно 10 мин, осталось 2 мин",
+            "V4: масса: нужно 11 кг, осталось 0 кг; время: нужно 10 мин, осталось 2 мин",
+            "V5: масса: нужно 11 кг, осталось 0 кг; время: нужно 10 мин, осталось 2 мин",
+            "V6: масса: нужно 11 кг, осталось 0 кг; время: нужно 10 мин, осталось 1 мин"
+          ],
+          "P045": [
+            "V1: масса: нужно 12 кг, осталось 0 кг",
+            "V2: масса: нужно 12 кг, осталось 1 кг",
+            "V3: масса: нужно 12 кг, осталось 0 кг",
+            "V4: масса: нужно 12 кг, осталось 0 кг",
+            "V5: масса: нужно 12 кг, осталось 0 кг",
+            "V6: масса: нужно 12 кг, осталось 0 кг; время: нужно 2 мин, осталось 1 мин"
+          ],
+          "P048": [
+            "V1: масса: нужно 3 кг, осталось 0 кг; время: нужно 5 мин, осталось 4 мин",
+            "V2: масса: нужно 3 кг, осталось 1 кг; время: нужно 5 мин, осталось 2 мин",
+            "V3: масса: нужно 3 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V4: масса: нужно 3 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V5: масса: нужно 3 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V6: масса: нужно 3 кг, осталось 0 кг; время: нужно 5 мин, осталось 1 мин"
+          ],
+          "P051": [
+            "V1: масса: нужно 6 кг, осталось 0 кг; время: нужно 8 мин, осталось 4 мин",
+            "V2: масса: нужно 6 кг, осталось 1 кг; время: нужно 8 мин, осталось 2 мин",
+            "V3: масса: нужно 6 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V4: масса: нужно 6 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V5: масса: нужно 6 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V6: масса: нужно 6 кг, осталось 0 кг; время: нужно 8 мин, осталось 1 мин"
+          ],
+          "P054": [
+            "V1: масса: нужно 9 кг, осталось 0 кг",
+            "V2: масса: нужно 9 кг, осталось 1 кг",
+            "V3: масса: нужно 9 кг, осталось 0 кг",
+            "V4: масса: нужно 9 кг, осталось 0 кг",
+            "V5: масса: нужно 9 кг, осталось 0 кг",
+            "V6: масса: нужно 9 кг, осталось 0 кг; время: нужно 2 мин, осталось 1 мин"
+          ],
+          "P057": [
+            "V1: масса: нужно 12 кг, осталось 0 кг; время: нужно 5 мин, осталось 4 мин",
+            "V2: масса: нужно 12 кг, осталось 1 кг; время: нужно 5 мин, осталось 2 мин",
+            "V3: масса: нужно 12 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V4: масса: нужно 12 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V5: масса: нужно 12 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V6: масса: нужно 12 кг, осталось 0 кг; время: нужно 5 мин, осталось 1 мин"
+          ],
+          "P060": [
+            "V1: масса: нужно 3 кг, осталось 0 кг; время: нужно 8 мин, осталось 4 мин",
+            "V2: масса: нужно 3 кг, осталось 1 кг; время: нужно 8 мин, осталось 2 мин",
+            "V3: масса: нужно 3 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V4: масса: нужно 3 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V5: масса: нужно 3 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V6: масса: нужно 3 кг, осталось 0 кг; время: нужно 8 мин, осталось 1 мин"
+          ],
+          "P063": [
+            "V1: масса: нужно 6 кг, осталось 0 кг",
+            "V2: масса: нужно 6 кг, осталось 1 кг",
+            "V3: масса: нужно 6 кг, осталось 0 кг",
+            "V4: масса: нужно 6 кг, осталось 0 кг",
+            "V5: масса: нужно 6 кг, осталось 0 кг",
+            "V6: масса: нужно 6 кг, осталось 0 кг; время: нужно 2 мин, осталось 1 мин"
+          ],
+          "P066": [
+            "V1: масса: нужно 9 кг, осталось 0 кг; время: нужно 5 мин, осталось 4 мин",
+            "V2: масса: нужно 9 кг, осталось 1 кг; время: нужно 5 мин, осталось 2 мин",
+            "V3: масса: нужно 9 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V4: масса: нужно 9 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V5: масса: нужно 9 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V6: масса: нужно 9 кг, осталось 0 кг; время: нужно 5 мин, осталось 1 мин"
+          ],
+          "P069": [
+            "V1: масса: нужно 12 кг, осталось 0 кг; время: нужно 8 мин, осталось 4 мин",
+            "V2: масса: нужно 12 кг, осталось 1 кг; время: нужно 8 мин, осталось 2 мин",
+            "V3: масса: нужно 12 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V4: масса: нужно 12 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V5: масса: нужно 12 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V6: масса: нужно 12 кг, осталось 0 кг; время: нужно 8 мин, осталось 1 мин"
+          ],
+          "P071": [
+            "V1: масса: нужно 14 кг, осталось 0 кг; время: нужно 10 мин, осталось 4 мин",
+            "V2: масса: нужно 14 кг, осталось 1 кг; время: нужно 10 мин, осталось 2 мин",
+            "V3: масса: нужно 14 кг, осталось 0 кг; время: нужно 10 мин, осталось 2 мин",
+            "V4: масса: нужно 14 кг, осталось 0 кг; время: нужно 10 мин, осталось 2 мин",
+            "V5: масса: нужно 14 кг, осталось 0 кг; время: нужно 10 мин, осталось 2 мин",
+            "V6: масса: нужно 14 кг, осталось 0 кг; время: нужно 10 мин, осталось 1 мин"
+          ],
+          "P072": [
+            "V1: масса: нужно 3 кг, осталось 0 кг",
+            "V2: масса: нужно 3 кг, осталось 1 кг",
+            "V3: масса: нужно 3 кг, осталось 0 кг",
+            "V4: масса: нужно 3 кг, осталось 0 кг",
+            "V5: масса: нужно 3 кг, осталось 0 кг",
+            "V6: масса: нужно 3 кг, осталось 0 кг; время: нужно 2 мин, осталось 1 мин"
+          ],
+          "P075": [
+            "V1: масса: нужно 6 кг, осталось 0 кг; время: нужно 5 мин, осталось 4 мин",
+            "V2: масса: нужно 6 кг, осталось 1 кг; время: нужно 5 мин, осталось 2 мин",
+            "V3: масса: нужно 6 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V4: масса: нужно 6 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V5: масса: нужно 6 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V6: масса: нужно 6 кг, осталось 0 кг; время: нужно 5 мин, осталось 1 мин"
+          ],
+          "P078": [
+            "V1: масса: нужно 9 кг, осталось 0 кг; время: нужно 8 мин, осталось 4 мин",
+            "V2: масса: нужно 9 кг, осталось 1 кг; время: нужно 8 мин, осталось 2 мин",
+            "V3: масса: нужно 9 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V4: масса: нужно 9 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V5: масса: нужно 9 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V6: масса: нужно 9 кг, осталось 0 кг; время: нужно 8 мин, осталось 1 мин"
+          ],
+          "P080": [
+            "V1: масса: нужно 11 кг, осталось 0 кг; время: нужно 10 мин, осталось 4 мин",
+            "V2: масса: нужно 11 кг, осталось 1 кг; время: нужно 10 мин, осталось 2 мин",
+            "V3: масса: нужно 11 кг, осталось 0 кг; время: нужно 10 мин, осталось 2 мин",
+            "V4: масса: нужно 11 кг, осталось 0 кг; время: нужно 10 мин, осталось 2 мин",
+            "V5: масса: нужно 11 кг, осталось 0 кг; время: нужно 10 мин, осталось 2 мин",
+            "V6: масса: нужно 11 кг, осталось 0 кг; время: нужно 10 мин, осталось 1 мин"
+          ],
+          "P081": [
+            "V1: масса: нужно 12 кг, осталось 0 кг",
+            "V2: масса: нужно 12 кг, осталось 1 кг",
+            "V3: масса: нужно 12 кг, осталось 0 кг",
+            "V4: масса: нужно 12 кг, осталось 0 кг",
+            "V5: масса: нужно 12 кг, осталось 0 кг",
+            "V6: масса: нужно 12 кг, осталось 0 кг; время: нужно 2 мин, осталось 1 мин"
+          ],
+          "P084": [
+            "V1: масса: нужно 3 кг, осталось 0 кг; время: нужно 5 мин, осталось 4 мин",
+            "V2: масса: нужно 3 кг, осталось 1 кг; время: нужно 5 мин, осталось 2 мин",
+            "V3: масса: нужно 3 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V4: масса: нужно 3 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V5: масса: нужно 3 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V6: масса: нужно 3 кг, осталось 0 кг; время: нужно 5 мин, осталось 1 мин"
+          ],
+          "P087": [
+            "V1: масса: нужно 6 кг, осталось 0 кг; время: нужно 8 мин, осталось 4 мин",
+            "V2: масса: нужно 6 кг, осталось 1 кг; время: нужно 8 мин, осталось 2 мин",
+            "V3: масса: нужно 6 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V4: масса: нужно 6 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V5: масса: нужно 6 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V6: масса: нужно 6 кг, осталось 0 кг; время: нужно 8 мин, осталось 1 мин"
+          ],
+          "P088": [
+            "V1: масса: нужно 7 кг, осталось 0 кг; время: нужно 9 мин, осталось 4 мин",
+            "V2: масса: нужно 7 кг, осталось 1 кг; время: нужно 9 мин, осталось 2 мин",
+            "V3: масса: нужно 7 кг, осталось 0 кг; время: нужно 9 мин, осталось 2 мин",
+            "V4: масса: нужно 7 кг, осталось 0 кг; время: нужно 9 мин, осталось 2 мин",
+            "V5: масса: нужно 7 кг, осталось 0 кг; время: нужно 9 мин, осталось 2 мин",
+            "V6: масса: нужно 7 кг, осталось 0 кг; время: нужно 9 мин, осталось 1 мин"
+          ],
+          "P090": [
+            "V1: масса: нужно 9 кг, осталось 0 кг",
+            "V2: масса: нужно 9 кг, осталось 1 кг",
+            "V3: масса: нужно 9 кг, осталось 0 кг",
+            "V4: масса: нужно 9 кг, осталось 0 кг",
+            "V5: масса: нужно 9 кг, осталось 0 кг",
+            "V6: масса: нужно 9 кг, осталось 0 кг; время: нужно 2 мин, осталось 1 мин"
+          ],
+          "P093": [
+            "V1: масса: нужно 12 кг, осталось 0 кг; время: нужно 5 мин, осталось 4 мин",
+            "V2: масса: нужно 12 кг, осталось 1 кг; время: нужно 5 мин, осталось 2 мин",
+            "V3: масса: нужно 12 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V4: масса: нужно 12 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V5: масса: нужно 12 кг, осталось 0 кг; время: нужно 5 мин, осталось 2 мин",
+            "V6: масса: нужно 12 кг, осталось 0 кг; время: нужно 5 мин, осталось 1 мин"
+          ],
+          "P095": [
+            "V1: масса: нужно 14 кг, осталось 0 кг; время: нужно 7 мин, осталось 4 мин",
+            "V2: масса: нужно 14 кг, осталось 1 кг; время: нужно 7 мин, осталось 2 мин",
+            "V3: масса: нужно 14 кг, осталось 0 кг; время: нужно 7 мин, осталось 2 мин",
+            "V4: масса: нужно 14 кг, осталось 0 кг; время: нужно 7 мин, осталось 2 мин",
+            "V5: масса: нужно 14 кг, осталось 0 кг; время: нужно 7 мин, осталось 2 мин",
+            "V6: масса: нужно 14 кг, осталось 0 кг; время: нужно 7 мин, осталось 1 мин"
+          ],
+          "P096": [
+            "V1: масса: нужно 3 кг, осталось 0 кг; время: нужно 8 мин, осталось 4 мин",
+            "V2: масса: нужно 3 кг, осталось 1 кг; время: нужно 8 мин, осталось 2 мин",
+            "V3: масса: нужно 3 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V4: масса: нужно 3 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V5: масса: нужно 3 кг, осталось 0 кг; время: нужно 8 мин, осталось 2 мин",
+            "V6: масса: нужно 3 кг, осталось 0 кг; время: нужно 8 мин, осталось 1 мин"
+          ],
+          "P099": [
+            "V1: масса: нужно 6 кг, осталось 0 кг",
+            "V2: масса: нужно 6 кг, осталось 1 кг",
+            "V3: масса: нужно 6 кг, осталось 0 кг",
+            "V4: масса: нужно 6 кг, осталось 0 кг",
+            "V5: масса: нужно 6 кг, осталось 0 кг",
+            "V6: масса: нужно 6 кг, осталось 0 кг; время: нужно 2 мин, осталось 1 мин"
+          ]
+        },
+        "empty_reason": null,
+        "limits": {
+          "V1": {
+            "mass_kg": 80.0,
+            "time_min": 60.0,
+            "available": true
+          },
+          "V2": {
+            "mass_kg": 80.0,
+            "time_min": 60.0,
+            "available": true
+          },
+          "V3": {
+            "mass_kg": 80.0,
+            "time_min": 60.0,
+            "available": true
+          },
+          "V4": {
+            "mass_kg": 80.0,
+            "time_min": 60.0,
+            "available": true
+          },
+          "V5": {
+            "mass_kg": 80.0,
+            "time_min": 60.0,
+            "available": true
+          },
+          "V6": {
+            "mass_kg": 80.0,
+            "time_min": 60.0,
+            "available": true
+          }
+        },
         "objective": {
           "urgent_count": 57,
           "total_mass_kg": 479.0,
           "total_minutes": 347.0
         },
-        "version": 53,
+        "version": 76,
         "model": "nn_v2",
-        "calc_ms": 1014.0,
+        "calc_ms": 919.1,
         "optimal_guaranteed": false,
         "model_reason": "нейросеть v2 + доводка (бюджет 1 с): больше 40 свободных точек (100)",
+        "solver": "auto",
         "demo": {
           "demo_id": "100",
           "title": "Большая смена · 100 точек",
@@ -6757,7 +8146,7 @@
           "model": "nn_v2",
           "model_reason": "нейросеть v2 + доводка (бюджет 1 с): больше 40 свободных точек (100)",
           "optimal_guaranteed": false,
-          "calc_ms": 1014.0,
+          "calc_ms": 919.1,
           "vehicles": [
             {
               "id": "V1",
@@ -9242,20 +10631,20 @@
           "mass_kg": 3.0,
           "trip_minutes": 2.0,
           "urgent": false,
-          "x": -13.728,
+          "x": -16.998,
           "y": 0.0,
-          "z": -9.849,
+          "z": -15.41,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.728,
+            "x": -16.998,
             "y": 0.0,
-            "z": -9.849
+            "z": -15.41
           }
         },
         {
@@ -9266,20 +10655,20 @@
           "mass_kg": 4.0,
           "trip_minutes": 3.0,
           "urgent": true,
-          "x": -0.1,
+          "x": -14.343,
           "y": 0.0,
-          "z": -10.062,
+          "z": -15.537,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.1,
+            "x": -14.343,
             "y": 0.0,
-            "z": -10.062
+            "z": -15.537
           }
         },
         {
@@ -9290,20 +10679,20 @@
           "mass_kg": 5.0,
           "trip_minutes": 4.0,
           "urgent": true,
-          "x": 13.716,
+          "x": -11.608,
           "y": 0.0,
-          "z": -10.082,
+          "z": -15.549,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.716,
+            "x": -11.608,
             "y": 0.0,
-            "z": -10.082
+            "z": -15.549
           }
         },
         {
@@ -9314,20 +10703,20 @@
           "mass_kg": 6.0,
           "trip_minutes": 5.0,
           "urgent": false,
-          "x": -13.61,
+          "x": -9.147,
           "y": 0.0,
-          "z": -6.923,
+          "z": -15.574,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.61,
+            "x": -9.147,
             "y": 0.0,
-            "z": -6.923
+            "z": -15.574
           }
         },
         {
@@ -9338,20 +10727,20 @@
           "mass_kg": 7.0,
           "trip_minutes": 6.0,
           "urgent": true,
-          "x": 0.31,
+          "x": -6.367,
           "y": 0.0,
-          "z": -6.701,
+          "z": -15.441,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 0.31,
+            "x": -6.367,
             "y": 0.0,
-            "z": -6.701
+            "z": -15.441
           }
         },
         {
@@ -9362,20 +10751,20 @@
           "mass_kg": 8.0,
           "trip_minutes": 7.0,
           "urgent": true,
-          "x": 13.298,
+          "x": -3.987,
           "y": 0.0,
-          "z": -6.676,
+          "z": -15.425,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.298,
+            "x": -3.987,
             "y": 0.0,
-            "z": -6.676
+            "z": -15.425
           }
         },
         {
@@ -9386,20 +10775,20 @@
           "mass_kg": 9.0,
           "trip_minutes": 8.0,
           "urgent": false,
-          "x": -13.367,
+          "x": -1.243,
           "y": 0.0,
-          "z": -3.589,
+          "z": -15.493,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.367,
+            "x": -1.243,
             "y": 0.0,
-            "z": -3.589
+            "z": -15.493
           }
         },
         {
@@ -9410,20 +10799,20 @@
           "mass_kg": 10.0,
           "trip_minutes": 9.0,
           "urgent": true,
-          "x": 0.0,
+          "x": 1.3,
           "y": 0.0,
-          "z": -3.482,
+          "z": -15.429,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 0.0,
+            "x": 1.3,
             "y": 0.0,
-            "z": -3.482
+            "z": -15.429
           }
         },
         {
@@ -9434,20 +10823,20 @@
           "mass_kg": 11.0,
           "trip_minutes": 10.0,
           "urgent": true,
-          "x": 13.539,
+          "x": 3.917,
           "y": 0.0,
-          "z": -3.512,
+          "z": -15.447,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.539,
+            "x": 3.917,
             "y": 0.0,
-            "z": -3.512
+            "z": -15.447
           }
         },
         {
@@ -9458,20 +10847,20 @@
           "mass_kg": 12.0,
           "trip_minutes": 2.0,
           "urgent": false,
-          "x": -13.498,
+          "x": 6.501,
           "y": 0.0,
-          "z": -0.523,
+          "z": -15.574,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.498,
+            "x": 6.501,
             "y": 0.0,
-            "z": -0.523
+            "z": -15.574
           }
         },
         {
@@ -9482,20 +10871,20 @@
           "mass_kg": 13.0,
           "trip_minutes": 3.0,
           "urgent": true,
-          "x": -0.209,
+          "x": 9.01,
           "y": 0.0,
-          "z": -0.235,
+          "z": -15.401,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.209,
+            "x": 9.01,
             "y": 0.0,
-            "z": -0.235
+            "z": -15.401
           }
         },
         {
@@ -9506,20 +10895,20 @@
           "mass_kg": 14.0,
           "trip_minutes": 4.0,
           "urgent": true,
-          "x": 13.812,
+          "x": 11.834,
           "y": 0.0,
-          "z": -0.254,
+          "z": -15.412,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.812,
+            "x": 11.834,
             "y": 0.0,
-            "z": -0.254
+            "z": -15.412
           }
         },
         {
@@ -9530,20 +10919,20 @@
           "mass_kg": 3.0,
           "trip_minutes": 5.0,
           "urgent": false,
-          "x": -13.643,
+          "x": 14.239,
           "y": 0.0,
-          "z": 2.729,
+          "z": -15.542,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.643,
+            "x": 14.239,
             "y": 0.0,
-            "z": 2.729
+            "z": -15.542
           }
         },
         {
@@ -9554,20 +10943,20 @@
           "mass_kg": 4.0,
           "trip_minutes": 6.0,
           "urgent": true,
-          "x": 0.28,
+          "x": 17.02,
           "y": 0.0,
-          "z": 2.571,
+          "z": -15.637,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 0.28,
+            "x": 17.02,
             "y": 0.0,
-            "z": 2.571
+            "z": -15.637
           }
         },
         {
@@ -9578,20 +10967,20 @@
           "mass_kg": 5.0,
           "trip_minutes": 7.0,
           "urgent": true,
-          "x": 13.607,
+          "x": -16.854,
           "y": 0.0,
-          "z": 2.76,
+          "z": -12.924,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.607,
+            "x": -16.854,
             "y": 0.0,
-            "z": 2.76
+            "z": -12.924
           }
         },
         {
@@ -9602,20 +10991,20 @@
           "mass_kg": 6.0,
           "trip_minutes": 8.0,
           "urgent": false,
-          "x": -13.493,
+          "x": -14.297,
           "y": 0.0,
-          "z": 6.135,
+          "z": -12.819,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.493,
+            "x": -14.297,
             "y": 0.0,
-            "z": 6.135
+            "z": -12.819
           }
         },
         {
@@ -9626,20 +11015,20 @@
           "mass_kg": 7.0,
           "trip_minutes": 9.0,
           "urgent": true,
-          "x": -0.307,
+          "x": -11.832,
           "y": 0.0,
-          "z": 6.171,
+          "z": -12.798,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.307,
+            "x": -11.832,
             "y": 0.0,
-            "z": 6.171
+            "z": -12.798
           }
         },
         {
@@ -9650,20 +11039,20 @@
           "mass_kg": 8.0,
           "trip_minutes": 10.0,
           "urgent": true,
-          "x": 13.715,
+          "x": -9.008,
           "y": 0.0,
-          "z": 6.202,
+          "z": -12.779,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.715,
+            "x": -9.008,
             "y": 0.0,
-            "z": 6.202
+            "z": -12.779
           }
         },
         {
@@ -9674,20 +11063,20 @@
           "mass_kg": 9.0,
           "trip_minutes": 2.0,
           "urgent": false,
-          "x": -13.359,
+          "x": -6.44,
           "y": 0.0,
-          "z": 9.219,
+          "z": -12.889,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.359,
+            "x": -6.44,
             "y": 0.0,
-            "z": 9.219
+            "z": -12.889
           }
         },
         {
@@ -9698,20 +11087,20 @@
           "mass_kg": 10.0,
           "trip_minutes": 3.0,
           "urgent": true,
-          "x": -0.021,
+          "x": -3.909,
           "y": 0.0,
-          "z": 9.077,
+          "z": -12.974,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.021,
+            "x": -3.909,
             "y": 0.0,
-            "z": 9.077
+            "z": -12.974
           }
         },
         {
@@ -9722,20 +11111,20 @@
           "mass_kg": 11.0,
           "trip_minutes": 4.0,
           "urgent": true,
-          "x": 13.812,
+          "x": -1.166,
           "y": 0.0,
-          "z": 9.056,
+          "z": -12.987,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.812,
+            "x": -1.166,
             "y": 0.0,
-            "z": 9.056
+            "z": -12.987
           }
         },
         {
@@ -9746,20 +11135,20 @@
           "mass_kg": 12.0,
           "trip_minutes": 5.0,
           "urgent": false,
-          "x": -13.649,
+          "x": 1.236,
           "y": 0.0,
-          "z": 12.535,
+          "z": -12.819,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.649,
+            "x": 1.236,
             "y": 0.0,
-            "z": 12.535
+            "z": -12.819
           }
         },
         {
@@ -9770,20 +11159,20 @@
           "mass_kg": 13.0,
           "trip_minutes": 6.0,
           "urgent": true,
-          "x": -0.068,
+          "x": 3.871,
           "y": 0.0,
-          "z": 12.603,
+          "z": -12.778,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.068,
+            "x": 3.871,
             "y": 0.0,
-            "z": 12.603
+            "z": -12.778
           }
         },
         {
@@ -9794,20 +11183,20 @@
           "mass_kg": 14.0,
           "trip_minutes": 7.0,
           "urgent": true,
-          "x": 13.746,
+          "x": 6.605,
           "y": 0.0,
-          "z": 12.358,
+          "z": -12.925,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.746,
+            "x": 6.605,
             "y": 0.0,
-            "z": 12.358
+            "z": -12.925
           }
         },
         {
@@ -9818,20 +11207,20 @@
           "mass_kg": 3.0,
           "trip_minutes": 8.0,
           "urgent": false,
-          "x": -13.348,
+          "x": 9.165,
           "y": 0.0,
-          "z": 15.53,
+          "z": -12.942,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.348,
+            "x": 9.165,
             "y": 0.0,
-            "z": 15.53
+            "z": -12.942
           }
         },
         {
@@ -9842,20 +11231,20 @@
           "mass_kg": 4.0,
           "trip_minutes": 9.0,
           "urgent": true,
-          "x": -0.177,
+          "x": 11.624,
           "y": 0.0,
-          "z": 15.702,
+          "z": -12.839,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.177,
+            "x": 11.624,
             "y": 0.0,
-            "z": 15.702
+            "z": -12.839
           }
         },
         {
@@ -9866,20 +11255,20 @@
           "mass_kg": 5.0,
           "trip_minutes": 10.0,
           "urgent": true,
-          "x": 13.73,
+          "x": 14.398,
           "y": 0.0,
-          "z": 15.537,
+          "z": -12.938,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.73,
+            "x": 14.398,
             "y": 0.0,
-            "z": 15.537
+            "z": -12.938
           }
         },
         {
@@ -9890,20 +11279,20 @@
           "mass_kg": 6.0,
           "trip_minutes": 2.0,
           "urgent": false,
-          "x": -13.664,
+          "x": 16.83,
           "y": 0.0,
-          "z": 18.697,
+          "z": -12.962,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.664,
+            "x": 16.83,
             "y": 0.0,
-            "z": 18.697
+            "z": -12.962
           }
         },
         {
@@ -9914,20 +11303,20 @@
           "mass_kg": 7.0,
           "trip_minutes": 3.0,
           "urgent": true,
-          "x": -0.185,
+          "x": -16.979,
           "y": 0.0,
-          "z": 18.875,
+          "z": -10.255,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.185,
+            "x": -16.979,
             "y": 0.0,
-            "z": 18.875
+            "z": -10.255
           }
         },
         {
@@ -9938,20 +11327,20 @@
           "mass_kg": 8.0,
           "trip_minutes": 4.0,
           "urgent": true,
-          "x": 13.17,
+          "x": -14.441,
           "y": 0.0,
-          "z": 18.658,
+          "z": -10.385,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.17,
+            "x": -14.441,
             "y": 0.0,
-            "z": 18.658
+            "z": -10.385
           }
         },
         {
@@ -9962,20 +11351,20 @@
           "mass_kg": 9.0,
           "trip_minutes": 5.0,
           "urgent": false,
-          "x": -13.763,
+          "x": -11.813,
           "y": 0.0,
-          "z": 22.22,
+          "z": -10.168,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.763,
+            "x": -11.813,
             "y": 0.0,
-            "z": 22.22
+            "z": -10.168
           }
         },
         {
@@ -9986,20 +11375,20 @@
           "mass_kg": 10.0,
           "trip_minutes": 6.0,
           "urgent": true,
-          "x": -0.053,
+          "x": -9.123,
           "y": 0.0,
-          "z": 21.91,
+          "z": -10.354,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.053,
+            "x": -9.123,
             "y": 0.0,
-            "z": 21.91
+            "z": -10.354
           }
         },
         {
@@ -10010,20 +11399,20 @@
           "mass_kg": 11.0,
           "trip_minutes": 7.0,
           "urgent": true,
-          "x": 13.217,
+          "x": -6.621,
           "y": 0.0,
-          "z": 22.039,
+          "z": -10.277,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.217,
+            "x": -6.621,
             "y": 0.0,
-            "z": 22.039
+            "z": -10.277
           }
         },
         {
@@ -10034,20 +11423,20 @@
           "mass_kg": 12.0,
           "trip_minutes": 8.0,
           "urgent": false,
-          "x": -13.166,
+          "x": -3.757,
           "y": 0.0,
-          "z": 25.207,
+          "z": -10.296,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.166,
+            "x": -3.757,
             "y": 0.0,
-            "z": 25.207
+            "z": -10.296
           }
         },
         {
@@ -10058,20 +11447,20 @@
           "mass_kg": 13.0,
           "trip_minutes": 9.0,
           "urgent": true,
-          "x": -0.111,
+          "x": -1.348,
           "y": 0.0,
-          "z": 25.204,
+          "z": -10.297,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.111,
+            "x": -1.348,
             "y": 0.0,
-            "z": 25.204
+            "z": -10.297
           }
         },
         {
@@ -10082,20 +11471,20 @@
           "mass_kg": 14.0,
           "trip_minutes": 10.0,
           "urgent": true,
-          "x": 13.552,
+          "x": 1.322,
           "y": 0.0,
-          "z": 25.097,
+          "z": -10.362,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.552,
+            "x": 1.322,
             "y": 0.0,
-            "z": 25.097
+            "z": -10.362
           }
         },
         {
@@ -10106,20 +11495,20 @@
           "mass_kg": 3.0,
           "trip_minutes": 2.0,
           "urgent": false,
-          "x": -13.526,
+          "x": 3.889,
           "y": 0.0,
-          "z": 28.209,
+          "z": -10.415,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.526,
+            "x": 3.889,
             "y": 0.0,
-            "z": 28.209
+            "z": -10.415
           }
         },
         {
@@ -10130,20 +11519,20 @@
           "mass_kg": 4.0,
           "trip_minutes": 3.0,
           "urgent": true,
-          "x": -0.006,
+          "x": 6.497,
           "y": 0.0,
-          "z": 28.278,
+          "z": -10.373,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.006,
+            "x": 6.497,
             "y": 0.0,
-            "z": 28.278
+            "z": -10.373
           }
         },
         {
@@ -10154,20 +11543,20 @@
           "mass_kg": 5.0,
           "trip_minutes": 4.0,
           "urgent": true,
-          "x": 13.391,
+          "x": 9.053,
           "y": 0.0,
-          "z": 28.298,
+          "z": -10.361,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.391,
+            "x": 9.053,
             "y": 0.0,
-            "z": 28.298
+            "z": -10.361
           }
         },
         {
@@ -10178,20 +11567,20 @@
           "mass_kg": 6.0,
           "trip_minutes": 5.0,
           "urgent": false,
-          "x": -13.495,
+          "x": 11.702,
           "y": 0.0,
-          "z": 31.596,
+          "z": -10.302,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.495,
+            "x": 11.702,
             "y": 0.0,
-            "z": 31.596
+            "z": -10.302
           }
         },
         {
@@ -10202,20 +11591,20 @@
           "mass_kg": 7.0,
           "trip_minutes": 6.0,
           "urgent": true,
-          "x": 0.158,
+          "x": 14.368,
           "y": 0.0,
-          "z": 31.682,
+          "z": -10.251,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 0.158,
+            "x": 14.368,
             "y": 0.0,
-            "z": 31.682
+            "z": -10.251
           }
         },
         {
@@ -10226,20 +11615,20 @@
           "mass_kg": 8.0,
           "trip_minutes": 7.0,
           "urgent": true,
-          "x": 13.324,
+          "x": 16.824,
           "y": 0.0,
-          "z": 31.387,
+          "z": -10.428,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.324,
+            "x": 16.824,
             "y": 0.0,
-            "z": 31.387
+            "z": -10.428
           }
         },
         {
@@ -10250,20 +11639,20 @@
           "mass_kg": 9.0,
           "trip_minutes": 8.0,
           "urgent": false,
-          "x": -13.697,
+          "x": -16.985,
           "y": 0.0,
-          "z": 34.82,
+          "z": -7.688,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.697,
+            "x": -16.985,
             "y": 0.0,
-            "z": 34.82
+            "z": -7.688
           }
         },
         {
@@ -10274,20 +11663,20 @@
           "mass_kg": 10.0,
           "trip_minutes": 9.0,
           "urgent": true,
-          "x": -0.048,
+          "x": -14.321,
           "y": 0.0,
-          "z": 34.779,
+          "z": -7.713,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.048,
+            "x": -14.321,
             "y": 0.0,
-            "z": 34.779
+            "z": -7.713
           }
         },
         {
@@ -10298,20 +11687,20 @@
           "mass_kg": 11.0,
           "trip_minutes": 10.0,
           "urgent": true,
-          "x": 13.26,
+          "x": -11.803,
           "y": 0.0,
-          "z": 34.565,
+          "z": -7.841,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.26,
+            "x": -11.803,
             "y": 0.0,
-            "z": 34.565
+            "z": -7.841
           }
         },
         {
@@ -10322,20 +11711,20 @@
           "mass_kg": 12.0,
           "trip_minutes": 2.0,
           "urgent": false,
-          "x": -13.32,
+          "x": -9.023,
           "y": 0.0,
-          "z": 37.811,
+          "z": -7.813,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.32,
+            "x": -9.023,
             "y": 0.0,
-            "z": 37.811
+            "z": -7.813
           }
         },
         {
@@ -10346,20 +11735,20 @@
           "mass_kg": 13.0,
           "trip_minutes": 3.0,
           "urgent": true,
-          "x": -0.007,
+          "x": -6.503,
           "y": 0.0,
-          "z": 37.961,
+          "z": -7.723,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.007,
+            "x": -6.503,
             "y": 0.0,
-            "z": 37.961
+            "z": -7.723
           }
         },
         {
@@ -10370,20 +11759,20 @@
           "mass_kg": 14.0,
           "trip_minutes": 4.0,
           "urgent": true,
-          "x": 13.341,
+          "x": -3.968,
           "y": 0.0,
-          "z": 37.835,
+          "z": -7.799,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.341,
+            "x": -3.968,
             "y": 0.0,
-            "z": 37.835
+            "z": -7.799
           }
         },
         {
@@ -10394,20 +11783,20 @@
           "mass_kg": 3.0,
           "trip_minutes": 5.0,
           "urgent": false,
-          "x": -13.769,
+          "x": -1.415,
           "y": 0.0,
-          "z": 41.01,
+          "z": -7.814,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.769,
+            "x": -1.415,
             "y": 0.0,
-            "z": 41.01
+            "z": -7.814
           }
         },
         {
@@ -10418,20 +11807,20 @@
           "mass_kg": 4.0,
           "trip_minutes": 6.0,
           "urgent": true,
-          "x": -0.141,
+          "x": 1.239,
           "y": 0.0,
-          "z": 40.975,
+          "z": -7.835,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.141,
+            "x": 1.239,
             "y": 0.0,
-            "z": 40.975
+            "z": -7.835
           }
         },
         {
@@ -10442,20 +11831,20 @@
           "mass_kg": 5.0,
           "trip_minutes": 7.0,
           "urgent": true,
-          "x": 13.297,
+          "x": 3.813,
           "y": 0.0,
-          "z": 40.954,
+          "z": -7.848,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.297,
+            "x": 3.813,
             "y": 0.0,
-            "z": 40.954
+            "z": -7.848
           }
         },
         {
@@ -10466,20 +11855,20 @@
           "mass_kg": 6.0,
           "trip_minutes": 8.0,
           "urgent": false,
-          "x": -13.642,
+          "x": 6.439,
           "y": 0.0,
-          "z": 44.596,
+          "z": -7.583,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.642,
+            "x": 6.439,
             "y": 0.0,
-            "z": 44.596
+            "z": -7.583
           }
         },
         {
@@ -10490,20 +11879,20 @@
           "mass_kg": 7.0,
           "trip_minutes": 9.0,
           "urgent": true,
-          "x": 0.242,
+          "x": 9.204,
           "y": 0.0,
-          "z": 44.274,
+          "z": -7.775,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 0.242,
+            "x": 9.204,
             "y": 0.0,
-            "z": 44.274
+            "z": -7.775
           }
         },
         {
@@ -10514,20 +11903,20 @@
           "mass_kg": 8.0,
           "trip_minutes": 10.0,
           "urgent": true,
-          "x": 13.845,
+          "x": 11.848,
           "y": 0.0,
-          "z": 44.179,
+          "z": -7.833,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.845,
+            "x": 11.848,
             "y": 0.0,
-            "z": 44.179
+            "z": -7.833
           }
         },
         {
@@ -10538,20 +11927,20 @@
           "mass_kg": 9.0,
           "trip_minutes": 2.0,
           "urgent": false,
-          "x": -13.691,
+          "x": 14.218,
           "y": 0.0,
-          "z": 47.819,
+          "z": -7.568,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.691,
+            "x": 14.218,
             "y": 0.0,
-            "z": 47.819
+            "z": -7.568
           }
         },
         {
@@ -10562,20 +11951,20 @@
           "mass_kg": 10.0,
           "trip_minutes": 3.0,
           "urgent": true,
-          "x": 0.057,
+          "x": 16.925,
           "y": 0.0,
-          "z": 47.756,
+          "z": -7.607,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 0.057,
+            "x": 16.925,
             "y": 0.0,
-            "z": 47.756
+            "z": -7.607
           }
         },
         {
@@ -10586,20 +11975,20 @@
           "mass_kg": 11.0,
           "trip_minutes": 4.0,
           "urgent": true,
-          "x": 13.219,
+          "x": -17.02,
           "y": 0.0,
-          "z": 47.366,
+          "z": -5.241,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.219,
+            "x": -17.02,
             "y": 0.0,
-            "z": 47.366
+            "z": -5.241
           }
         },
         {
@@ -10610,20 +11999,20 @@
           "mass_kg": 12.0,
           "trip_minutes": 5.0,
           "urgent": false,
-          "x": -13.54,
+          "x": -14.317,
           "y": 0.0,
-          "z": 50.894,
+          "z": -5.044,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.54,
+            "x": -14.317,
             "y": 0.0,
-            "z": 50.894
+            "z": -5.044
           }
         },
         {
@@ -10634,20 +12023,20 @@
           "mass_kg": 13.0,
           "trip_minutes": 6.0,
           "urgent": true,
-          "x": -0.202,
+          "x": -11.786,
           "y": 0.0,
-          "z": 50.787,
+          "z": -5.108,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.202,
+            "x": -11.786,
             "y": 0.0,
-            "z": 50.787
+            "z": -5.108
           }
         },
         {
@@ -10658,20 +12047,20 @@
           "mass_kg": 14.0,
           "trip_minutes": 7.0,
           "urgent": true,
-          "x": 13.823,
+          "x": -8.961,
           "y": 0.0,
-          "z": 50.903,
+          "z": -5.038,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.823,
+            "x": -8.961,
             "y": 0.0,
-            "z": 50.903
+            "z": -5.038
           }
         },
         {
@@ -10682,20 +12071,20 @@
           "mass_kg": 3.0,
           "trip_minutes": 8.0,
           "urgent": false,
-          "x": -13.274,
+          "x": -6.403,
           "y": 0.0,
-          "z": 54.244,
+          "z": -4.954,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.274,
+            "x": -6.403,
             "y": 0.0,
-            "z": 54.244
+            "z": -4.954
           }
         },
         {
@@ -10706,20 +12095,20 @@
           "mass_kg": 4.0,
           "trip_minutes": 9.0,
           "urgent": true,
-          "x": -0.331,
+          "x": -4.042,
           "y": 0.0,
-          "z": 53.906,
+          "z": -5.156,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.331,
+            "x": -4.042,
             "y": 0.0,
-            "z": 53.906
+            "z": -5.156
           }
         },
         {
@@ -10730,20 +12119,20 @@
           "mass_kg": 5.0,
           "trip_minutes": 10.0,
           "urgent": true,
-          "x": 13.401,
+          "x": -1.342,
           "y": 0.0,
-          "z": 54.035,
+          "z": -5.079,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.401,
+            "x": -1.342,
             "y": 0.0,
-            "z": 54.035
+            "z": -5.079
           }
         },
         {
@@ -10754,20 +12143,20 @@
           "mass_kg": 6.0,
           "trip_minutes": 2.0,
           "urgent": false,
-          "x": -13.179,
+          "x": 1.437,
           "y": 0.0,
-          "z": 57.032,
+          "z": -5.201,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.179,
+            "x": 1.437,
             "y": 0.0,
-            "z": 57.032
+            "z": -5.201
           }
         },
         {
@@ -10778,20 +12167,20 @@
           "mass_kg": 7.0,
           "trip_minutes": 3.0,
           "urgent": true,
-          "x": -0.179,
+          "x": 3.823,
           "y": 0.0,
-          "z": 57.297,
+          "z": -5.042,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.179,
+            "x": 3.823,
             "y": 0.0,
-            "z": 57.297
+            "z": -5.042
           }
         },
         {
@@ -10802,20 +12191,20 @@
           "mass_kg": 8.0,
           "trip_minutes": 4.0,
           "urgent": true,
-          "x": 13.22,
+          "x": 6.38,
           "y": 0.0,
-          "z": 57.055,
+          "z": -5.187,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.22,
+            "x": 6.38,
             "y": 0.0,
-            "z": 57.055
+            "z": -5.187
           }
         },
         {
@@ -10826,20 +12215,20 @@
           "mass_kg": 9.0,
           "trip_minutes": 5.0,
           "urgent": false,
-          "x": -13.476,
+          "x": 9.11,
           "y": 0.0,
-          "z": 60.211,
+          "z": -5.213,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.476,
+            "x": 9.11,
             "y": 0.0,
-            "z": 60.211
+            "z": -5.213
           }
         },
         {
@@ -10850,20 +12239,20 @@
           "mass_kg": 10.0,
           "trip_minutes": 6.0,
           "urgent": true,
-          "x": -0.233,
+          "x": 11.6,
           "y": 0.0,
-          "z": 60.341,
+          "z": -5.135,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.233,
+            "x": 11.6,
             "y": 0.0,
-            "z": 60.341
+            "z": -5.135
           }
         },
         {
@@ -10874,20 +12263,20 @@
           "mass_kg": 11.0,
           "trip_minutes": 7.0,
           "urgent": true,
-          "x": 13.837,
+          "x": 14.444,
           "y": 0.0,
-          "z": 60.364,
+          "z": -5.121,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.837,
+            "x": 14.444,
             "y": 0.0,
-            "z": 60.364
+            "z": -5.121
           }
         },
         {
@@ -10898,20 +12287,20 @@
           "mass_kg": 12.0,
           "trip_minutes": 8.0,
           "urgent": false,
-          "x": -13.774,
+          "x": 16.783,
           "y": 0.0,
-          "z": 63.712,
+          "z": -5.033,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.774,
+            "x": 16.783,
             "y": 0.0,
-            "z": 63.712
+            "z": -5.033
           }
         },
         {
@@ -10922,20 +12311,20 @@
           "mass_kg": 13.0,
           "trip_minutes": 9.0,
           "urgent": true,
-          "x": 0.335,
+          "x": -16.756,
           "y": 0.0,
-          "z": 63.526,
+          "z": -2.545,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 0.335,
+            "x": -16.756,
             "y": 0.0,
-            "z": 63.526
+            "z": -2.545
           }
         },
         {
@@ -10946,20 +12335,20 @@
           "mass_kg": 14.0,
           "trip_minutes": 10.0,
           "urgent": true,
-          "x": 13.564,
+          "x": -14.273,
           "y": 0.0,
-          "z": 63.507,
+          "z": -2.556,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.564,
+            "x": -14.273,
             "y": 0.0,
-            "z": 63.507
+            "z": -2.556
           }
         },
         {
@@ -10970,20 +12359,20 @@
           "mass_kg": 3.0,
           "trip_minutes": 2.0,
           "urgent": false,
-          "x": -13.444,
+          "x": -11.676,
           "y": 0.0,
-          "z": 66.636,
+          "z": -2.598,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.444,
+            "x": -11.676,
             "y": 0.0,
-            "z": 66.636
+            "z": -2.598
           }
         },
         {
@@ -10994,20 +12383,20 @@
           "mass_kg": 4.0,
           "trip_minutes": 3.0,
           "urgent": true,
-          "x": 0.02,
+          "x": -9.091,
           "y": 0.0,
-          "z": 66.568,
+          "z": -2.639,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 0.02,
+            "x": -9.091,
             "y": 0.0,
-            "z": 66.568
+            "z": -2.639
           }
         },
         {
@@ -11018,20 +12407,20 @@
           "mass_kg": 5.0,
           "trip_minutes": 4.0,
           "urgent": true,
-          "x": 13.426,
+          "x": -6.532,
           "y": 0.0,
-          "z": 66.746,
+          "z": -2.532,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.426,
+            "x": -6.532,
             "y": 0.0,
-            "z": 66.746
+            "z": -2.532
           }
         },
         {
@@ -11042,20 +12431,20 @@
           "mass_kg": 6.0,
           "trip_minutes": 5.0,
           "urgent": false,
-          "x": -13.751,
+          "x": -4.008,
           "y": 0.0,
-          "z": 70.101,
+          "z": -2.44,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.751,
+            "x": -4.008,
             "y": 0.0,
-            "z": 70.101
+            "z": -2.44
           }
         },
         {
@@ -11066,20 +12455,20 @@
           "mass_kg": 7.0,
           "trip_minutes": 6.0,
           "urgent": true,
-          "x": 0.107,
+          "x": -1.254,
           "y": 0.0,
-          "z": 70.043,
+          "z": -2.474,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 0.107,
+            "x": -1.254,
             "y": 0.0,
-            "z": 70.043
+            "z": -2.474
           }
         },
         {
@@ -11090,20 +12479,20 @@
           "mass_kg": 8.0,
           "trip_minutes": 7.0,
           "urgent": true,
-          "x": 13.278,
+          "x": 1.205,
           "y": 0.0,
-          "z": 69.791,
+          "z": -2.626,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.278,
+            "x": 1.205,
             "y": 0.0,
-            "z": 69.791
+            "z": -2.626
           }
         },
         {
@@ -11114,20 +12503,20 @@
           "mass_kg": 9.0,
           "trip_minutes": 8.0,
           "urgent": false,
-          "x": -13.836,
+          "x": 3.756,
           "y": 0.0,
-          "z": 72.982,
+          "z": -2.631,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.836,
+            "x": 3.756,
             "y": 0.0,
-            "z": 72.982
+            "z": -2.631
           }
         },
         {
@@ -11138,20 +12527,20 @@
           "mass_kg": 10.0,
           "trip_minutes": 9.0,
           "urgent": true,
-          "x": -0.106,
+          "x": 6.455,
           "y": 0.0,
-          "z": 73.098,
+          "z": -2.561,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.106,
+            "x": 6.455,
             "y": 0.0,
-            "z": 73.098
+            "z": -2.561
           }
         },
         {
@@ -11162,20 +12551,20 @@
           "mass_kg": 11.0,
           "trip_minutes": 10.0,
           "urgent": true,
-          "x": 13.179,
+          "x": 8.963,
           "y": 0.0,
-          "z": 73.398,
+          "z": -2.381,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.179,
+            "x": 8.963,
             "y": 0.0,
-            "z": 73.398
+            "z": -2.381
           }
         },
         {
@@ -11186,20 +12575,20 @@
           "mass_kg": 12.0,
           "trip_minutes": 2.0,
           "urgent": false,
-          "x": -13.168,
+          "x": 11.842,
           "y": 0.0,
-          "z": 76.393,
+          "z": -2.504,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.168,
+            "x": 11.842,
             "y": 0.0,
-            "z": 76.393
+            "z": -2.504
           }
         },
         {
@@ -11210,20 +12599,20 @@
           "mass_kg": 13.0,
           "trip_minutes": 3.0,
           "urgent": true,
-          "x": -0.156,
+          "x": 14.233,
           "y": 0.0,
-          "z": 76.383,
+          "z": -2.51,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.156,
+            "x": 14.233,
             "y": 0.0,
-            "z": 76.383
+            "z": -2.51
           }
         },
         {
@@ -11234,20 +12623,20 @@
           "mass_kg": 14.0,
           "trip_minutes": 4.0,
           "urgent": true,
-          "x": 13.441,
+          "x": 16.875,
           "y": 0.0,
-          "z": 76.573,
+          "z": -2.396,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.441,
+            "x": 16.875,
             "y": 0.0,
-            "z": 76.573
+            "z": -2.396
           }
         },
         {
@@ -11258,20 +12647,20 @@
           "mass_kg": 3.0,
           "trip_minutes": 5.0,
           "urgent": false,
-          "x": -13.425,
+          "x": -19.468,
           "y": 0.0,
-          "z": 79.834,
+          "z": -21.36,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.425,
+            "x": -19.468,
             "y": 0.0,
-            "z": 79.834
+            "z": -21.36
           }
         },
         {
@@ -11282,20 +12671,20 @@
           "mass_kg": 4.0,
           "trip_minutes": 6.0,
           "urgent": true,
-          "x": -0.305,
+          "x": -17.031,
           "y": 0.0,
-          "z": 79.777,
+          "z": -21.394,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -0.305,
+            "x": -17.031,
             "y": 0.0,
-            "z": 79.777
+            "z": -21.394
           }
         },
         {
@@ -11306,20 +12695,20 @@
           "mass_kg": 5.0,
           "trip_minutes": 7.0,
           "urgent": true,
-          "x": 13.397,
+          "x": -14.344,
           "y": 0.0,
-          "z": 79.478,
+          "z": -21.573,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.397,
+            "x": -14.344,
             "y": 0.0,
-            "z": 79.478
+            "z": -21.573
           }
         },
         {
@@ -11330,20 +12719,20 @@
           "mass_kg": 6.0,
           "trip_minutes": 8.0,
           "urgent": false,
-          "x": -13.193,
+          "x": -11.569,
           "y": 0.0,
-          "z": 82.871,
+          "z": -21.458,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.193,
+            "x": -11.569,
             "y": 0.0,
-            "z": 82.871
+            "z": -21.458
           }
         },
         {
@@ -11354,20 +12743,20 @@
           "mass_kg": 7.0,
           "trip_minutes": 9.0,
           "urgent": true,
-          "x": 0.275,
+          "x": -8.982,
           "y": 0.0,
-          "z": 82.876,
+          "z": -21.454,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 0.275,
+            "x": -8.982,
             "y": 0.0,
-            "z": 82.876
+            "z": -21.454
           }
         },
         {
@@ -11378,20 +12767,20 @@
           "mass_kg": 8.0,
           "trip_minutes": 10.0,
           "urgent": true,
-          "x": 13.844,
+          "x": -6.353,
           "y": 0.0,
-          "z": 82.886,
+          "z": -21.449,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.844,
+            "x": -6.353,
             "y": 0.0,
-            "z": 82.886
+            "z": -21.449
           }
         },
         {
@@ -11402,20 +12791,20 @@
           "mass_kg": 9.0,
           "trip_minutes": 2.0,
           "urgent": false,
-          "x": -13.174,
+          "x": -3.76,
           "y": 0.0,
-          "z": 85.761,
+          "z": -21.644,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.174,
+            "x": -3.76,
             "y": 0.0,
-            "z": 85.761
+            "z": -21.644
           }
         },
         {
@@ -11426,20 +12815,20 @@
           "mass_kg": 10.0,
           "trip_minutes": 3.0,
           "urgent": true,
-          "x": 0.092,
+          "x": -1.26,
           "y": 0.0,
-          "z": 85.947,
+          "z": -21.532,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 0.092,
+            "x": -1.26,
             "y": 0.0,
-            "z": 85.947
+            "z": -21.532
           }
         },
         {
@@ -11450,20 +12839,20 @@
           "mass_kg": 11.0,
           "trip_minutes": 4.0,
           "urgent": true,
-          "x": 13.72,
+          "x": 1.394,
           "y": 0.0,
-          "z": 86.083,
+          "z": -21.45,
           "rotation": 1.5708,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.72,
+            "x": 1.394,
             "y": 0.0,
-            "z": 86.083
+            "z": -21.45
           }
         },
         {
@@ -11474,20 +12863,20 @@
           "mass_kg": 12.0,
           "trip_minutes": 5.0,
           "urgent": false,
-          "x": -13.509,
+          "x": 3.896,
           "y": 0.0,
-          "z": 89.207,
+          "z": -21.496,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.509,
+            "x": 3.896,
             "y": 0.0,
-            "z": 89.207
+            "z": -21.496
           }
         },
         {
@@ -11498,20 +12887,20 @@
           "mass_kg": 13.0,
           "trip_minutes": 6.0,
           "urgent": true,
-          "x": 0.011,
+          "x": 6.505,
           "y": 0.0,
-          "z": 89.421,
+          "z": -21.368,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 0.011,
+            "x": 6.505,
             "y": 0.0,
-            "z": 89.421
+            "z": -21.368
           }
         },
         {
@@ -11522,20 +12911,20 @@
           "mass_kg": 14.0,
           "trip_minutes": 7.0,
           "urgent": true,
-          "x": 13.733,
+          "x": 9.2,
           "y": 0.0,
-          "z": 89.398,
+          "z": -21.381,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.733,
+            "x": 9.2,
             "y": 0.0,
-            "z": 89.398
+            "z": -21.381
           }
         },
         {
@@ -11546,20 +12935,20 @@
           "mass_kg": 3.0,
           "trip_minutes": 8.0,
           "urgent": false,
-          "x": -13.23,
+          "x": 11.816,
           "y": 0.0,
-          "z": 92.294,
+          "z": -21.563,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.23,
+            "x": 11.816,
             "y": 0.0,
-            "z": 92.294
+            "z": -21.563
           }
         },
         {
@@ -11570,20 +12959,20 @@
           "mass_kg": 4.0,
           "trip_minutes": 9.0,
           "urgent": true,
-          "x": 0.031,
+          "x": 14.313,
           "y": 0.0,
-          "z": 92.227,
+          "z": -21.604,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 0.031,
+            "x": 14.313,
             "y": 0.0,
-            "z": 92.227
+            "z": -21.604
           }
         },
         {
@@ -11594,20 +12983,20 @@
           "mass_kg": 5.0,
           "trip_minutes": 10.0,
           "urgent": true,
-          "x": 13.492,
+          "x": 16.897,
           "y": 0.0,
-          "z": 92.498,
+          "z": -21.441,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": 13.492,
+            "x": 16.897,
             "y": 0.0,
-            "z": 92.498
+            "z": -21.441
           }
         },
         {
@@ -11618,20 +13007,20 @@
           "mass_kg": 6.0,
           "trip_minutes": 2.0,
           "urgent": false,
-          "x": -13.523,
+          "x": 19.49,
           "y": 0.0,
-          "z": 95.656,
+          "z": -21.467,
           "rotation": 0.0,
           "type": "container",
           "metadata": {
             "coordinate_source": "generated",
             "world_seed": 2031,
-            "coordinate_layout_version": 1
+            "coordinate_layout_version": 2
           },
           "position": {
-            "x": -13.523,
+            "x": 19.49,
             "y": 0.0,
-            "z": 95.656
+            "z": -21.467
           }
         }
       ]
@@ -11724,16 +13113,36 @@
             "V2: mass, time (добавление к текущему плану)"
           ]
         },
+        "rejection_text": {
+          "D": [
+            "V1: масса: нужно 10 кг, осталось 0 кг; время: нужно 10 мин, осталось 5 мин",
+            "V2: масса: нужно 10 кг, осталось 0 кг; время: нужно 10 мин, осталось 0 мин"
+          ]
+        },
+        "empty_reason": null,
+        "limits": {
+          "V1": {
+            "mass_kg": 30.0,
+            "time_min": 20.0,
+            "available": true
+          },
+          "V2": {
+            "mass_kg": 45.0,
+            "time_min": 35.0,
+            "available": true
+          }
+        },
         "objective": {
           "urgent_count": 3,
           "total_mass_kg": 75.0,
           "total_minutes": 50.0
         },
-        "version": 54,
+        "version": 77,
         "model": "exact",
-        "calc_ms": 0.6,
+        "calc_ms": 0.3,
         "optimal_guaranteed": true,
         "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
+        "solver": "auto",
         "demo": {
           "demo_id": "2",
           "title": "Две машины",
@@ -11746,7 +13155,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.6,
+          "calc_ms": 0.3,
           "vehicles": [
             {
               "id": "V1",
@@ -11949,7 +13358,7 @@
             }
           ],
           "completed": [],
-          "version": 54
+          "version": 77
         },
         "plan": {
           "trucks": [
@@ -12052,7 +13461,7 @@
               }
             ],
             "completed": [],
-            "version": 54
+            "version": 77
           },
           "core": {
             "ok": true,
@@ -12060,7 +13469,7 @@
             "model": "exact",
             "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
             "optimal_guaranteed": true,
-            "calc_ms": 0.6,
+            "calc_ms": 0.3,
             "vehicles": [
               {
                 "id": "V1",
@@ -12208,7 +13617,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.6,
+          "calc_ms": 0.3,
           "urgent": 3,
           "mass": 75.0,
           "time": 50.0,
@@ -12721,6 +14130,207 @@
                 "scenario": "2"
               },
               "created_at": "2026-12-04T18:22:41.972778"
+            },
+            {
+              "id": 55,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-04T18:23:51.576959"
+            },
+            {
+              "id": 56,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T05:14:37.900889"
+            },
+            {
+              "id": 57,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:14:37.992872"
+            },
+            {
+              "id": 58,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:14:38.028004"
+            },
+            {
+              "id": 59,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "3"
+              },
+              "created_at": "2026-12-05T05:14:38.056683"
+            },
+            {
+              "id": 60,
+              "kind": "recovery_applied",
+              "data": {
+                "version": 59,
+                "dimension": "time_limit",
+                "truck_id": "V2"
+              },
+              "created_at": "2026-12-05T05:14:38.199648"
+            },
+            {
+              "id": 61,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "4"
+              },
+              "created_at": "2026-12-05T05:14:38.232185"
+            },
+            {
+              "id": 62,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-05T05:14:39.318693"
+            },
+            {
+              "id": 63,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:14:39.413230"
+            },
+            {
+              "id": 64,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:15:36.748853"
+            },
+            {
+              "id": 65,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:20:37.617249"
+            },
+            {
+              "id": 66,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:21:05.162174"
+            },
+            {
+              "id": 67,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "B",
+                "vehicle_id": "V2",
+                "actual_mass_kg": 20.0,
+                "actual_minutes": 20.0
+              },
+              "created_at": "2026-12-05T05:21:32.563341"
+            },
+            {
+              "id": 68,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "C",
+                "vehicle_id": "V2",
+                "actual_mass_kg": 25.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:21:40.172705"
+            },
+            {
+              "id": 69,
+              "kind": "shift_completed",
+              "data": {},
+              "created_at": "2026-12-05T05:21:45.494535"
+            },
+            {
+              "id": 70,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T05:23:00.378169"
+            },
+            {
+              "id": 71,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:23:00.412887"
+            },
+            {
+              "id": 72,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:23:00.441370"
+            },
+            {
+              "id": 73,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "3"
+              },
+              "created_at": "2026-12-05T05:23:00.469249"
+            },
+            {
+              "id": 74,
+              "kind": "recovery_applied",
+              "data": {
+                "version": 73,
+                "dimension": "time_limit",
+                "truck_id": "V2"
+              },
+              "created_at": "2026-12-05T05:23:00.554070"
+            },
+            {
+              "id": 75,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "4"
+              },
+              "created_at": "2026-12-05T05:23:00.587265"
+            },
+            {
+              "id": 76,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-05T05:23:01.737073"
+            },
+            {
+              "id": 77,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:23:01.822238"
             }
           ],
           "demo_id": "2",
@@ -17188,27 +18798,22 @@
           "id": "route-V1",
           "vehicle_id": "V1",
           "start": {
-            "x": 2.056,
+            "x": 14.056,
             "y": 0.0,
             "z": 11.913
           },
           "end": {
-            "x": 2.056,
+            "x": 14.056,
             "y": 0.0,
             "z": 11.913
           },
           "points": [
             {
-              "x": 2.056,
+              "x": 14.056,
               "y": 0.0,
               "z": 11.913
             },
             {
-              "x": 5.981,
-              "y": 0.0,
-              "z": 14.0
-            },
-            {
               "x": 17.2,
               "y": 0.0,
               "z": 14.0
@@ -17226,42 +18831,37 @@
             {
               "x": 17.2,
               "y": 0.0,
-              "z": -10.094
+              "z": -14.0
             },
             {
-              "x": 17.2,
+              "x": -11.551,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": 0.277,
+              "x": -14.181,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": -13.598,
+              "x": -16.942,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": -13.598,
-              "y": 0.0,
-              "z": -12.779
-            },
-            {
-              "x": 0.277,
+              "x": -14.181,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": 17.2,
+              "x": -11.551,
               "y": 0.0,
               "z": -14.0
             },
             {
               "x": 17.2,
               "y": 0.0,
-              "z": -10.094
+              "z": -14.0
             },
             {
               "x": 17.2,
@@ -17279,17 +18879,12 @@
               "z": 14.0
             },
             {
-              "x": 5.981,
+              "x": 14.056,
               "y": 0.0,
               "z": 14.0
             },
             {
-              "x": 2.056,
-              "y": 0.0,
-              "z": 14.0
-            },
-            {
-              "x": 2.056,
+              "x": 14.056,
               "y": 0.0,
               "z": 11.913
             }
@@ -17306,11 +18901,11 @@
               "container_id": "A",
               "object_id": "A",
               "position": {
-                "x": -13.598,
+                "x": -16.942,
                 "y": 0.0,
-                "z": -12.779
+                "z": -14.0
               },
-              "progress": 0.49868460657067437,
+              "progress": 0.4945330404264466,
               "dwell_seconds": 2.0,
               "status": "planned",
               "requires_approval": true
@@ -17324,22 +18919,27 @@
           "id": "route-V2",
           "vehicle_id": "V2",
           "start": {
-            "x": 5.981,
+            "x": 9.981,
             "y": 0.0,
             "z": 12.085
           },
           "end": {
-            "x": 5.981,
+            "x": 9.981,
             "y": 0.0,
             "z": 12.085
           },
           "points": [
             {
-              "x": 5.981,
+              "x": 9.981,
               "y": 0.0,
               "z": 12.085
             },
             {
+              "x": 14.056,
+              "y": 0.0,
+              "z": 14.0
+            },
+            {
               "x": 17.2,
               "y": 0.0,
               "z": 14.0
@@ -17357,37 +18957,27 @@
             {
               "x": 17.2,
               "y": 0.0,
-              "z": -10.094
+              "z": -14.0
             },
             {
-              "x": 16.548,
-              "y": 0.0,
-              "z": -10.094
-            },
-            {
-              "x": 17.2,
+              "x": -11.551,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": 0.277,
+              "x": -14.181,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": 0.277,
-              "y": 0.0,
-              "z": -12.757
-            },
-            {
-              "x": 17.2,
+              "x": -11.551,
               "y": 0.0,
               "z": -14.0
             },
             {
               "x": 17.2,
               "y": 0.0,
-              "z": -10.094
+              "z": -14.0
             },
             {
               "x": 17.2,
@@ -17405,12 +18995,17 @@
               "z": 14.0
             },
             {
-              "x": 5.981,
+              "x": 14.056,
               "y": 0.0,
               "z": 14.0
             },
             {
-              "x": 5.981,
+              "x": 9.981,
+              "y": 0.0,
+              "z": 14.0
+            },
+            {
+              "x": 9.981,
               "y": 0.0,
               "z": 12.085
             }
@@ -17429,11 +19024,11 @@
               "container_id": "C",
               "object_id": "C",
               "position": {
-                "x": 16.548,
+                "x": -11.551,
                 "y": 0.0,
-                "z": -10.094
+                "z": -14.0
               },
-              "progress": 0.31048933537935103,
+              "progress": 0.47510943089206126,
               "dwell_seconds": 2.0,
               "status": "planned",
               "requires_approval": true
@@ -17443,11 +19038,11 @@
               "container_id": "B",
               "object_id": "B",
               "position": {
-                "x": 0.277,
+                "x": -14.181,
                 "y": 0.0,
-                "z": -12.757
+                "z": -14.0
               },
-              "progress": 0.5006476665483125,
+              "progress": 0.4945129335521762,
               "dwell_seconds": 2.0,
               "status": "planned",
               "requires_approval": true
@@ -17469,27 +19064,22 @@
           "id": "route-V1",
           "vehicle_id": "V1",
           "start": {
-            "x": 2.056,
+            "x": 14.056,
             "y": 0.0,
             "z": 11.913
           },
           "end": {
-            "x": 2.056,
+            "x": 14.056,
             "y": 0.0,
             "z": 11.913
           },
           "points": [
             {
-              "x": 2.056,
+              "x": 14.056,
               "y": 0.0,
               "z": 11.913
             },
             {
-              "x": 5.981,
-              "y": 0.0,
-              "z": 14.0
-            },
-            {
               "x": 17.2,
               "y": 0.0,
               "z": 14.0
@@ -17507,42 +19097,37 @@
             {
               "x": 17.2,
               "y": 0.0,
-              "z": -10.094
+              "z": -14.0
             },
             {
-              "x": 17.2,
+              "x": -11.551,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": 0.277,
+              "x": -14.181,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": -13.598,
+              "x": -16.942,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": -13.598,
-              "y": 0.0,
-              "z": -12.779
-            },
-            {
-              "x": 0.277,
+              "x": -14.181,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": 17.2,
+              "x": -11.551,
               "y": 0.0,
               "z": -14.0
             },
             {
               "x": 17.2,
               "y": 0.0,
-              "z": -10.094
+              "z": -14.0
             },
             {
               "x": 17.2,
@@ -17560,17 +19145,12 @@
               "z": 14.0
             },
             {
-              "x": 5.981,
+              "x": 14.056,
               "y": 0.0,
               "z": 14.0
             },
             {
-              "x": 2.056,
-              "y": 0.0,
-              "z": 14.0
-            },
-            {
-              "x": 2.056,
+              "x": 14.056,
               "y": 0.0,
               "z": 11.913
             }
@@ -17587,11 +19167,11 @@
               "container_id": "A",
               "object_id": "A",
               "position": {
-                "x": -13.598,
+                "x": -16.942,
                 "y": 0.0,
-                "z": -12.779
+                "z": -14.0
               },
-              "progress": 0.49868460657067437,
+              "progress": 0.4945330404264466,
               "dwell_seconds": 2.0,
               "status": "planned",
               "requires_approval": true
@@ -17605,22 +19185,27 @@
           "id": "route-V2",
           "vehicle_id": "V2",
           "start": {
-            "x": 5.981,
+            "x": 9.981,
             "y": 0.0,
             "z": 12.085
           },
           "end": {
-            "x": 5.981,
+            "x": 9.981,
             "y": 0.0,
             "z": 12.085
           },
           "points": [
             {
-              "x": 5.981,
+              "x": 9.981,
               "y": 0.0,
               "z": 12.085
             },
             {
+              "x": 14.056,
+              "y": 0.0,
+              "z": 14.0
+            },
+            {
               "x": 17.2,
               "y": 0.0,
               "z": 14.0
@@ -17638,37 +19223,27 @@
             {
               "x": 17.2,
               "y": 0.0,
-              "z": -10.094
+              "z": -14.0
             },
             {
-              "x": 16.548,
-              "y": 0.0,
-              "z": -10.094
-            },
-            {
-              "x": 17.2,
+              "x": -11.551,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": 0.277,
+              "x": -14.181,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": 0.277,
-              "y": 0.0,
-              "z": -12.757
-            },
-            {
-              "x": 17.2,
+              "x": -11.551,
               "y": 0.0,
               "z": -14.0
             },
             {
               "x": 17.2,
               "y": 0.0,
-              "z": -10.094
+              "z": -14.0
             },
             {
               "x": 17.2,
@@ -17686,12 +19261,17 @@
               "z": 14.0
             },
             {
-              "x": 5.981,
+              "x": 14.056,
               "y": 0.0,
               "z": 14.0
             },
             {
-              "x": 5.981,
+              "x": 9.981,
+              "y": 0.0,
+              "z": 14.0
+            },
+            {
+              "x": 9.981,
               "y": 0.0,
               "z": 12.085
             }
@@ -17710,11 +19290,11 @@
               "container_id": "C",
               "object_id": "C",
               "position": {
-                "x": 16.548,
+                "x": -11.551,
                 "y": 0.0,
-                "z": -10.094
+                "z": -14.0
               },
-              "progress": 0.31048933537935103,
+              "progress": 0.47510943089206126,
               "dwell_seconds": 2.0,
               "status": "planned",
               "requires_approval": true
@@ -17724,11 +19304,11 @@
               "container_id": "B",
               "object_id": "B",
               "position": {
-                "x": 0.277,
+                "x": -14.181,
                 "y": 0.0,
-                "z": -12.757
+                "z": -14.0
               },
-              "progress": 0.5006476665483125,
+              "progress": 0.4945129335521762,
               "dwell_seconds": 2.0,
               "status": "planned",
               "requires_approval": true
@@ -17749,27 +19329,22 @@
         "id": "route-V1",
         "vehicle_id": "V1",
         "start": {
-          "x": 2.056,
+          "x": 14.056,
           "y": 0.0,
           "z": 11.913
         },
         "end": {
-          "x": 2.056,
+          "x": 14.056,
           "y": 0.0,
           "z": 11.913
         },
         "points": [
           {
-            "x": 2.056,
+            "x": 14.056,
             "y": 0.0,
             "z": 11.913
           },
           {
-            "x": 5.981,
-            "y": 0.0,
-            "z": 14.0
-          },
-          {
             "x": 17.2,
             "y": 0.0,
             "z": 14.0
@@ -17787,42 +19362,37 @@
           {
             "x": 17.2,
             "y": 0.0,
-            "z": -10.094
+            "z": -14.0
           },
           {
-            "x": 17.2,
+            "x": -11.551,
             "y": 0.0,
             "z": -14.0
           },
           {
-            "x": 0.277,
+            "x": -14.181,
             "y": 0.0,
             "z": -14.0
           },
           {
-            "x": -13.598,
+            "x": -16.942,
             "y": 0.0,
             "z": -14.0
           },
           {
-            "x": -13.598,
-            "y": 0.0,
-            "z": -12.779
-          },
-          {
-            "x": 0.277,
+            "x": -14.181,
             "y": 0.0,
             "z": -14.0
           },
           {
-            "x": 17.2,
+            "x": -11.551,
             "y": 0.0,
             "z": -14.0
           },
           {
             "x": 17.2,
             "y": 0.0,
-            "z": -10.094
+            "z": -14.0
           },
           {
             "x": 17.2,
@@ -17840,17 +19410,12 @@
             "z": 14.0
           },
           {
-            "x": 5.981,
+            "x": 14.056,
             "y": 0.0,
             "z": 14.0
           },
           {
-            "x": 2.056,
-            "y": 0.0,
-            "z": 14.0
-          },
-          {
-            "x": 2.056,
+            "x": 14.056,
             "y": 0.0,
             "z": 11.913
           }
@@ -17867,11 +19432,11 @@
             "container_id": "A",
             "object_id": "A",
             "position": {
-              "x": -13.598,
+              "x": -16.942,
               "y": 0.0,
-              "z": -12.779
+              "z": -14.0
             },
-            "progress": 0.49868460657067437,
+            "progress": 0.4945330404264466,
             "dwell_seconds": 2.0,
             "status": "planned",
             "requires_approval": true
@@ -17891,22 +19456,27 @@
         "id": "route-V2",
         "vehicle_id": "V2",
         "start": {
-          "x": 5.981,
+          "x": 9.981,
           "y": 0.0,
           "z": 12.085
         },
         "end": {
-          "x": 5.981,
+          "x": 9.981,
           "y": 0.0,
           "z": 12.085
         },
         "points": [
           {
-            "x": 5.981,
+            "x": 9.981,
             "y": 0.0,
             "z": 12.085
           },
           {
+            "x": 14.056,
+            "y": 0.0,
+            "z": 14.0
+          },
+          {
             "x": 17.2,
             "y": 0.0,
             "z": 14.0
@@ -17924,37 +19494,27 @@
           {
             "x": 17.2,
             "y": 0.0,
-            "z": -10.094
+            "z": -14.0
           },
           {
-            "x": 16.548,
-            "y": 0.0,
-            "z": -10.094
-          },
-          {
-            "x": 17.2,
+            "x": -11.551,
             "y": 0.0,
             "z": -14.0
           },
           {
-            "x": 0.277,
+            "x": -14.181,
             "y": 0.0,
             "z": -14.0
           },
           {
-            "x": 0.277,
-            "y": 0.0,
-            "z": -12.757
-          },
-          {
-            "x": 17.2,
+            "x": -11.551,
             "y": 0.0,
             "z": -14.0
           },
           {
             "x": 17.2,
             "y": 0.0,
-            "z": -10.094
+            "z": -14.0
           },
           {
             "x": 17.2,
@@ -17972,12 +19532,17 @@
             "z": 14.0
           },
           {
-            "x": 5.981,
+            "x": 14.056,
             "y": 0.0,
             "z": 14.0
           },
           {
-            "x": 5.981,
+            "x": 9.981,
+            "y": 0.0,
+            "z": 14.0
+          },
+          {
+            "x": 9.981,
             "y": 0.0,
             "z": 12.085
           }
@@ -17996,11 +19561,11 @@
             "container_id": "C",
             "object_id": "C",
             "position": {
-              "x": 16.548,
+              "x": -11.551,
               "y": 0.0,
-              "z": -10.094
+              "z": -14.0
             },
-            "progress": 0.31048933537935103,
+            "progress": 0.47510943089206126,
             "dwell_seconds": 2.0,
             "status": "planned",
             "requires_approval": true
@@ -18010,11 +19575,11 @@
             "container_id": "B",
             "object_id": "B",
             "position": {
-              "x": 0.277,
+              "x": -14.181,
               "y": 0.0,
-              "z": -12.757
+              "z": -14.0
             },
-            "progress": 0.5006476665483125,
+            "progress": 0.4945129335521762,
             "dwell_seconds": 2.0,
             "status": "planned",
             "requires_approval": true
@@ -18035,27 +19600,22 @@
           "id": "route-V1",
           "vehicle_id": "V1",
           "start": {
-            "x": 2.056,
+            "x": 14.056,
             "y": 0.0,
             "z": 11.913
           },
           "end": {
-            "x": 2.056,
+            "x": 14.056,
             "y": 0.0,
             "z": 11.913
           },
           "points": [
             {
-              "x": 2.056,
+              "x": 14.056,
               "y": 0.0,
               "z": 11.913
             },
             {
-              "x": 5.981,
-              "y": 0.0,
-              "z": 14.0
-            },
-            {
               "x": 17.2,
               "y": 0.0,
               "z": 14.0
@@ -18073,42 +19633,37 @@
             {
               "x": 17.2,
               "y": 0.0,
-              "z": -10.094
+              "z": -14.0
             },
             {
-              "x": 17.2,
+              "x": -11.551,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": 0.277,
+              "x": -14.181,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": -13.598,
+              "x": -16.942,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": -13.598,
-              "y": 0.0,
-              "z": -12.779
-            },
-            {
-              "x": 0.277,
+              "x": -14.181,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": 17.2,
+              "x": -11.551,
               "y": 0.0,
               "z": -14.0
             },
             {
               "x": 17.2,
               "y": 0.0,
-              "z": -10.094
+              "z": -14.0
             },
             {
               "x": 17.2,
@@ -18126,17 +19681,12 @@
               "z": 14.0
             },
             {
-              "x": 5.981,
+              "x": 14.056,
               "y": 0.0,
               "z": 14.0
             },
             {
-              "x": 2.056,
-              "y": 0.0,
-              "z": 14.0
-            },
-            {
-              "x": 2.056,
+              "x": 14.056,
               "y": 0.0,
               "z": 11.913
             }
@@ -18153,11 +19703,11 @@
               "container_id": "A",
               "object_id": "A",
               "position": {
-                "x": -13.598,
+                "x": -16.942,
                 "y": 0.0,
-                "z": -12.779
+                "z": -14.0
               },
-              "progress": 0.49868460657067437,
+              "progress": 0.4945330404264466,
               "dwell_seconds": 2.0,
               "status": "planned",
               "requires_approval": true
@@ -18171,22 +19721,27 @@
           "id": "route-V2",
           "vehicle_id": "V2",
           "start": {
-            "x": 5.981,
+            "x": 9.981,
             "y": 0.0,
             "z": 12.085
           },
           "end": {
-            "x": 5.981,
+            "x": 9.981,
             "y": 0.0,
             "z": 12.085
           },
           "points": [
             {
-              "x": 5.981,
+              "x": 9.981,
               "y": 0.0,
               "z": 12.085
             },
             {
+              "x": 14.056,
+              "y": 0.0,
+              "z": 14.0
+            },
+            {
               "x": 17.2,
               "y": 0.0,
               "z": 14.0
@@ -18204,37 +19759,27 @@
             {
               "x": 17.2,
               "y": 0.0,
-              "z": -10.094
+              "z": -14.0
             },
             {
-              "x": 16.548,
-              "y": 0.0,
-              "z": -10.094
-            },
-            {
-              "x": 17.2,
+              "x": -11.551,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": 0.277,
+              "x": -14.181,
               "y": 0.0,
               "z": -14.0
             },
             {
-              "x": 0.277,
-              "y": 0.0,
-              "z": -12.757
-            },
-            {
-              "x": 17.2,
+              "x": -11.551,
               "y": 0.0,
               "z": -14.0
             },
             {
               "x": 17.2,
               "y": 0.0,
-              "z": -10.094
+              "z": -14.0
             },
             {
               "x": 17.2,
@@ -18252,12 +19797,17 @@
               "z": 14.0
             },
             {
-              "x": 5.981,
+              "x": 14.056,
               "y": 0.0,
               "z": 14.0
             },
             {
-              "x": 5.981,
+              "x": 9.981,
+              "y": 0.0,
+              "z": 14.0
+            },
+            {
+              "x": 9.981,
               "y": 0.0,
               "z": 12.085
             }
@@ -18276,11 +19826,11 @@
               "container_id": "C",
               "object_id": "C",
               "position": {
-                "x": 16.548,
+                "x": -11.551,
                 "y": 0.0,
-                "z": -10.094
+                "z": -14.0
               },
-              "progress": 0.31048933537935103,
+              "progress": 0.47510943089206126,
               "dwell_seconds": 2.0,
               "status": "planned",
               "requires_approval": true
@@ -18290,11 +19840,11 @@
               "container_id": "B",
               "object_id": "B",
               "position": {
-                "x": 0.277,
+                "x": -14.181,
                 "y": 0.0,
-                "z": -12.757
+                "z": -14.0
               },
-              "progress": 0.5006476665483125,
+              "progress": 0.4945129335521762,
               "dwell_seconds": 2.0,
               "status": "planned",
               "requires_approval": true
@@ -18362,7 +19912,7 @@
             }
           ],
           "completed": [],
-          "version": 54
+          "version": 77
         },
         "plan": {
           "trucks": [
@@ -18465,7 +20015,7 @@
               }
             ],
             "completed": [],
-            "version": 54
+            "version": 77
           },
           "core": {
             "ok": true,
@@ -18473,7 +20023,7 @@
             "model": "exact",
             "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
             "optimal_guaranteed": true,
-            "calc_ms": 0.6,
+            "calc_ms": 0.3,
             "vehicles": [
               {
                 "id": "V1",
@@ -18621,7 +20171,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.6,
+          "calc_ms": 0.3,
           "urgent": 3,
           "mass": 75.0,
           "time": 50.0,
@@ -19134,6 +20684,207 @@
                 "scenario": "2"
               },
               "created_at": "2026-12-04T18:22:41.972778"
+            },
+            {
+              "id": 55,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-04T18:23:51.576959"
+            },
+            {
+              "id": 56,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T05:14:37.900889"
+            },
+            {
+              "id": 57,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:14:37.992872"
+            },
+            {
+              "id": 58,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:14:38.028004"
+            },
+            {
+              "id": 59,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "3"
+              },
+              "created_at": "2026-12-05T05:14:38.056683"
+            },
+            {
+              "id": 60,
+              "kind": "recovery_applied",
+              "data": {
+                "version": 59,
+                "dimension": "time_limit",
+                "truck_id": "V2"
+              },
+              "created_at": "2026-12-05T05:14:38.199648"
+            },
+            {
+              "id": 61,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "4"
+              },
+              "created_at": "2026-12-05T05:14:38.232185"
+            },
+            {
+              "id": 62,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-05T05:14:39.318693"
+            },
+            {
+              "id": 63,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:14:39.413230"
+            },
+            {
+              "id": 64,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:15:36.748853"
+            },
+            {
+              "id": 65,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:20:37.617249"
+            },
+            {
+              "id": 66,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:21:05.162174"
+            },
+            {
+              "id": 67,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "B",
+                "vehicle_id": "V2",
+                "actual_mass_kg": 20.0,
+                "actual_minutes": 20.0
+              },
+              "created_at": "2026-12-05T05:21:32.563341"
+            },
+            {
+              "id": 68,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "C",
+                "vehicle_id": "V2",
+                "actual_mass_kg": 25.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:21:40.172705"
+            },
+            {
+              "id": 69,
+              "kind": "shift_completed",
+              "data": {},
+              "created_at": "2026-12-05T05:21:45.494535"
+            },
+            {
+              "id": 70,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T05:23:00.378169"
+            },
+            {
+              "id": 71,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:23:00.412887"
+            },
+            {
+              "id": 72,
+              "kind": "trip_completed",
+              "data": {
+                "point_id": "A",
+                "vehicle_id": "V1",
+                "actual_mass_kg": 30.0,
+                "actual_minutes": 15.0
+              },
+              "created_at": "2026-12-05T05:23:00.441370"
+            },
+            {
+              "id": 73,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "3"
+              },
+              "created_at": "2026-12-05T05:23:00.469249"
+            },
+            {
+              "id": 74,
+              "kind": "recovery_applied",
+              "data": {
+                "version": 73,
+                "dimension": "time_limit",
+                "truck_id": "V2"
+              },
+              "created_at": "2026-12-05T05:23:00.554070"
+            },
+            {
+              "id": 75,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "4"
+              },
+              "created_at": "2026-12-05T05:23:00.587265"
+            },
+            {
+              "id": 76,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-05T05:23:01.737073"
+            },
+            {
+              "id": 77,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T05:23:01.822238"
             }
           ],
           "demo_id": "2",

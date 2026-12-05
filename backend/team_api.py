@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 from pydantic import Field, ValidationError, model_validator
 
 from .api import create_app, initial
+from .core_bridge import SOLVER
 from .models import Model, ID, Fill, Positive, Limit, Shift, Truck, Point, CompletedVisit, ResetRequest
 from .storage import Conflict
 from .storage import Store
@@ -117,7 +118,11 @@ def create_team_app(db_path=None):
         if ui.get("state") == "COMPLETED" and not allow_closed:
             raise Conflict("Смена завершена; начните новую через /api/shift/reset")
         shift = Shift.model_validate(shift.model_dump())
-        plan = app.state.calculate(shift)
+        token = SOLVER.set((metadata or {}).get("solver") or ui.get("solver") or "auto")
+        try:
+            plan = app.state.calculate(shift)
+        finally:
+            SOLVER.reset(token)
         events = list(ui.get("events", []))
         events.append(dict(id=shift.version+1, kind=kind, data=data,
                            created_at=datetime.now(timezone.utc).replace(tzinfo=None).isoformat()))
@@ -135,8 +140,65 @@ def create_team_app(db_path=None):
     def editable(saved):
         return Shift.model_validate(saved["shift"])
 
+    def explain_plan(shift, plan):
+        """Человекочитаемые причины для экрана: какой лимит помешал каждой отложенной точке
+        и почему план пуст. Коды rejection_reasons не меняются (на них опираются тесты)."""
+        num = lambda v: f"{float(v):g}"
+        pts = {p["id"]: p for p in shift["points"]}
+        trucks = {t["id"]: t for t in shift["trucks"]}
+        rows = {r["truck_id"]: r for r in plan["trucks"]}
+        def blocked(r):
+            return float(r.get("excess_mass", 0)) > 0 or float(r.get("excess_time", 0)) > 0
+        text = {}
+        for d in plan["deferred"]:
+            p = pts.get(d["point_id"])
+            if p is None:
+                continue
+            parts = []
+            for tid, codes in d["reasons"].items():
+                r, t = rows[tid], trucks.get(tid, {})
+                why = []
+                if not t.get("available", True):
+                    why.append("машина недоступна")
+                elif blocked(r):
+                    why.append("лимит уже превышен выполненными заездами — новые заезды запрещены")
+                else:
+                    if "mass" in codes:
+                        why.append(f"масса: нужно {num(p['mass'])} кг, осталось {num(r['remaining_mass'])} кг")
+                    if "time" in codes:
+                        why.append(f"время: нужно {num(p['time'])} мин, осталось {num(r['remaining_time'])} мин")
+                    if not why:
+                        why.append("помещается, но план с ней хуже по правилам (срочные → масса → время)")
+                parts.append(f"{tid}: " + "; ".join(why))
+            text[d["point_id"]] = parts
+        empty_reason = None
+        if not any(r["planned"] for r in plan["trucks"]) and plan["deferred"]:
+            free = [pts[d["point_id"]] for d in plan["deferred"] if d["point_id"] in pts]
+            lines = []
+            for tid, r in rows.items():
+                t = trucks.get(tid, {})
+                if not t.get("available", True):
+                    lines.append(f"{tid}: машина недоступна")
+                elif blocked(r):
+                    lines.append(f"{tid}: уже загружено больше нового лимита (превышение {num(r['excess_mass'])} кг / "
+                                 f"{num(r['excess_time'])} мин) — новые заезды запрещены")
+                else:
+                    shortest = min(free, key=lambda p: p["time"])
+                    lightest = min(free, key=lambda p: p["mass"])
+                    why = []
+                    if float(shortest["time"]) > float(r["remaining_time"]):
+                        why.append(f"самый короткий заезд {shortest['id']} — {num(shortest['time'])} мин, "
+                                   f"а остаток времени {num(r['remaining_time'])} мин")
+                    if float(lightest["mass"]) > float(r["remaining_mass"]):
+                        why.append(f"самая лёгкая партия {lightest['id']} — {num(lightest['mass'])} кг, "
+                                   f"а остаток массы {num(r['remaining_mass'])} кг")
+                    lines.append(f"{tid}: " + ("; ".join(why) or "ни одна точка не проходит одновременно по массе и времени"))
+            empty_reason = "Нет доступных заездов. " + " | ".join(lines)
+        return text, empty_reason
+
     def view_plan(saved):
         shift, plan = saved["shift"], saved["plan"]
+        rejection_text, empty_reason = explain_plan(shift, plan)
         selected = {v["point_id"] for v in shift["completed"]}
         selected.update(p for row in plan["trucks"] for p in row["planned"])
         fills = {p["id"]:p["fill"] for p in shift["points"]}
@@ -148,10 +210,14 @@ def create_team_app(db_path=None):
                     deferred=[p["point_id"] for p in plan["deferred"]],
                     rejection_reasons={p["point_id"]:[f"{t}: {', '.join(reasons) or 'ограничения текущего назначения'} (добавление к текущему плану)"
                         for t, reasons in p["reasons"].items()] for p in plan["deferred"]},
+                    rejection_text=rejection_text, empty_reason=empty_reason,
+                    limits={t["id"]: dict(mass_kg=t["mass_limit"], time_min=t["time_limit"], available=t.get("available", True))
+                            for t in shift["trucks"]},
                     objective=dict(urgent_count=plan["urgent"], total_mass_kg=plan["mass"], total_minutes=plan["time"]),
                     version=shift["version"],model=plan.get("model","unknown"),calc_ms=plan.get("calc_ms"),
                     optimal_guaranteed=plan.get("optimal_guaranteed"),model_reason=plan.get("model_reason",""),
-                    demo={k:v for k,v in saved.get("ui",{}).items() if k not in {"events","state"}},
+                    solver=saved.get("ui",{}).get("solver","auto"),
+                    demo={k:v for k,v in saved.get("ui",{}).items() if k not in {"events","state","solver"}},
                     core=plan.get("core"))
 
     def update_vehicle(vehicle_id, value):
@@ -228,6 +294,31 @@ def create_team_app(db_path=None):
             saved=demo_store.read();shift.version=saved["shift"]["version"] if saved else 0
             return view_plan(commit(shift,"demo_loaded",dict(scenario=case),saved=saved,allow_closed=True,metadata=metadata))
         finally:workspace.reset(token)
+
+    @app.get("/api/control-runs")
+    def control_runs():
+        from .control_runs import run_controls
+        from .planning import make_plan
+        from .core_bridge import core, core_shift
+        def by_order(shift):
+            res = core().compare_modes(core_shift(shift))
+            return list(res["modes"]["A"]["vehicles"][0]["selected"])
+        return app.state.compute(lambda: run_controls(make_plan, explain_plan, by_order))
+
+    @app.post("/api/demo/random")
+    def load_random_demo(req: dict):
+        from .control_runs import random_shift
+        try:
+            shift, metadata = random_shift(req.get("points", 8), req.get("vehicles", 2), req.get("seed"), req.get("tight", 0.5))
+        except (TypeError, ValueError) as exc:
+            raise HTTPException(422, f"параметры генератора: {exc}") from exc
+        token = workspace.set("demo")
+        try:
+            saved = demo_store.read(); shift.version = saved["shift"]["version"] if saved else 0
+            return view_plan(commit(shift, "demo_loaded", dict(scenario="random", seed=metadata["seed"]), saved=saved,
+                                    allow_closed=True, metadata=metadata))
+        finally:
+            workspace.reset(token)
 
     @app.put("/api/demo/input")
     def edit_demo(shift: Shift):
@@ -324,6 +415,14 @@ def create_team_app(db_path=None):
     def get_plan():
         return view_plan(load())
 
+    @app.put("/api/solver")
+    def put_solver(body: dict):
+        value = str((body or {}).get("solver", ""))
+        if value not in ("auto", "exact", "nn", "heuristic"):
+            raise HTTPException(422, "solver: допустимо auto, exact, nn, heuristic")
+        saved=load()
+        return view_plan(commit(editable(saved),"solver_changed",dict(solver=value),saved=saved,metadata=dict(solver=value)))
+
     @app.post("/api/optimize")
     def optimize():
         saved=load()
@@ -404,5 +503,30 @@ def create_team_app(db_path=None):
             item["algorithms"][row["mode"]]=row["actual"]
         return dict(scenarios=scenarios,summary={k:dict(optimal_scenarios=v["optimal"],limit_violations=v["violations"],errors=v["errors"]) for k,v in summary.items()})
 
+    serve_frontend(app)
     load()  # Initialize once before COIN's parallel first-load requests arrive.
     return app
+
+
+def serve_frontend(app):
+    """Публичный запуск одним портом: собранный интерфейс (frontend/dist) раздаётся тем же сервером, что и /api.
+
+    Локально в режиме разработки интерфейс отдаёт Vite, и этот код ничего не меняет: маршруты /api объявлены раньше.
+    """
+    import os
+    from fastapi.staticfiles import StaticFiles
+    from starlette.exceptions import HTTPException as StarletteHTTPException
+    dist = Path(os.environ.get("GREENPULSE_FRONTEND_DIST", Path(__file__).resolve().parents[1] / "frontend" / "dist"))
+    if not (dist / "index.html").is_file():
+        return
+
+    class SinglePage(StaticFiles):
+        async def get_response(self, path, scope):
+            try:
+                return await super().get_response(path, scope)
+            except StarletteHTTPException as exc:
+                if exc.status_code != 404 or path.startswith("api"):
+                    raise
+                return await super().get_response("index.html", scope)
+
+    app.mount("/", SinglePage(directory=dist, html=True), name="frontend")

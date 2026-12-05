@@ -8,7 +8,7 @@ import { useEngine } from '../core/EngineContext'
 import { useEngineState } from '../state/useEngineState'
 
 export function RouteRenderer({route,visible=true}:{route:EnterpriseRoute;visible?:boolean}){
-  const engine=useEngine(),selected=useEngineState(engine,state=>state.selected?.id===route.id||state.selected?.id===route.vehicleId),color=selected?'#f0c761':route.status==='running'?'#59dfaa':route.color??'#38c58b'
+  const engine=useEngine(),selected=useEngineState(engine,state=>state.selected?.id===route.id||state.selected?.id===route.vehicleId),color=selected?'#f0c761':route.color??(route.status==='running'?'#59dfaa':'#38c58b')
   const pointsSignature=route.points.map(point=>`${point.x},${point.y},${point.z}`).join(';'),stopsSignature=(route.stops??[]).map(stop=>`${stop.id}:${stop.position.x},${stop.position.y},${stop.position.z}`).join(';')
   const curvePoints=useMemo(()=>{const curve=createRouteCurve(route.points,route.stops?.map(stop=>stop.position));return curve?curve.getPoints(Math.max(96,Math.ceil(curve.getLength()*3))).map(point=>[point.x,.14,point.z] as [number,number,number]):[]},[pointsSignature,stopsSignature])
   if(!visible||curvePoints.length<2)return null

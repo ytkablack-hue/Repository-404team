@@ -24,10 +24,12 @@ export function registerVehiclePosition(engine:Engine,id:string,position:Vec3,he
 export function unregisterVehiclePosition(engine:Engine,id:string):void{worlds.get(engine)?.vehicles.delete(id)}
 
 /** Caps forward speed before polygon contact. At shared junctions, lower ID has stable priority. */
-export function collisionSpeedLimit(engine:Engine,id:string,position:Vec3,heading:FootprintPoint,type?:string):{speed:number;obstacleId?:string;blocked:boolean}{
+export function collisionSpeedLimit(engine:Engine,id:string,position:Vec3,heading:FootprintPoint,type?:string,options?:{routeFollowing?:boolean}):{speed:number;obstacleId?:string;blocked:boolean}{
   const world=getWorld(engine),self=world.vehicles.get(id),footprint=self?.footprint??vehicleFootprint(type,position,heading),forward=normalize(heading),side={x:forward.z,z:-forward.x}
   let limit=Infinity,obstacleId:string|undefined
-  for(const collider of world.staticColliders){const speed=approachSpeedLimit(position,footprint.polygon,collider.polygon,forward,side);if(speed<limit){limit=speed;obstacleId=collider.id}}
+  // Planned routes already follow the yard driveways; static obstacles only matter for free-driving vehicles.
+  // Without this guard a truck parked near the warehouse or fence is frozen at speed 0 forever.
+  if(!options?.routeFollowing)for(const collider of world.staticColliders){const speed=approachSpeedLimit(position,footprint.polygon,collider.polygon,forward,side);if(speed<limit){limit=speed;obstacleId=collider.id}}
   for(const[otherId,other]of world.vehicles){if(otherId===id)continue
     const speed=approachSpeedLimit(position,footprint.polygon,other.footprint.polygon,forward,side),centerDistance=Math.hypot(other.position.x-position.x,other.position.z-position.z),crossingOrHeadOn=Math.abs(dot(forward,normalize(other.heading)))<.72||dot(forward,normalize(other.heading))<-.72
     const yieldToOther=crossingOrHeadOn&&centerDistance<footprint.length+other.footprint.length&&id.localeCompare(otherId)>0

@@ -25,7 +25,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.22,
+    "elapsed_ms": 0.2526,
     "assignments": {
       "M1": [
         "A"
@@ -75,7 +75,7 @@
     "optimal": false,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 1.1899,
+    "elapsed_ms": 1.2929,
     "assignments": {
       "M1": [
         "B",
@@ -126,7 +126,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.7951,
+    "elapsed_ms": 0.8029,
     "assignments": {
       "M1": [
         "A"
@@ -176,7 +176,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.1911,
+    "elapsed_ms": 0.2606,
     "assignments": {
       "M1": [
         "A"
@@ -226,7 +226,7 @@
     "optimal": false,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 1.2202,
+    "elapsed_ms": 1.3251,
     "assignments": {
       "M1": [
         "B",
@@ -277,7 +277,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.7772,
+    "elapsed_ms": 0.832,
     "assignments": {
       "M1": [
         "A"
@@ -327,7 +327,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.1856,
+    "elapsed_ms": 0.225,
     "assignments": {
       "M1": [],
       "M2": [
@@ -375,7 +375,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.9648,
+    "elapsed_ms": 1.9275,
     "assignments": {
       "M1": [],
       "M2": [
@@ -423,7 +423,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.6266,
+    "elapsed_ms": 1.6346,
     "assignments": {
       "M1": [],
       "M2": [
@@ -471,7 +471,7 @@
     "optimal": false,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.2145,
+    "elapsed_ms": 0.2943,
     "assignments": {
       "M1": [
         "A"
@@ -521,7 +521,7 @@
     "optimal": false,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 1.0666,
+    "elapsed_ms": 1.2079,
     "assignments": {
       "M1": [
         "E"
@@ -571,7 +571,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.6677,
+    "elapsed_ms": 0.7536,
     "assignments": {
       "M1": [
         "C",
@@ -622,7 +622,7 @@
     "optimal": false,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.228,
+    "elapsed_ms": 0.2364,
     "assignments": {
       "M1": [
         "A"
@@ -672,7 +672,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 1.0639,
+    "elapsed_ms": 1.0932,
     "assignments": {
       "M1": [
         "E"
@@ -722,7 +722,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.9383,
+    "elapsed_ms": 1.0203,
     "assignments": {
       "M1": [
         "B"
@@ -772,7 +772,7 @@
     "optimal": false,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.2013,
+    "elapsed_ms": 0.2538,
     "assignments": {
       "M1": [
         "D"
@@ -821,7 +821,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.8875,
+    "elapsed_ms": 1.3385,
     "assignments": {
       "M1": [],
       "M2": [
@@ -869,7 +869,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.6122,
+    "elapsed_ms": 1.0883,
     "assignments": {
       "M1": [
         "D"
@@ -918,7 +918,7 @@
     "optimal": false,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.2005,
+    "elapsed_ms": 0.3736,
     "assignments": {
       "M1": [
         "A"
@@ -967,7 +967,7 @@
     "optimal": false,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 1.0427,
+    "elapsed_ms": 2.0813,
     "assignments": {
       "M1": [
         "C"
@@ -1017,7 +1017,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.6542,
+    "elapsed_ms": 1.1165,
     "assignments": {
       "M1": [
         "B"
@@ -1067,7 +1067,7 @@
     "optimal": false,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.1904,
+    "elapsed_ms": 0.2117,
     "assignments": {
       "M1": [
         "A"
@@ -1116,7 +1116,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.9983,
+    "elapsed_ms": 1.3291,
     "assignments": {
       "M1": [
         "B"
@@ -1165,7 +1165,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.6461,
+    "elapsed_ms": 0.7824,
     "assignments": {
       "M1": [
         "B"
@@ -1214,7 +1214,7 @@
     "optimal": false,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.1828,
+    "elapsed_ms": 0.1941,
     "assignments": {
       "M1": [],
       "M2": [
@@ -1261,7 +1261,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.8939,
+    "elapsed_ms": 1.0259,
     "assignments": {
       "M1": [],
       "M2": [
@@ -1308,7 +1308,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.5544,
+    "elapsed_ms": 0.5922,
     "assignments": {
       "M1": [],
       "M2": [
@@ -1355,7 +1355,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.1912,
+    "elapsed_ms": 0.205,
     "assignments": {
       "M1": [
         "A"
@@ -1405,7 +1405,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.9663,
+    "elapsed_ms": 1.1118,
     "assignments": {
       "M1": [
         "A"
@@ -1455,7 +1455,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.7761,
+    "elapsed_ms": 0.641,
     "assignments": {
       "M1": [
         "A"
@@ -1505,7 +1505,7 @@
     "optimal": false,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.2116,
+    "elapsed_ms": 0.2216,
     "assignments": {
       "M1": [
         "A"
@@ -1555,7 +1555,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 1.144,
+    "elapsed_ms": 1.3107,
     "assignments": {
       "M1": [
         "C"
@@ -1605,7 +1605,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.6625,
+    "elapsed_ms": 0.6943,
     "assignments": {
       "M1": [
         "A"
@@ -1655,7 +1655,7 @@
     "optimal": false,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.185,
+    "elapsed_ms": 0.3644,
     "assignments": {
       "M1": [],
       "M2": [
@@ -1703,7 +1703,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.8635,
+    "elapsed_ms": 0.9747,
     "assignments": {
       "M1": [],
       "M2": [
@@ -1751,7 +1751,7 @@
     "optimal": true,
     "violations": 0,
     "errors": 0,
-    "elapsed_ms": 0.5983,
+    "elapsed_ms": 1.1863,
     "assignments": {
       "M1": [],
       "M2": [

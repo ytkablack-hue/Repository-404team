@@ -1,5 +1,5 @@
 {
-  "run_utc": "2026-12-04T18:19:58.189325+00:00",
+  "run_utc": "2026-12-05T05:14:08.668567+00:00",
   "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
   "kernel": "core.api.plan",
   "kernel_source_commit": "acf5c4cd9c7a625164b213652a4759f0d40bc19c",
@@ -8,7 +8,7 @@
   "B": "team kernel for second truck then first",
   "C": "joint team kernel",
   "sha256": {
-    "backend/vendor/greentech/core/api.py": "6fe811bd7cb635f297c81efaad5904d1be931b0d3ed2661b2e0be6f3d58e98df",
+    "backend/vendor/greentech/core/api.py": "0e69610aa7ebd58afae2cdaa6d37b18ba8bf3cbe6be267be0679de00cc83c47f",
     "backend/vendor/greentech/core/optimizer.py": "49faf14c0d29f6797449f6253c29f46f178ec6a3dd6599029cfb7e4a5f107e8d",
     "backend/planning.py": "b026b67c70aa29ac31d9838879a55aad27736e5de772954f9e98b98b89b3bdf4",
     "backend/experiment.py": "56bbcacb2db6a86bdda03cc48797869065f5630ab0e1e94ac311fdd55a20a4a2",

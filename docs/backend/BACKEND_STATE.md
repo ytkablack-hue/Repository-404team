@@ -13,22 +13,23 @@
 - Основной приоритет: обязательные контрольные проверки. Никаких обязательных внешних сервисов. Реальный 2ГИС не требуется.
 - Дедлайны по времени Астаны: 04.12 13:00 (кейс), 04.12 19:00 (промежуточная версия), 05.12 12:00 (сдача), 05.12 12:00–14:00 (защита). Работать только в разрешённые организаторами часы.
 
-## 1. Текущая сводка (актуальная интеграция)
+## 1. Текущая сводка —05.12.2026 final-fixed
 
 | Поле | Значение |
 |---|---|
-| Последнее обновление | 04.12.2026, финальная интеграционная проверка |
-| Рабочая ветка | feature/team-integration; только она разрешена для изменений/push |
-| База QA | 93b47b16d3a33ca776bba958670eb22952f84789 |
-| Актуальный COIN | 6ca1f934dc10f8bea69c7ca986955d973b08408a, UI/engine/models/simulations/world/routes |
-| Актуальный main | c358eff27e6d92736e4d65d9e771f8bf3bad798e, greentech-final.zip; core/weights идентичны acf5c4c |
-| Проверено | 62 backend tests;19 engine;36 A/B/C;31 реальный HTTP;31 JSON examples;NN и heuristic в разных venv; браузерные demo/официальные контроли |
-| Чистое окружение | новая venv + npm ci; актуальные исходники повторно:62/62,14.925с;build10.83с;19/19engine |
-| Результат эксперимента | A4/12, B8/12, C12/12;0errors/violations |
-| Публикация | VERIFIED: код9afb03e опубликован; ZIP создан и проверен; документационное подтверждение следует отдельным коммитом |
-| Программа | http://127.0.0.1:5173/; backend8000; локальный launcher работает |
-| Ограничения |200free/8trucks;interactive restore/compare8;NN/heuristic без гарантии;native prompts и конечное прибытие всей анимации не автоматизированы |
-| Основной отчёт | docs/team/TEAM_INTEGRATION.md; README; фактические JSON проверки docs/team |
+| Ветка |feature/team-integration;main/COIN/backend-qa не изменять;merge/force запрещены |
+| База архива |d5a84f16dc2a5ac5fdfddd852fd841d57637a0ff;манифестblobхешипроверены |
+| Источники |mainc358eff/COIN6ca1f93/backend-qa93b47b1;повторныйfetchбезновыхкоммитов |
+| ФинальныйQA |70/70backend13.522с;19/19engine;build13.19с;9/9UI;32HTTP;31examples |
+| Эксперимент |36ABC,A4/B8/C12,ошибок/нарушений0 |
+| Модели |реальныйexact/nn_v2/heuristic;отдельныйfallbackбезtorch;всеUIметодыпроверены |
+| Браузер |движениедвухмашин,V1stop/resume;actualtripinvalid/cancel/ABCcomplete/finish;SQLiteподтвердил |
+| Исправленодополнительно |promptIAB→формаactualmass/timeвCOINокнебезCSSизменений |
+| Отчёт |docs/team/FINAL_CHECK.md,FINAL_*JSON,HTTP_CHECK |
+| Программа |http://127.0.0.1:5173/,API8000;demo2/auto;mainversion2неизменна |
+| Ограничения |200free/8trucks,interactive8;полныйвозвратвсейанимации/Docker/cloudнетестировались |
+| Публикация |IN PROGRESS:finalreview/commit/push толькоfeature/team-integration |
+| Следующая задача |После публикации автономнаяWindowsсборка безPython/Node/npm,offlineQA,ZIPвGitHubReleases |
 
 Исторические разделы ниже относятся к предыдущим версиям и не заменяют эту сводку.
 
@@ -372,3 +373,26 @@ API shift-v1 описан в README.md, INTEGRATION.md, /docs и 31 api-examples
 - FINAL_QA: свежая загрузка браузера после исправления shader — ошибок0; 3Dгород виден, start/pause маршрутов подтверждены. HTTP31/31 +QAexamples31;основнаяверсия2 не менялась. Изолированнаякопия62/62(14.925с),engine19/19,build10.83с. ОтчётTEAM_INTEGRATION.md иREADME обновлены; официальный Word повторно сверён по GreenTech стр11–14.
 
 - PUBLISHED_TEAM:9afb03e2b1c9dbe739f3349a6244da5d54804276, pushтолькоHEAD:refs/heads/feature/team-integration, ls-remoteсовпал. Mainc358eff/COIN6ca1f93/backend-qa93b47b1неизменны. ZIPrelease/GreenPulse-team-integration.zip создан изGitHEAD,CRCпроверен,NNweights/3Dassets/launcherвключены,env/caches/DBисключены. После документационного подтверждения архив пересобирается изтогоHEAD сBUILD_INFO.commit.
+
+
+## Финальная проверка 5 декабря
+
+- В интеграционную ветку подготовлены 23 изменения из проверенного архива команды: объяснения отказов, контрольные прогоны, редактирование смены, выбор метода, исправления движения/цветов 3D, кроссплатформенный запуск и единый HTTP-сервер. CSS и исходные ветки участников не затрагиваются.
+- Дополнительно исправлены изоляция базы публичного демо, порт запуска, Docker lockfile, BUILD_INFO и инструкции.
+- Чистый Python 3.12 без PyTorch: 70/70 backend, 19/19 3D, сборка Vite, 32/32 HTTP, 31/31 API fixtures, 9/9 контрольных сценариев, A/B/C 4/12, 8/12, 12/12. Эвристика проверена; NN подтверждена прежними проверками команды, не последним прогоном. Рабочая смена не меняется.
+- Windows/полная браузерная анимация/Docker в последнем окружении не перепроверены; публичный хостинг ещё не запущен.
+- База изменений: d5a84f16dc2a5ac5fdfddd852fd841d57637a0ff. Новый SHA доступен в истории GitHub. См. docs/team/FINAL_CHECK.md.
+
+## Повторная публикация финального архива — 05.12.2026
+
+- Архив Downloads/GreenPulse-final-fixed.zip распакован в ignored .qa-clean-final-fixed. Манифест проверен: все old_sha соответствуют HEAD d5a84f1, все new_sha соответствуют байтам архива. Git fetch: mainc358eff/COIN6ca1f93/backend-qa93b47b1/integrationd5a84f1, новых изменений участников нет.
+- Перенесены только27 файлов манифеста и сам PUBLISH_MANIFEST.json; вспомогательный publish-скрипт архива не используется. Исправления движения/угла/парковки, solver selector,controls9,редактор/причины/публичный launcher сохранены. Заявленные в архиве70/19/9 результаты пока НЕ считаются проверенными на этом компьютере: начата фактическая регрессия.
+
+- VERIFIED_FINAL_WINDOWS:70/70backend18.415с,19/19engine,frontendbuild15.49с(index-BAf6wHQ2.js);36реальныхABC A4/B8/C12 безнарушений;31APIexamples;upstreamcontrols11/11+smoke15/15(сPYTHONUTF8=1; первыйвыводcp1251упалдоокончания). РеальныйHTTP31/31:основнаясменанеизменна. UIконтроли9/9; обе машины визуально двигаются, JavaScript errors0. Остановка/выполнение ещёпроверяются.
+
+- VERIFIED_UI:V1 доехала доостановки,waiting и разрешение продолжения работают;прибытие нефиксируетреальныйзаезд. НайденоштатноевыполнениеA:prompt()неподдерживаетсяIAB,JavaScriptошибка. ИсправляетсятехническиформойвтомжеокнеCOIN(масса/время/подтвердить/отмена),безизмененияCSS/дизайна. ТребуетсяповторUI/build/engine.
+- MODELS_VERIFIED:actual autoexact0.7мс;forcedexact0.6мс;NN100=57urgent479кг806.2мс;manualheuristic100=55urgent480кг73.5мс. Безtorchвотдельнойvenv автоfallback=heuristic55/480123.3мс,нетгарантии. ОтветыFINAL_MODEL_CHECK.json/FINAL_FALLBACK_CHECK.json.
+
+- FINAL_UI_FIX_VERIFIED:prompt заменён формой массы/времени в существующемCOIN окне;0массы→конкретная422ошибка,план/историясохранены;отмена проверена. A30/15,B20/20,C25/15 выполнены UI, затемсменаCOMPLETED. НезависимыйHTTP+SQLiteчтение подтвердило3записи/3urgent75кг50мин(смFINAL_UI_SAVED_CHECK.json). Свежийбраузерerrors0;buildпослеисправления13.19с,engine19/19.
+
+- FINAL_REGRESSION:70/70послеформы13.522с;19/19;build13.19с;32HTTP. UI100autoNN870.4мс/manualheur125.2/manualNN1026.3;smallmanualexact0.8/auto0.9мс;JSerrors0.

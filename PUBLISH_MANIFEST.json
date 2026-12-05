@@ -1,0 +1,168 @@
+{
+  "base_commit": "d5a84f16dc2a5ac5fdfddd852fd841d57637a0ff",
+  "repository": "ytkablack-hue/Repository-404team",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "old_sha": null,
+      "new_sha": "a8dde2a2939ef7a55299f88993b0867e89f2140e",
+      "mode": "100644"
+    },
+    {
+      "path": "BUILD_INFO.json",
+      "old_sha": null,
+      "new_sha": "10ab68072084feb73b7a20dc6312e7d453968272",
+      "mode": "100644"
+    },
+    {
+      "path": "DEPLOY.md",
+      "old_sha": null,
+      "new_sha": "2abacc11ddece422271253d784fc6d4bcf20de6e",
+      "mode": "100644"
+    },
+    {
+      "path": "Dockerfile",
+      "old_sha": null,
+      "new_sha": "d764d430a4180bf761c066a55a4bb3e572b39920",
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "old_sha": "b51f1f925b0735116e2d4f747bdadd3eb0ab2667",
+      "new_sha": "c6722283634c046555799a32df041e3bd3ade0b9",
+      "mode": "100644"
+    },
+    {
+      "path": "backend/control_runs.py",
+      "old_sha": null,
+      "new_sha": "48f0ed9c68ff34978f85e553f59be5ed817cd67b",
+      "mode": "100644"
+    },
+    {
+      "path": "backend/core_bridge.py",
+      "old_sha": "f9c8eebb61c3af0f5dc1aacb051f0a68bb607edf",
+      "new_sha": "4866b685ebe8b7defb3a3efc24ce7c37cfc9f238",
+      "mode": "100644"
+    },
+    {
+      "path": "backend/greenpulse/spatial.py",
+      "old_sha": "b109fc2f08d751b9f5ff7acbccd01c4db212801d",
+      "new_sha": "24a814cf431af9592094a06e8090b3a413fd3efa",
+      "mode": "100644"
+    },
+    {
+      "path": "backend/team_api.py",
+      "old_sha": "0c5e92986619661c5f2d84142bf42af05baf65cd",
+      "new_sha": "f543f66159c40cfa6eda4b9d00fd15f3edbc5813",
+      "mode": "100644"
+    },
+    {
+      "path": "backend/vendor/greentech/CHECKPOINT_03.md",
+      "old_sha": "deb6058896bdcfa3a4c98ad8f6c118e36ec5caee",
+      "new_sha": "a8d462552c7b6e56f9f3a492620648fd20bcb906",
+      "mode": "100644"
+    },
+    {
+      "path": "backend/vendor/greentech/core/api.py",
+      "old_sha": "e57fa00b388785999435ec54db2c12555fe947a0",
+      "new_sha": "5ecadf75878cd56d8d5e7da181c54e6f6a727ed0",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/huggingface/README.md",
+      "old_sha": null,
+      "new_sha": "fe5247ce361c93ab38f6f36a35a178549a1d47b6",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/backend/BACKEND_STATE.md",
+      "old_sha": "8453b9f7ac7530af8b5ee5d1d2a3cb4d5a18feef",
+      "new_sha": "eba0e55a38b386952a1ec6dbbeb07013e1abead3",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/team/FINAL_CHECK.md",
+      "old_sha": null,
+      "new_sha": "79084f0e0c1922fe83cc70750212bfb15a139dff",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/team/TEAM_INTEGRATION.md",
+      "old_sha": "82f3cf2640f1a25f547359de3529bfba71152d02",
+      "new_sha": "7a9d93a62f0599b183dcffa8ac4646f44aa1a01d",
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/packages/greentech-3d-engine/src/objects/Truck.tsx",
+      "old_sha": "61bef6abbc66ad151f13b083cd91f7bb4f102c5c",
+      "new_sha": "bfac34e405ac1600b07043cfdca8744fc878b342",
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/packages/greentech-3d-engine/src/routes/RouteRenderer.tsx",
+      "old_sha": "cc0f73fe3cf4c279b1bbde05c3d4edfc3b4aa535",
+      "new_sha": "2462b6c438a85f9058d56a186b6bc786fa9ef9cd",
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/packages/greentech-3d-engine/src/simulation/CollisionAvoidance.ts",
+      "old_sha": "4713a99241b46d3880350a245a2372620f9f07ee",
+      "new_sha": "0b8a3ddcdf01e8d2687b63249615e35efc8430b7",
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "old_sha": "bc4acb620d15038237be05c8a4930d535566c448",
+      "new_sha": "03a1af623461ce25f13215360d383df40340d679",
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/src/api.ts",
+      "old_sha": "7d8d13adb0ab07def7aa97bf9311375451b09cbe",
+      "new_sha": "c8209fba3eb4252c64650d648c56dc9c52d3e141",
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/src/windows/DemoWindow.tsx",
+      "old_sha": "6d3f0afb68d1906dff34a14d641082015d56bd29",
+      "new_sha": "573cbc70821f2fced06d104fb42e36c60c7c8d96",
+      "mode": "100644"
+    },
+    {
+      "path": "serve_public.py",
+      "old_sha": null,
+      "new_sha": "54e549a23b838b846331aa4082c08cd1b15a6a46",
+      "mode": "100644"
+    },
+    {
+      "path": "start-greenpulse.sh",
+      "old_sha": null,
+      "new_sha": "2902d636249269e098fdfa169b3168d3bbb5e174",
+      "mode": "100755"
+    },
+    {
+      "path": "start_greenpulse.py",
+      "old_sha": "b4b1cdf65b44fad2230f2a9e1d9eafc548d4b8fa",
+      "new_sha": "8db7b5cf4b33e60fa04c4d0f0a8291c2d7e8960e",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_control_runs.py",
+      "old_sha": null,
+      "new_sha": "21d61e135c29a34aa7dbb20d1685a0267d455108",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_public_launch.py",
+      "old_sha": null,
+      "new_sha": "fe318a75fc3ef74ee632976c9195dae168b60cdd",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_solver_choice.py",
+      "old_sha": null,
+      "new_sha": "750783052ed21058450e629d912e6ede25d49e03",
+      "mode": "100644"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "status": "VERIFIED",
+  "source": "UI actions followed by independent HTTP and SQLite read",
+  "state": "COMPLETED",
+  "completed": [
+    {
+      "point_id": "A",
+      "truck_id": "V1",
+      "mass": 30.0,
+      "time": 15.0,
+      "fill": 90.0,
+      "sequence": 1
+    },
+    {
+      "point_id": "B",
+      "truck_id": "V2",
+      "mass": 20.0,
+      "time": 20.0,
+      "fill": 95.0,
+      "sequence": 2
+    },
+    {
+      "point_id": "C",
+      "truck_id": "V2",
+      "mass": 25.0,
+      "time": 15.0,
+      "fill": 88.0,
+      "sequence": 3
+    }
+  ],
+  "totals": {
+    "urgent": 3,
+    "mass": 75.0,
+    "time": 50.0
+  },
+  "version": 69
+}

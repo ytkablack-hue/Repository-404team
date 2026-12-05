@@ -12,13 +12,26 @@ def _generated_position(kind: str, object_id: str, index: int, seed: int) -> tup
     object_seed = (seed ^ zlib.crc32(object_id.encode("utf-8"))) & 0xFFFFFFFF
     randomizer = random.Random(object_seed)
     if kind == "container":
-        column, row = index % 3, index // 3
-        x = (-13.5, 0.0, 13.5)[column] + randomizer.uniform(-0.35, 0.35)
-        z = -10.0 + row * 3.2 + randomizer.uniform(-0.25, 0.25)
+        # Свободная часть огороженного двора (x -18..18, z -16..-3): склад, погрузка и стоянка машин — южнее.
+        # Сетка 2.6 м; лишние точки — рядами севернее забора двора, а не на дорогах внутри двора.
+        cols, rows, step = 14, 6, 2.6
+        if index < cols * rows:
+            column, row = index % cols, index // cols
+            x = -16.9 + column * step
+            z = -15.5 + row * step
+        else:
+            extra = index - cols * rows
+            column, row = extra % 16, extra // 16
+            x = -19.5 + column * step
+            z = -21.5 - row * step
+        x += randomizer.uniform(-0.15, 0.15)
+        z += randomizer.uniform(-0.15, 0.15)
         rotation = randomizer.choice((0.0, 0.0, 0.0, 1.57079632679))
     else:
-        parking = [(2.0, 12.0), (6.0, 12.0), (10.0, 12.0), (14.0, 12.0),
-                   (2.0, 6.0), (6.0, 6.0), (10.0, 6.0), (14.0, 6.0)]
+        # Slots ordered by distance to the east exit; the column next to the warehouse (x=2) is not used:
+        # a truck parked there is stopped by collision avoidance against the warehouse wall.
+        parking = [(14.0, 12.0), (10.0, 12.0), (6.0, 12.0), (14.0, 7.0),
+                   (10.0, 7.0), (6.0, 7.0), (14.0, 9.5), (10.0, 9.5)]
         x, z = parking[index % len(parking)]
         x += randomizer.uniform(-0.12, 0.12)
         z += randomizer.uniform(-0.12, 0.12)
@@ -32,7 +45,7 @@ def ensure_generated_positions(items: Iterable[SpatialModel], kind: str, seed: i
     for index, item in enumerate(ordered):
         generated = item.metadata.get("coordinate_source") == "generated"
         missing = item.x is None or item.y is None or item.z is None
-        layout_version = 3 if kind == "truck" else 1
+        layout_version = 4 if kind == "truck" else 2
         stale = generated and (item.metadata.get("world_seed") != seed or item.metadata.get("coordinate_layout_version", 1) != layout_version)
         if not (missing or stale):
             result.append(item)

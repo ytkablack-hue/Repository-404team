@@ -789,7 +789,7 @@
             "model": "exact",
             "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
             "optimal_guaranteed": true,
-            "calc_ms": 18.0,
+            "calc_ms": 18.1,
             "vehicles": [
               {
                 "id": "M1",
@@ -907,7 +907,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 18.0,
+          "calc_ms": 18.1,
           "urgent": 2,
           "mass": 50.0,
           "time": 35.0,

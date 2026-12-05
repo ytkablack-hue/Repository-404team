@@ -22,6 +22,7 @@ def run(base):
 
     health=request("GET","/health");assert health["optimizer"]=="core.api.plan"
     before=request("GET","/snapshot")
+    controls=request("GET","/control-runs");assert controls["passed"]==controls["total"]==9
     p=request("POST","/demo/load/1");assert (len(p["urgent_served"]),p["total_mass_kg"])==(2,45)
     r=request("POST","/core/compare_modes",{},True)
     assert (r["modes"]["A"]["urgent"],r["modes"]["C"]["urgent"])==(1,2)

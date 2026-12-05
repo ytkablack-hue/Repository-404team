@@ -85,3 +85,9 @@
 - Финальное уточнение: обнаружен COIN6ca и mainc358eff при повторном fetch; обновления перенесены выборочно безmerge. Подключеныworld/routes и новые координаты. Найдена и исправлена пропущенная скобка fragmentShader.62/62backend,19/19engine,36ABC,31HTTP,чистыйbuild; свежий браузер безошибок. Старые60/13 выше — результаты предыдущего этапа.
 
 - ZIP фактически создан и проверен через testzip; включает исходники,weights,assets,locks,launcher. Зависимости/кэши/БД/.git исключены; окончательный SHA исходников указан внутри BUILD_INFO.json. Код9afb03e опубликован только в feature/team-integration.
+
+## Финальная интеграция архива —05.12.2026
+- Исполнитель:Zhanbolat Alpysbayev;инструмент:Codex. Запрос:импортfinal-fixed/проверки70/19/build/9/models/3D/trips/публикациятолькоintegration.
+- Решение:манифестхешипроверены,27файловперенесены,новыхкоммитовнет. НайденpromptunsupportedIAB;исправленформойвCOINокнебезCSSизменений.
+- Проверка:70/70backend13.522с,19/19engine,build13.19с,9/9UI,32HTTP,36ABC/C12;реальныйNNиfallbackбезtorch;ABCactualtripUI→SQLite3записи75/50COMPLETED.0JSпослеfix. Docker/cloudневыполнялись.
+- Последующий запрос пользователя:автономнаяofflineWindowsсборкаснейросетью/3D/демо,безPython/Node/npm,чистыйзапускиZIPGitHubReleases;работапослепубликацииисправлений.

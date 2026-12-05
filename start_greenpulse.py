@@ -1,4 +1,4 @@
-"""Windows launcher: isolated dependencies, two local services, browser, cleanup."""
+"""Launcher (Windows, macOS, Linux): isolated dependencies, two local services, browser, cleanup."""
 import argparse
 import hashlib
 import os
@@ -18,11 +18,11 @@ def run(command, cwd=ROOT):
 
 
 def ready(url, process):
-    for _ in range(100):
+    for _ in range(300):
         if process.poll() is not None:
             raise RuntimeError(f"Service exited; inspect {ROOT / '.greenpulse-logs'}")
         try:
-            with urllib.request.urlopen(url,timeout=1) as response:
+            with urllib.request.urlopen(url,timeout=10) as response:
                 if response.status==200:return
         except OSError:
             time.sleep(.2)
@@ -35,7 +35,7 @@ def main():
     parser.add_argument('--without-nn',action='store_true',help='Skip optional PyTorch installation; existing installations are still used')
     args=parser.parse_args()
     os.chdir(ROOT)
-    python=ROOT/'.venv/Scripts/python.exe'
+    python=ROOT/('.venv/Scripts/python.exe' if os.name=='nt' else '.venv/bin/python')
     npm=shutil.which('npm.cmd') or shutil.which('npm')
     node=shutil.which('node')
     if not npm or not node:raise RuntimeError('Install Node.js LTS with npm, then run again')
@@ -60,9 +60,11 @@ def main():
     # Refuse occupied ports instead of opening another app or killing its process.
     import socket
     for port in (8000,5173):
+        # A listening service accepts the connection; a socket in TIME_WAIT after a recent restart does not.
         with socket.socket() as probe:
-            try:probe.bind(('127.0.0.1',port))
-            except OSError:raise RuntimeError(f'Port {port} is occupied. Stop the previous GreenPulse instance first.')
+            probe.settimeout(0.5)
+            if probe.connect_ex(('127.0.0.1',port))==0:
+                raise RuntimeError(f'Port {port} is occupied. Stop the previous GreenPulse instance first.')
     processes=[];handles=[]
     env=os.environ.copy();env['ECODISPATCH_DB']=str(ROOT/'greenpulse.sqlite3')
     try:

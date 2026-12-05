@@ -30,6 +30,8 @@ from risk import plan_risk  # noqa: E402
 API_VERSION = "1.0"
 EXACT_DEADLINE_S = 0.3        # точная модель: если не уложилась — нейросеть
 BIG_SHIFT_FREE_POINTS = 40    # больше свободных точек — сразу нейросеть (точный перебор не успеет)
+FORCED_EXACT_DEADLINE_S = 10.0  # точная модель, выбранная вручную: ждём дольше, потом всё равно запасной путь
+SOLVERS = ("auto", "exact", "nn", "heuristic")
 NN_BUDGET_S = 1.0             # бюджет нейросети: генерация вариантов + доводка
 RESTORE_MAX_FREE_POINTS = 25  # restore делает много точных пересчётов — только для небольших смен
 
@@ -209,8 +211,14 @@ def validate(shift: dict) -> dict:
         return _fail([("shift", f"не удалось разобрать смену: {type(ex).__name__}: {ex}")])
 
 
-def plan(shift: dict, previous_plan=None) -> dict:
-    """Основной расчёт. previous_plan — прошлый ответ plan() (или список ID), чтобы найти потерянные срочные."""
+def plan(shift: dict, previous_plan=None, solver: str = "auto") -> dict:
+    """Основной расчёт. previous_plan — прошлый ответ plan() (или список ID), чтобы найти потерянные срочные.
+
+    solver: auto — точная модель, при большой смене нейросеть (по умолчанию); exact — только точная
+    (до 10 с, затем запасной путь); nn — сразу нейросеть; heuristic — сразу эвристика (режим A + доводка).
+    """
+    if solver not in SOLVERS:
+        return {"ok": False, "errors": [{"field": "solver", "message": f"допустимо: {', '.join(SOLVERS)}"}]}
     v = validate(shift)
     if not v["ok"]:
         return v
@@ -219,22 +227,30 @@ def plan(shift: dict, previous_plan=None) -> dict:
     fixed = {i for ids in d.served.values() for i in ids}
     n_free = sum(1 for p in d.raw_points if str(p["id"]).strip() not in fixed)
     model, reason, optimal = "exact", "точная модель: полный перебор с отсечениями", True
+    deadline = FORCED_EXACT_DEADLINE_S if solver == "exact" else EXACT_DEADLINE_S
     try:
-        if n_free > BIG_SHIFT_FREE_POINTS:
+        if solver in ("nn", "heuristic") or (solver == "auto" and n_free > BIG_SHIFT_FREE_POINTS):
             raise SearchLimit
-        d.deadline_s = EXACT_DEADLINE_S
+        d.deadline_s = deadline
         res = d.recalc()
-        reason += f", уложилась в {int(EXACT_DEADLINE_S * 1000)} мс"
+        reason += (f", выбрана вручную, уложилась в лимит {deadline:g} с" if solver == "exact"
+                   else f", уложилась в {int(deadline * 1000)} мс")
     except SearchLimit:
-        why = (f"больше {BIG_SHIFT_FREE_POINTS} свободных точек ({n_free})" if n_free > BIG_SHIFT_FREE_POINTS
-               else f"точная модель не уложилась в {int(EXACT_DEADLINE_S * 1000)} мс")
+        if solver in ("nn", "heuristic"):
+            why = "выбрано вручную"
+        elif solver == "auto" and n_free > BIG_SHIFT_FREE_POINTS:
+            why = f"больше {BIG_SHIFT_FREE_POINTS} свободных точек ({n_free})"
+        else:
+            why = (f"точная модель не уложилась в {deadline:g} с" if solver == "exact"
+                   else f"точная модель не уложилась в {int(deadline * 1000)} мс")
         d.deadline_s = None
-        if _nn_policy() is not None:
+        if solver != "heuristic" and _nn_policy() is not None:
             d.assign_fn = _nn_assign(NN_BUDGET_S)
             model, reason = "nn_v2", f"нейросеть v2 + доводка (бюджет {NN_BUDGET_S:g} с): {why}"
         else:
             d.assign_fn = _heuristic_assign
-            model, reason = "heuristic", f"режим A + доводка: {why}; нейросеть недоступна ({_NN['error']})"
+            model, reason = "heuristic", (f"режим A + доводка: {why}" if solver == "heuristic"
+                                         else f"режим A + доводка: {why}; нейросеть недоступна ({_NN['error']})")
         optimal = False
         res = d.recalc()
     res = _explain(dict(res))

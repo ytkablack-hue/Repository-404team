@@ -1,0 +1,12 @@
+{
+  "version": "2026-12-05-final",
+  "source_base_commit": "d5a84f16dc2a5ac5fdfddd852fd841d57637a0ff",
+  "branch": "feature/team-integration",
+  "commit_note": "source_base_commit is the previous integration base, not the final commit. Use git rev-parse HEAD or the GitHub commit URL for the exact published revision.",
+  "launch": "Start-GreenPulse.cmd",
+  "requires": [
+    "Python 3.12",
+    "Node.js 20+"
+  ],
+  "dependencies": "Pinned packages installed on first local start; calculations stay local"
+}

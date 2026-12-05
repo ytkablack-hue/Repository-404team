@@ -1,5 +1,7 @@
 # GreenPulse — проверенная командная интеграция
 
+> Исторический отчёт предыдущей интеграции. Последующие исправления и актуальные результаты — [FINAL_CHECK.md](FINAL_CHECK.md).
+
 Рабочая ветка: `feature/team-integration`. Исходные main, COIN и feature/backend-qa не изменялись; merge и force push не выполнялись. Программа запускается `Start-GreenPulse.cmd`, адрес — http://127.0.0.1:5173/.
 
 ## Состав и выбор решений
