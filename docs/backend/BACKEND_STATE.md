@@ -28,7 +28,7 @@
 | Отчёт |docs/team/FINAL_CHECK.md,FINAL_*JSON,HTTP_CHECK |
 | Программа |http://127.0.0.1:5173/,API8000;demo2/auto;mainversion2неизменна |
 | Ограничения |200free/8trucks,interactive8;полныйвозвратвсейанимации/Docker/cloudнетестировались |
-| Публикация |IN PROGRESS:finalreview/commit/push толькоfeature/team-integration |
+| Публикация |VERIFIED:900bee3369170b1487802301fd13bacb26d958f5 опубликован,ls-remoteсовпал;автономнаясборкаINPROGRESS |
 | Следующая задача |После публикации автономнаяWindowsсборка безPython/Node/npm,offlineQA,ZIPвGitHubReleases |
 
 Исторические разделы ниже относятся к предыдущим версиям и не заменяют эту сводку.
@@ -396,3 +396,15 @@ API shift-v1 описан в README.md, INTEGRATION.md, /docs и 31 api-examples
 - FINAL_UI_FIX_VERIFIED:prompt заменён формой массы/времени в существующемCOIN окне;0массы→конкретная422ошибка,план/историясохранены;отмена проверена. A30/15,B20/20,C25/15 выполнены UI, затемсменаCOMPLETED. НезависимыйHTTP+SQLiteчтение подтвердило3записи/3urgent75кг50мин(смFINAL_UI_SAVED_CHECK.json). Свежийбраузерerrors0;buildпослеисправления13.19с,engine19/19.
 
 - FINAL_REGRESSION:70/70послеформы13.522с;19/19;build13.19с;32HTTP. UI100autoNN870.4мс/manualheur125.2/manualNN1026.3;smallmanualexact0.8/auto0.9мс;JSerrors0.
+
+## АвтономнаяWindowsсборка —05.12.2026
+- Финальныеисправленияопубликованы900bee3369170b1487802301fd13bacb26d958f5,ls-remoteсовпал. Новаязадача:offlineEXEбезPython/Node/npm,NN/3D/demoиGitHubRelease.
+- ВыбранPyInstaller6.22.3 one-folder:Python/PyTorch/SciPyвнутри,собранныйCOINотдаётсяоднимлокальнымсервером. Источникиветокнеизменяются. СборкаINPROGRESS,итогпоканепроверен. WindowsSandbox.exeотсутствует:чистаяVMнедоступна,будетизолированныйPATH/проверкавнешнихимпортов/blockedPythonnetwork;это неэквивалентчистойOS.
+
+- PORTABLE_QA:первыйEXEзапустилсервер,ноselftestупалнаSSL-ресурсеcodex-rejected-cas.pemвstdlibэтойPythonсборки. Ресурсдобавленбезотключенияпровероксертификатов. ВторойзапускпрошёлHTTP/9controls/exact/NN/heuristic/recovery/SQLite/HTML/3Dassets,нонафинальнойпроверкеимпортовобнаруженложныйalarm:виртуальныеотносительные__file__отbootloader/Torch. Проверкаисправленанареальныефизическиемодули,дополнительнобудутпровереныDLLпути. Идётвоспроизводимаяпересборка;успешныйитогпокаНЕзаявлен.
+
+## Срочноепубличноевебразвёртывание —05.12.2026
+- По новомузапросуприоритетпереключённаHTTPSоблако;автономнаясборкапокаотложена,непубликоваласьвReleases. Cloudflared2026.12.0официальныйбинарникзапущен,отдельныйserve_public.py8080 сgreenpulse-public.sqlite3.
+- VERIFIED_PUBLIC_TEMP:https://elevation-stuart-teams-scholarship.trycloudflare.com →HTML200,/api/health200NNavailabletrue,/api/control-runs9/9,GLB200. ПодтвержденияPUBLIC_TUNNEL_CHECK.json. Это временнаяссылка,зависитотэтогоноутбука,необлачныйдеплой.
+- ПользовательвыбралRender,аккаунтапоканет,разрешёнGitHubвходитолькобесплатныйтариф;NNнельзятихоотключатьприOOM. CUAоткрылаRender→GitHublogin,нуженпароль/2FAпользователя;официальныйtakeover(authentication)вызван,ждёмвозвратауправления. CUAвызововдоворвратапользователянеделать.
+- Linuxcp312wheelsnumpy2.5.3/scipy1.18.1/torch2.15.0ипубличныйPyTorchCPUиндекспроверены:существуют. Rendercloudbuildещёнезапущен;егоуспех/памятьневыдумывать.

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: greenpulse-404team
+    runtime: docker
+    plan: free
+    region: frankfurt
+    repo: https://github.com/ytkablack-hue/Repository-404team
+    branch: feature/team-integration
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: ECODISPATCH_DB
+        value: /tmp/greenpulse-public.sqlite3
+      - key: PYTHONUNBUFFERED
+        value: "1"
