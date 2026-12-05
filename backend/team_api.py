@@ -503,6 +503,29 @@ def create_team_app(db_path=None):
             item["algorithms"][row["mode"]]=row["actual"]
         return dict(scenarios=scenarios,summary={k:dict(optimal_scenarios=v["optimal"],limit_violations=v["violations"],errors=v["errors"]) for k,v in summary.items()})
 
+    @app.get("/api/runtime")
+    def runtime_memory():
+        """Read-only Linux memory counters for checking the free hosting limit."""
+        def counter(*paths):
+            for path in paths:
+                try:
+                    return int(Path(path).read_text().strip())
+                except (OSError, ValueError):
+                    continue
+            return None
+        process = {}
+        try:
+            for line in Path("/proc/self/status").read_text().splitlines():
+                key, _, value = line.partition(":")
+                if key in {"VmRSS", "VmHWM"}:
+                    process[key] = int(value.split()[0]) * 1024
+        except (OSError, ValueError, IndexError):
+            pass
+        return dict(process_rss_bytes=process.get("VmRSS"), process_peak_rss_bytes=process.get("VmHWM"),
+            container_current_bytes=counter("/sys/fs/cgroup/memory.current", "/sys/fs/cgroup/memory/memory.usage_in_bytes"),
+            container_peak_bytes=counter("/sys/fs/cgroup/memory.peak", "/sys/fs/cgroup/memory/memory.max_usage_in_bytes"),
+            container_limit_bytes=counter("/sys/fs/cgroup/memory.max", "/sys/fs/cgroup/memory/memory.limit_in_bytes"))
+
     serve_frontend(app)
     load()  # Initialize once before COIN's parallel first-load requests arrive.
     return app

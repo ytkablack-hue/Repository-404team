@@ -132,3 +132,10 @@ class TeamIntegrationChecks(unittest.TestCase):
         values[0]["y"]=None
         self.request("PUT","/points",values,status=422)
         self.assertEqual(before,self.request("GET","/snapshot"))
+
+    def test_memory_counters_are_read_only_and_optional_on_windows(self):
+        before=self.request("GET","/snapshot")
+        counters=self.request("GET","/runtime")
+        self.assertEqual(len(counters),5)
+        self.assertTrue(all(v is None or (isinstance(v,int) and v>=0) for v in counters.values()))
+        self.assertEqual(before,self.request("GET","/snapshot"))
