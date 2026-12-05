@@ -1,0 +1,176 @@
+{
+  "url": "https://greenpulse-404team.onrender.com",
+  "source_commit": "4cb8a694fe209d6b84cba955c91c3a54adbbeb1c",
+  "before": {
+    "process_rss_bytes": 287141888,
+    "process_peak_rss_bytes": 287141888,
+    "container_current_bytes": 208822272,
+    "container_peak_bytes": 210182144,
+    "container_limit_bytes": 536870912
+  },
+  "health_before": {
+    "status": "ok",
+    "optimizer": "core.api.plan",
+    "optimizer_ready": true,
+    "max_exact_free_points": 40,
+    "exact_deadline_ms": 300,
+    "contract": "shift-v1",
+    "max_free_points": 200,
+    "neural": {
+      "ok": true,
+      "api_version": "1.0",
+      "nn_available": true,
+      "error": null,
+      "calc_ms": 13000.8
+    }
+  },
+  "runs": [
+    {
+      "iteration": 1,
+      "model": "nn_v2",
+      "calc_ms": 6179.3,
+      "urgent": 56,
+      "mass": 479.0,
+      "wall_seconds": 7.01,
+      "memory": {
+        "process_rss_bytes": 290422784,
+        "process_peak_rss_bytes": 293142528,
+        "container_current_bytes": 211980288,
+        "container_peak_bytes": 216854528,
+        "container_limit_bytes": 536870912
+      }
+    },
+    {
+      "iteration": 2,
+      "model": "nn_v2",
+      "calc_ms": 7160.5,
+      "urgent": 56,
+      "mass": 479.0,
+      "wall_seconds": 7.96,
+      "memory": {
+        "process_rss_bytes": 292192256,
+        "process_peak_rss_bytes": 295460864,
+        "container_current_bytes": 213913600,
+        "container_peak_bytes": 217739264,
+        "container_limit_bytes": 536870912
+      }
+    },
+    {
+      "iteration": 3,
+      "model": "nn_v2",
+      "calc_ms": 6789.1,
+      "urgent": 56,
+      "mass": 479.0,
+      "wall_seconds": 7.8,
+      "memory": {
+        "process_rss_bytes": 292179968,
+        "process_peak_rss_bytes": 295723008,
+        "container_current_bytes": 213635072,
+        "container_peak_bytes": 218042368,
+        "container_limit_bytes": 536870912
+      }
+    }
+  ],
+  "controls": {
+    "rows": [
+      {
+        "id": "КП-1",
+        "title": "Одна машина",
+        "input": "лимиты 50 кг и 35 мин",
+        "expected": "A+B: 2 срочные, 50 кг, 35 мин; C не проходит ни по массе, ни по времени",
+        "actual": "M1: A+B, 50 кг / 35 мин · всего 2 срочн., 50 кг, 35 мин · C: M1: масса: нужно 25 кг, осталось 0 кг; время: нужно 15 мин, осталось 0 мин",
+        "ok": true
+      },
+      {
+        "id": "КП-2",
+        "title": "Сокращение времени",
+        "input": "50 кг, время 30 мин",
+        "expected": "A+D: 1 срочная, 40 кг, 25 мин",
+        "actual": "M1: A+D, 40 кг / 25 мин · всего 1 срочн., 40 кг, 25 мин",
+        "ok": true
+      },
+      {
+        "id": "КП-3",
+        "title": "Нет доступных заездов",
+        "input": "время 9 мин",
+        "expected": "пустой план, итоги равны нулю, причина показана",
+        "actual": "M1: —, 0 кг / 0 мин · всего 0 срочн., 0 кг, 0 мин · Нет доступных заездов. M1: самый короткий заезд D — 10 мин, а остаток времени 9 мин",
+        "ok": true
+      },
+      {
+        "id": "КП-4а",
+        "title": "Начатый рейс",
+        "input": "A выполнена, затем время 30 мин",
+        "expected": "после A остаётся 20 кг и 15 мин, добавляется D: весь рейс A+D = 40 кг и 25 мин",
+        "actual": "M1: A+D (выполнено A), 40 кг / 25 мин · всего 1 срочн., 40 кг, 25 мин",
+        "ok": true
+      },
+      {
+        "id": "КП-4б",
+        "title": "Лимит ниже загруженного",
+        "input": "A выполнена, лимит массы 25 кг",
+        "expected": "превышение 5 кг, новые точки не добавляются",
+        "actual": "M1: A (выполнено A), 30 кг / 15 мин; превышение 5 кг / 0 мин, новые заезды запрещены · всего 1 срочн., 30 кг, 15 мин",
+        "ok": true
+      },
+      {
+        "id": "СР-1",
+        "title": "Сравнение с порядком A, B, C, D",
+        "input": "45 кг, 35 мин",
+        "expected": "базовый порядок A+D (1 срочная); улучшенный B+C (2 срочные)",
+        "actual": "M1: B+C, 45 кг / 35 мин · всего 2 срочн., 45 кг, 35 мин · по порядку: A+D",
+        "ok": true
+      },
+      {
+        "id": "СР-2",
+        "title": "Смена, где способы равны",
+        "input": "50 кг, 35 мин",
+        "expected": "оба способа дают A+B",
+        "actual": "M1: A+B, 50 кг / 35 мин · всего 2 срочн., 50 кг, 35 мин · по порядку: A+B",
+        "ok": true
+      },
+      {
+        "id": "ДМ-1",
+        "title": "Две машины",
+        "input": "V1 30 кг / 20 мин, V2 45 кг / 35 мин",
+        "expected": "V1 — A, V2 — B+C; 3 срочные, 75 кг",
+        "actual": "V1: A, 30 кг / 15 мин; V2: B+C, 45 кг / 35 мин · всего 3 срочн., 75 кг, 50 мин",
+        "ok": true
+      },
+      {
+        "id": "ДМ-2",
+        "title": "Поломка после старта",
+        "input": "A выполнена V1, лимит V2 сокращён до 25 мин",
+        "expected": "V2 — C+D, 35 кг за 25 мин; смена 2 срочные, 65 кг; A сохранена в истории",
+        "actual": "V1: A (выполнено A), 30 кг / 15 мин; V2: C+D, 35 кг / 25 мин · всего 2 срочн., 65 кг, 40 мин",
+        "ok": true
+      }
+    ],
+    "passed": 9,
+    "total": 9
+  },
+  "health_after": {
+    "status": "ok",
+    "optimizer": "core.api.plan",
+    "optimizer_ready": true,
+    "max_exact_free_points": 40,
+    "exact_deadline_ms": 300,
+    "contract": "shift-v1",
+    "max_free_points": 200,
+    "neural": {
+      "ok": true,
+      "api_version": "1.0",
+      "nn_available": true,
+      "error": null,
+      "calc_ms": 13000.8
+    }
+  },
+  "status": "VERIFIED",
+  "final_after_http_and_browser": {
+    "process_rss_bytes": 278970368,
+    "process_peak_rss_bytes": 295723008,
+    "container_current_bytes": 233824256,
+    "container_peak_bytes": 234807296,
+    "container_limit_bytes": 536870912
+  }
+}

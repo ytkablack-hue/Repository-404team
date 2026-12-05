@@ -2,6 +2,8 @@
 
 ## Текущее развёртывание Render (05.12.2026)
 
+**VERIFIED: https://greenpulse-404team.onrender.com/**. NN загружена,9/9,33HTTPS,3D/рейсы/restore проверены. Реальные метрики в docs/team/RENDER_MEMORY_CHECK.json,отчёт docs/team/RENDER_DEPLOYMENT.md.
+
 `render.yaml` задаёт Docker Web Service, ветку `feature/team-integration`, регион Frankfurt,
 только `plan: free`, health `/api/health`. Нейросеть включена Dockerfile (`WITH_NN=1` по умолчанию).
 Для подключения публичного репозитория не нужно предоставлять доступ ко всем приватным GitHub-репозиториям.

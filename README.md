@@ -1,3 +1,5 @@
+> Публичная версия для жюри: **https://greenpulse-404team.onrender.com/**. Render Free может просыпаться около минуты после простоя. Фактические проверки: [RENDER_DEPLOYMENT.md](docs/team/RENDER_DEPLOYMENT.md).
+
 # GreenPulse · 404team
 
 Единая интеграционная версия: интерфейс и 3D-движок **COIN**, расчёты из нового **core/api.py**, FastAPI/SQLite и независимая QA-проверка. Рабочая ветка — `feature/team-integration`. Исходные ветки участников не изменяются.

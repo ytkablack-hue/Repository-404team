@@ -1,0 +1,30 @@
+[
+  {
+    "solver": "exact",
+    "model": "exact",
+    "calc_ms": 0.4,
+    "optimal_guaranteed": true,
+    "total_mass_kg": 75.0
+  },
+  {
+    "solver": "heuristic",
+    "model": "heuristic",
+    "calc_ms": 0.6,
+    "optimal_guaranteed": false,
+    "total_mass_kg": 75.0
+  },
+  {
+    "solver": "nn",
+    "model": "nn_v2",
+    "calc_ms": 87.4,
+    "optimal_guaranteed": false,
+    "total_mass_kg": 75.0
+  },
+  {
+    "solver": "auto",
+    "model": "exact",
+    "calc_ms": 0.6,
+    "optimal_guaranteed": true,
+    "total_mass_kg": 75.0
+  }
+]

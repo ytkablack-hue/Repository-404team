@@ -21,7 +21,7 @@
           "api_version": "1.0",
           "nn_available": true,
           "error": null,
-          "calc_ms": 11792.5
+          "calc_ms": 13000.8
         }
       }
     },
@@ -192,7 +192,7 @@
             "model": "exact",
             "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
             "optimal_guaranteed": true,
-            "calc_ms": 0.7,
+            "calc_ms": 0.6,
             "vehicles": [
               {
                 "id": "V1",
@@ -340,7 +340,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.7,
+          "calc_ms": 0.6,
           "urgent": 3,
           "mass": 75.0,
           "time": 50.0,
@@ -353,7 +353,7 @@
               "id": 1,
               "kind": "shift_started",
               "data": {},
-              "created_at": "2026-12-05T06:00:59.574415"
+              "created_at": "2026-12-05T06:06:25.047657"
             }
           ]
         }
@@ -515,9 +515,9 @@
           "total_mass_kg": 45.0,
           "total_minutes": 35.0
         },
-        "version": 1,
+        "version": 5,
         "model": "exact",
-        "calc_ms": 0.3,
+        "calc_ms": 0.5,
         "optimal_guaranteed": true,
         "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
         "solver": "auto",
@@ -533,7 +533,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.3,
+          "calc_ms": 0.5,
           "vehicles": [
             {
               "id": "V1",
@@ -678,7 +678,7 @@
             "urgent": 1,
             "mass_kg": 40,
             "time_min": 25,
-            "calc_ms": 0.2,
+            "calc_ms": 0.3,
             "loss_vs_C": {
               "urgent": 1,
               "mass_kg": 5,
@@ -704,7 +704,7 @@
             "urgent": 2,
             "mass_kg": 45,
             "time_min": 35,
-            "calc_ms": 0.4,
+            "calc_ms": 0.5,
             "loss_vs_C": {
               "urgent": 0,
               "mass_kg": 0,
@@ -730,7 +730,7 @@
             "urgent": 2,
             "mass_kg": 45,
             "time_min": 35,
-            "calc_ms": 0.3,
+            "calc_ms": 1.0,
             "model": "exact",
             "loss_vs_C": {
               "urgent": 0,
@@ -745,7 +745,7 @@
           "B": "сначала лучший рейс последней машины, затем предыдущей по оставшимся точкам",
           "C": "совместная оптимизация всех машин (как plan)"
         },
-        "source_version": 1
+        "source_version": 5
       }
     },
     {
@@ -840,9 +840,9 @@
           "total_mass_kg": 75.0,
           "total_minutes": 50.0
         },
-        "version": 2,
+        "version": 6,
         "model": "exact",
-        "calc_ms": 0.4,
+        "calc_ms": 0.7,
         "optimal_guaranteed": true,
         "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
         "solver": "auto",
@@ -858,7 +858,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.4,
+          "calc_ms": 0.7,
           "vehicles": [
             {
               "id": "V1",
@@ -1111,9 +1111,9 @@
           "total_mass_kg": 75.0,
           "total_minutes": 50.0
         },
-        "version": 3,
+        "version": 7,
         "model": "exact",
-        "calc_ms": 0.4,
+        "calc_ms": 0.7,
         "optimal_guaranteed": true,
         "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
         "solver": "auto",
@@ -1129,7 +1129,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.4,
+          "calc_ms": 0.7,
           "vehicles": [
             {
               "id": "V1",
@@ -1385,9 +1385,9 @@
           "total_mass_kg": 65.0,
           "total_minutes": 40.0
         },
-        "version": 4,
+        "version": 8,
         "model": "exact",
-        "calc_ms": 0.3,
+        "calc_ms": 0.5,
         "optimal_guaranteed": true,
         "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
         "solver": "auto",
@@ -1403,7 +1403,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.3,
+          "calc_ms": 0.5,
           "vehicles": [
             {
               "id": "V1",
@@ -1619,7 +1619,7 @@
               "sequence": 1
             }
           ],
-          "version": 4
+          "version": 8
         },
         "plan": {
           "trucks": [
@@ -1738,7 +1738,7 @@
                 "sequence": 1
               }
             ],
-            "version": 4
+            "version": 8
           },
           "core": {
             "ok": true,
@@ -1746,7 +1746,7 @@
             "model": "exact",
             "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
             "optimal_guaranteed": true,
-            "calc_ms": 0.3,
+            "calc_ms": 0.5,
             "vehicles": [
               {
                 "id": "V1",
@@ -1898,7 +1898,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.3,
+          "calc_ms": 0.5,
           "urgent": 2,
           "mass": 65.0,
           "time": 40.0,
@@ -1911,20 +1911,52 @@
               "id": 1,
               "kind": "demo_loaded",
               "data": {
-                "scenario": "1"
+                "scenario": "100"
               },
-              "created_at": "2026-12-05T06:02:07.464279"
+              "created_at": "2026-12-05T06:08:28.146346"
             },
             {
               "id": 2,
               "kind": "demo_loaded",
               "data": {
-                "scenario": "2"
+                "scenario": "100"
               },
-              "created_at": "2026-12-05T06:02:08.118838"
+              "created_at": "2026-12-05T06:08:36.052753"
             },
             {
               "id": 3,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-05T06:08:43.847720"
+            },
+            {
+              "id": 4,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T06:08:44.991971"
+            },
+            {
+              "id": 5,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T06:08:59.717287"
+            },
+            {
+              "id": 6,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T06:09:00.287818"
+            },
+            {
+              "id": 7,
               "kind": "trip_completed",
               "data": {
                 "point_id": "A",
@@ -1932,15 +1964,15 @@
                 "actual_mass_kg": 30.0,
                 "actual_minutes": 15.0
               },
-              "created_at": "2026-12-05T06:02:08.436845"
+              "created_at": "2026-12-05T06:09:00.660888"
             },
             {
-              "id": 4,
+              "id": 8,
               "kind": "demo_loaded",
               "data": {
                 "scenario": "3"
               },
-              "created_at": "2026-12-05T06:02:08.726928"
+              "created_at": "2026-12-05T06:09:01.087226"
             }
           ],
           "demo_id": "3",
@@ -1956,7 +1988,7 @@
       "demo": true,
       "status": 200,
       "response": {
-        "version": 4,
+        "version": 8,
         "current_urgent": 2,
         "deferred_urgent": [
           "B"
@@ -2087,7 +2119,7 @@
                       "sequence": 1
                     }
                   ],
-                  "version": 4
+                  "version": 8
                 },
                 "core": {
                   "ok": true,
@@ -2095,7 +2127,7 @@
                   "model": "exact",
                   "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
                   "optimal_guaranteed": true,
-                  "calc_ms": 0.3,
+                  "calc_ms": 0.4,
                   "vehicles": [
                     {
                       "id": "V1",
@@ -2247,7 +2279,7 @@
                 "model": "exact",
                 "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
                 "optimal_guaranteed": true,
-                "calc_ms": 0.3,
+                "calc_ms": 0.4,
                 "urgent": 3,
                 "mass": 75.0,
                 "time": 50.0,
@@ -2482,7 +2514,7 @@
               ]
             }
           ],
-          "calc_ms": 11.6,
+          "calc_ms": 58.5,
           "note": "минимум по каждой машине отдельно; точка должна попасть в ОПТИМАЛЬНЫЙ план после полного пересчёта"
         }
       }
@@ -2552,7 +2584,7 @@
               "sequence": 1
             }
           ],
-          "version": 4
+          "version": 8
         },
         "plan": {
           "trucks": [
@@ -2671,7 +2703,7 @@
                 "sequence": 1
               }
             ],
-            "version": 4
+            "version": 8
           },
           "core": {
             "ok": true,
@@ -2679,7 +2711,7 @@
             "model": "exact",
             "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
             "optimal_guaranteed": true,
-            "calc_ms": 0.3,
+            "calc_ms": 0.5,
             "vehicles": [
               {
                 "id": "V1",
@@ -2831,7 +2863,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.3,
+          "calc_ms": 0.5,
           "urgent": 2,
           "mass": 65.0,
           "time": 40.0,
@@ -2844,20 +2876,52 @@
               "id": 1,
               "kind": "demo_loaded",
               "data": {
-                "scenario": "1"
+                "scenario": "100"
               },
-              "created_at": "2026-12-05T06:02:07.464279"
+              "created_at": "2026-12-05T06:08:28.146346"
             },
             {
               "id": 2,
               "kind": "demo_loaded",
               "data": {
-                "scenario": "2"
+                "scenario": "100"
               },
-              "created_at": "2026-12-05T06:02:08.118838"
+              "created_at": "2026-12-05T06:08:36.052753"
             },
             {
               "id": 3,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-05T06:08:43.847720"
+            },
+            {
+              "id": 4,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T06:08:44.991971"
+            },
+            {
+              "id": 5,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T06:08:59.717287"
+            },
+            {
+              "id": 6,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T06:09:00.287818"
+            },
+            {
+              "id": 7,
               "kind": "trip_completed",
               "data": {
                 "point_id": "A",
@@ -2865,15 +2929,15 @@
                 "actual_mass_kg": 30.0,
                 "actual_minutes": 15.0
               },
-              "created_at": "2026-12-05T06:02:08.436845"
+              "created_at": "2026-12-05T06:09:00.660888"
             },
             {
-              "id": 4,
+              "id": 8,
               "kind": "demo_loaded",
               "data": {
                 "scenario": "3"
               },
-              "created_at": "2026-12-05T06:02:08.726928"
+              "created_at": "2026-12-05T06:09:01.087226"
             }
           ],
           "demo_id": "3",
@@ -2989,9 +3053,9 @@
           "total_mass_kg": 75.0,
           "total_minutes": 50.0
         },
-        "version": 5,
+        "version": 9,
         "model": "exact",
-        "calc_ms": 0.3,
+        "calc_ms": 0.4,
         "optimal_guaranteed": true,
         "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
         "solver": "auto",
@@ -3007,7 +3071,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.3,
+          "calc_ms": 0.4,
           "vehicles": [
             {
               "id": "V1",
@@ -3259,9 +3323,9 @@
           "total_mass_kg": 16.0,
           "total_minutes": 16.0
         },
-        "version": 6,
+        "version": 10,
         "model": "exact",
-        "calc_ms": 3.6,
+        "calc_ms": 0.5,
         "optimal_guaranteed": true,
         "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
         "solver": "auto",
@@ -3277,7 +3341,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 3.6,
+          "calc_ms": 0.5,
           "vehicles": [
             {
               "id": "V1",
@@ -3482,7 +3546,7 @@
             "urgent": 2,
             "mass_kg": 10,
             "time_min": 10,
-            "calc_ms": 0.4,
+            "calc_ms": 0.2,
             "loss_vs_C": {
               "urgent": 1,
               "mass_kg": 6,
@@ -3517,7 +3581,7 @@
             "urgent": 3,
             "mass_kg": 15,
             "time_min": 15,
-            "calc_ms": 0.7,
+            "calc_ms": 0.5,
             "loss_vs_C": {
               "urgent": 0,
               "mass_kg": 1,
@@ -3552,7 +3616,7 @@
             "urgent": 3,
             "mass_kg": 16,
             "time_min": 16,
-            "calc_ms": 0.5,
+            "calc_ms": 0.4,
             "model": "exact",
             "loss_vs_C": {
               "urgent": 0,
@@ -3567,7 +3631,7 @@
           "B": "сначала лучший рейс последней машины, затем предыдущей по оставшимся точкам",
           "C": "совместная оптимизация всех машин (как plan)"
         },
-        "source_version": 6
+        "source_version": 10
       }
     },
     {
@@ -3631,8 +3695,8 @@
           "traffic_common_share": 0.0,
           "served_known_exactly": true
         },
-        "calc_ms": 213.0,
-        "source_version": 6
+        "calc_ms": 419.5,
+        "source_version": 10
       }
     },
     {
@@ -3699,7 +3763,7 @@
             }
           ],
           "completed": [],
-          "version": 6
+          "version": 10
         },
         "plan": {
           "trucks": [
@@ -3825,7 +3889,7 @@
               }
             ],
             "completed": [],
-            "version": 6
+            "version": 10
           },
           "core": {
             "ok": true,
@@ -3833,7 +3897,7 @@
             "model": "exact",
             "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
             "optimal_guaranteed": true,
-            "calc_ms": 3.6,
+            "calc_ms": 0.5,
             "vehicles": [
               {
                 "id": "V1",
@@ -4004,7 +4068,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 3.6,
+          "calc_ms": 0.5,
           "urgent": 3,
           "mass": 16.0,
           "time": 16.0,
@@ -4017,20 +4081,52 @@
               "id": 1,
               "kind": "demo_loaded",
               "data": {
-                "scenario": "1"
+                "scenario": "100"
               },
-              "created_at": "2026-12-05T06:02:07.464279"
+              "created_at": "2026-12-05T06:08:28.146346"
             },
             {
               "id": 2,
               "kind": "demo_loaded",
               "data": {
-                "scenario": "2"
+                "scenario": "100"
               },
-              "created_at": "2026-12-05T06:02:08.118838"
+              "created_at": "2026-12-05T06:08:36.052753"
             },
             {
               "id": 3,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-05T06:08:43.847720"
+            },
+            {
+              "id": 4,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T06:08:44.991971"
+            },
+            {
+              "id": 5,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T06:08:59.717287"
+            },
+            {
+              "id": 6,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T06:09:00.287818"
+            },
+            {
+              "id": 7,
               "kind": "trip_completed",
               "data": {
                 "point_id": "A",
@@ -4038,33 +4134,33 @@
                 "actual_mass_kg": 30.0,
                 "actual_minutes": 15.0
               },
-              "created_at": "2026-12-05T06:02:08.436845"
+              "created_at": "2026-12-05T06:09:00.660888"
             },
             {
-              "id": 4,
+              "id": 8,
               "kind": "demo_loaded",
               "data": {
                 "scenario": "3"
               },
-              "created_at": "2026-12-05T06:02:08.726928"
+              "created_at": "2026-12-05T06:09:01.087226"
             },
             {
-              "id": 5,
+              "id": 9,
               "kind": "recovery_applied",
               "data": {
-                "version": 4,
+                "version": 8,
                 "dimension": "time_limit",
                 "truck_id": "V2"
               },
-              "created_at": "2026-12-05T06:02:10.057493"
+              "created_at": "2026-12-05T06:09:03.139073"
             },
             {
-              "id": 6,
+              "id": 10,
               "kind": "demo_loaded",
               "data": {
                 "scenario": "4"
               },
-              "created_at": "2026-12-05T06:02:10.555360"
+              "created_at": "2026-12-05T06:09:03.640589"
             }
           ],
           "demo_id": "4",
@@ -4285,7 +4381,7 @@
             }
           ],
           "completed": [],
-          "version": 6
+          "version": 10
         },
         "plan": {
           "trucks": [
@@ -4411,7 +4507,7 @@
               }
             ],
             "completed": [],
-            "version": 6
+            "version": 10
           },
           "core": {
             "ok": true,
@@ -4419,7 +4515,7 @@
             "model": "exact",
             "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
             "optimal_guaranteed": true,
-            "calc_ms": 3.6,
+            "calc_ms": 0.5,
             "vehicles": [
               {
                 "id": "V1",
@@ -4590,7 +4686,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 3.6,
+          "calc_ms": 0.5,
           "urgent": 3,
           "mass": 16.0,
           "time": 16.0,
@@ -4603,20 +4699,52 @@
               "id": 1,
               "kind": "demo_loaded",
               "data": {
-                "scenario": "1"
+                "scenario": "100"
               },
-              "created_at": "2026-12-05T06:02:07.464279"
+              "created_at": "2026-12-05T06:08:28.146346"
             },
             {
               "id": 2,
               "kind": "demo_loaded",
               "data": {
-                "scenario": "2"
+                "scenario": "100"
               },
-              "created_at": "2026-12-05T06:02:08.118838"
+              "created_at": "2026-12-05T06:08:36.052753"
             },
             {
               "id": 3,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-05T06:08:43.847720"
+            },
+            {
+              "id": 4,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T06:08:44.991971"
+            },
+            {
+              "id": 5,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T06:08:59.717287"
+            },
+            {
+              "id": 6,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T06:09:00.287818"
+            },
+            {
+              "id": 7,
               "kind": "trip_completed",
               "data": {
                 "point_id": "A",
@@ -4624,33 +4752,33 @@
                 "actual_mass_kg": 30.0,
                 "actual_minutes": 15.0
               },
-              "created_at": "2026-12-05T06:02:08.436845"
+              "created_at": "2026-12-05T06:09:00.660888"
             },
             {
-              "id": 4,
+              "id": 8,
               "kind": "demo_loaded",
               "data": {
                 "scenario": "3"
               },
-              "created_at": "2026-12-05T06:02:08.726928"
+              "created_at": "2026-12-05T06:09:01.087226"
             },
             {
-              "id": 5,
+              "id": 9,
               "kind": "recovery_applied",
               "data": {
-                "version": 4,
+                "version": 8,
                 "dimension": "time_limit",
                 "truck_id": "V2"
               },
-              "created_at": "2026-12-05T06:02:10.057493"
+              "created_at": "2026-12-05T06:09:03.139073"
             },
             {
-              "id": 6,
+              "id": 10,
               "kind": "demo_loaded",
               "data": {
                 "scenario": "4"
               },
-              "created_at": "2026-12-05T06:02:10.555360"
+              "created_at": "2026-12-05T06:09:03.640589"
             }
           ],
           "demo_id": "4",
@@ -5738,9 +5866,9 @@
           "total_mass_kg": 479.0,
           "total_minutes": 339.0
         },
-        "version": 7,
+        "version": 11,
         "model": "nn_v2",
-        "calc_ms": 6040.1,
+        "calc_ms": 8171.6,
         "optimal_guaranteed": false,
         "model_reason": "нейросеть v2 + доводка (бюджет 1 с): больше 40 свободных точек (100)",
         "solver": "auto",
@@ -5756,7 +5884,7 @@
           "model": "nn_v2",
           "model_reason": "нейросеть v2 + доводка (бюджет 1 с): больше 40 свободных точек (100)",
           "optimal_guaranteed": false,
-          "calc_ms": 6040.1,
+          "calc_ms": 8171.6,
           "vehicles": [
             {
               "id": "V1",
@@ -10764,9 +10892,9 @@
           "total_mass_kg": 75.0,
           "total_minutes": 50.0
         },
-        "version": 8,
+        "version": 12,
         "model": "exact",
-        "calc_ms": 0.4,
+        "calc_ms": 0.6,
         "optimal_guaranteed": true,
         "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
         "solver": "auto",
@@ -10782,7 +10910,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.4,
+          "calc_ms": 0.6,
           "vehicles": [
             {
               "id": "V1",
@@ -10985,7 +11113,7 @@
             }
           ],
           "completed": [],
-          "version": 8
+          "version": 12
         },
         "plan": {
           "trucks": [
@@ -11088,7 +11216,7 @@
               }
             ],
             "completed": [],
-            "version": 8
+            "version": 12
           },
           "core": {
             "ok": true,
@@ -11096,7 +11224,7 @@
             "model": "exact",
             "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
             "optimal_guaranteed": true,
-            "calc_ms": 0.4,
+            "calc_ms": 0.6,
             "vehicles": [
               {
                 "id": "V1",
@@ -11244,7 +11372,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.4,
+          "calc_ms": 0.6,
           "urgent": 3,
           "mass": 75.0,
           "time": 50.0,
@@ -11257,20 +11385,52 @@
               "id": 1,
               "kind": "demo_loaded",
               "data": {
-                "scenario": "1"
+                "scenario": "100"
               },
-              "created_at": "2026-12-05T06:02:07.464279"
+              "created_at": "2026-12-05T06:08:28.146346"
             },
             {
               "id": 2,
               "kind": "demo_loaded",
               "data": {
-                "scenario": "2"
+                "scenario": "100"
               },
-              "created_at": "2026-12-05T06:02:08.118838"
+              "created_at": "2026-12-05T06:08:36.052753"
             },
             {
               "id": 3,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-05T06:08:43.847720"
+            },
+            {
+              "id": 4,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T06:08:44.991971"
+            },
+            {
+              "id": 5,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T06:08:59.717287"
+            },
+            {
+              "id": 6,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T06:09:00.287818"
+            },
+            {
+              "id": 7,
               "kind": "trip_completed",
               "data": {
                 "point_id": "A",
@@ -11278,49 +11438,49 @@
                 "actual_mass_kg": 30.0,
                 "actual_minutes": 15.0
               },
-              "created_at": "2026-12-05T06:02:08.436845"
-            },
-            {
-              "id": 4,
-              "kind": "demo_loaded",
-              "data": {
-                "scenario": "3"
-              },
-              "created_at": "2026-12-05T06:02:08.726928"
-            },
-            {
-              "id": 5,
-              "kind": "recovery_applied",
-              "data": {
-                "version": 4,
-                "dimension": "time_limit",
-                "truck_id": "V2"
-              },
-              "created_at": "2026-12-05T06:02:10.057493"
-            },
-            {
-              "id": 6,
-              "kind": "demo_loaded",
-              "data": {
-                "scenario": "4"
-              },
-              "created_at": "2026-12-05T06:02:10.555360"
-            },
-            {
-              "id": 7,
-              "kind": "demo_loaded",
-              "data": {
-                "scenario": "100"
-              },
-              "created_at": "2026-12-05T06:02:19.269085"
+              "created_at": "2026-12-05T06:09:00.660888"
             },
             {
               "id": 8,
               "kind": "demo_loaded",
               "data": {
+                "scenario": "3"
+              },
+              "created_at": "2026-12-05T06:09:01.087226"
+            },
+            {
+              "id": 9,
+              "kind": "recovery_applied",
+              "data": {
+                "version": 8,
+                "dimension": "time_limit",
+                "truck_id": "V2"
+              },
+              "created_at": "2026-12-05T06:09:03.139073"
+            },
+            {
+              "id": 10,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "4"
+              },
+              "created_at": "2026-12-05T06:09:03.640589"
+            },
+            {
+              "id": 11,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-05T06:09:14.644682"
+            },
+            {
+              "id": 12,
+              "kind": "demo_loaded",
+              "data": {
                 "scenario": "2"
               },
-              "created_at": "2026-12-05T06:02:20.604448"
+              "created_at": "2026-12-05T06:09:15.761630"
             }
           ],
           "demo_id": "2",
@@ -12264,7 +12424,7 @@
             }
           ],
           "completed": [],
-          "version": 8
+          "version": 12
         },
         "plan": {
           "trucks": [
@@ -12367,7 +12527,7 @@
               }
             ],
             "completed": [],
-            "version": 8
+            "version": 12
           },
           "core": {
             "ok": true,
@@ -12375,7 +12535,7 @@
             "model": "exact",
             "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
             "optimal_guaranteed": true,
-            "calc_ms": 0.4,
+            "calc_ms": 0.6,
             "vehicles": [
               {
                 "id": "V1",
@@ -12523,7 +12683,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.4,
+          "calc_ms": 0.6,
           "urgent": 3,
           "mass": 75.0,
           "time": 50.0,
@@ -12536,20 +12696,52 @@
               "id": 1,
               "kind": "demo_loaded",
               "data": {
-                "scenario": "1"
+                "scenario": "100"
               },
-              "created_at": "2026-12-05T06:02:07.464279"
+              "created_at": "2026-12-05T06:08:28.146346"
             },
             {
               "id": 2,
               "kind": "demo_loaded",
               "data": {
-                "scenario": "2"
+                "scenario": "100"
               },
-              "created_at": "2026-12-05T06:02:08.118838"
+              "created_at": "2026-12-05T06:08:36.052753"
             },
             {
               "id": 3,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-05T06:08:43.847720"
+            },
+            {
+              "id": 4,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T06:08:44.991971"
+            },
+            {
+              "id": 5,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "1"
+              },
+              "created_at": "2026-12-05T06:08:59.717287"
+            },
+            {
+              "id": 6,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "2"
+              },
+              "created_at": "2026-12-05T06:09:00.287818"
+            },
+            {
+              "id": 7,
               "kind": "trip_completed",
               "data": {
                 "point_id": "A",
@@ -12557,49 +12749,49 @@
                 "actual_mass_kg": 30.0,
                 "actual_minutes": 15.0
               },
-              "created_at": "2026-12-05T06:02:08.436845"
-            },
-            {
-              "id": 4,
-              "kind": "demo_loaded",
-              "data": {
-                "scenario": "3"
-              },
-              "created_at": "2026-12-05T06:02:08.726928"
-            },
-            {
-              "id": 5,
-              "kind": "recovery_applied",
-              "data": {
-                "version": 4,
-                "dimension": "time_limit",
-                "truck_id": "V2"
-              },
-              "created_at": "2026-12-05T06:02:10.057493"
-            },
-            {
-              "id": 6,
-              "kind": "demo_loaded",
-              "data": {
-                "scenario": "4"
-              },
-              "created_at": "2026-12-05T06:02:10.555360"
-            },
-            {
-              "id": 7,
-              "kind": "demo_loaded",
-              "data": {
-                "scenario": "100"
-              },
-              "created_at": "2026-12-05T06:02:19.269085"
+              "created_at": "2026-12-05T06:09:00.660888"
             },
             {
               "id": 8,
               "kind": "demo_loaded",
               "data": {
+                "scenario": "3"
+              },
+              "created_at": "2026-12-05T06:09:01.087226"
+            },
+            {
+              "id": 9,
+              "kind": "recovery_applied",
+              "data": {
+                "version": 8,
+                "dimension": "time_limit",
+                "truck_id": "V2"
+              },
+              "created_at": "2026-12-05T06:09:03.139073"
+            },
+            {
+              "id": 10,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "4"
+              },
+              "created_at": "2026-12-05T06:09:03.640589"
+            },
+            {
+              "id": 11,
+              "kind": "demo_loaded",
+              "data": {
+                "scenario": "100"
+              },
+              "created_at": "2026-12-05T06:09:14.644682"
+            },
+            {
+              "id": 12,
+              "kind": "demo_loaded",
+              "data": {
                 "scenario": "2"
               },
-              "created_at": "2026-12-05T06:02:20.604448"
+              "created_at": "2026-12-05T06:09:15.761630"
             }
           ],
           "demo_id": "2",
@@ -12776,7 +12968,7 @@
             "model": "exact",
             "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
             "optimal_guaranteed": true,
-            "calc_ms": 0.7,
+            "calc_ms": 0.6,
             "vehicles": [
               {
                 "id": "V1",
@@ -12924,7 +13116,7 @@
           "model": "exact",
           "model_reason": "точная модель: полный перебор с отсечениями, уложилась в 300 мс",
           "optimal_guaranteed": true,
-          "calc_ms": 0.7,
+          "calc_ms": 0.6,
           "urgent": 3,
           "mass": 75.0,
           "time": 50.0,
@@ -12937,7 +13129,7 @@
               "id": 1,
               "kind": "shift_started",
               "data": {},
-              "created_at": "2026-12-05T06:00:59.574415"
+              "created_at": "2026-12-05T06:06:25.047657"
             }
           ]
         }

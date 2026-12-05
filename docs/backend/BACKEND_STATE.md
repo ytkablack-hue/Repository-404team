@@ -13,23 +13,20 @@
 - Основной приоритет: обязательные контрольные проверки. Никаких обязательных внешних сервисов. Реальный 2ГИС не требуется.
 - Дедлайны по времени Астаны: 04.12 13:00 (кейс), 04.12 19:00 (промежуточная версия), 05.12 12:00 (сдача), 05.12 12:00–14:00 (защита). Работать только в разрешённые организаторами часы.
 
-## 1. Текущая сводка —05.12.2026 final-fixed
+## 1. Текущая сводка —05.12.2026 Render LIVE
 
 | Поле | Значение |
 |---|---|
-| Ветка |feature/team-integration;main/COIN/backend-qa не изменять;merge/force запрещены |
-| База архива |d5a84f16dc2a5ac5fdfddd852fd841d57637a0ff;манифестblobхешипроверены |
-| Источники |mainc358eff/COIN6ca1f93/backend-qa93b47b1;повторныйfetchбезновыхкоммитов |
-| ФинальныйQA |70/70backend13.522с;19/19engine;build13.19с;9/9UI;32HTTP;31examples |
-| Эксперимент |36ABC,A4/B8/C12,ошибок/нарушений0 |
-| Модели |реальныйexact/nn_v2/heuristic;отдельныйfallbackбезtorch;всеUIметодыпроверены |
-| Браузер |движениедвухмашин,V1stop/resume;actualtripinvalid/cancel/ABCcomplete/finish;SQLiteподтвердил |
-| Исправленодополнительно |promptIAB→формаactualmass/timeвCOINокнебезCSSизменений |
-| Отчёт |docs/team/FINAL_CHECK.md,FINAL_*JSON,HTTP_CHECK |
-| Программа |http://127.0.0.1:5173/,API8000;demo2/auto;mainversion2неизменна |
-| Ограничения |200free/8trucks,interactive8;полныйвозвратвсейанимации/Docker/cloudнетестировались |
-| Публикация |VERIFIED:900bee3369170b1487802301fd13bacb26d958f5 опубликован,ls-remoteсовпал;автономнаясборкаINPROGRESS |
-| Следующая задача |После публикации автономнаяWindowsсборка безPython/Node/npm,offlineQA,ZIPвGitHubReleases |
+| Рабочаяветка |feature/team-integration;другиеветки/merge/forceзапрещены |
+| Публичныйсайт |https://greenpulse-404team.onrender.com/ —реальныйнезависимыйRenderконтейнер |
+| CloudcodeSHA |4cb8a694fe209d6b84cba955c91c3a54adbbeb1c |
+| План |Free$0,512MiB,Frankfurt,Docker,NNсохранена |
+| Проверки |71backend,33HTTPS,9/9controls,solver4метода;браузер3D/движение/stop/resume/pause/complete/restore+10 |
+| Память |3NN100безOOM,peakcontainer~208MiB/512MiB,peakRSS~282MiB;RENDER_MEMORY_CHECK.json |
+| Отчёт |docs/team/RENDER_DEPLOYMENT.md,RENDER_*JSON |
+| Ограничения |coldstartFree,SQLiteephemeral/shared;NN/heuristicбезгарантии;200free/8trucks/interactive8 |
+| Временныйтуннель |https://elevation-stuart-teams-scholarship.trycloudflare.com —жив,зависитотноутбука |
+| Следом |АвтономнаяWindowsсборкасохраненавdesktop/windows,EXEвignoredrelease;QAпослеисправленийещёнезакончен/Releaseнеопубликован |
 
 Исторические разделы ниже относятся к предыдущим версиям и не заменяют эту сводку.
 
@@ -414,3 +411,8 @@ API shift-v1 описан в README.md, INTEGRATION.md, /docs и 31 api-examples
 - RENDER_CREATED05.12:emailподтверждён,входчерезGitHubуспешен. СозданWebServicegreenpulse-404team,Docker,Free$0/0.1CPU/512MB,Frankfurt,publicrepofeature/team-integration,sourceSHA df315a7. ServiceID srv-dc9qgf3rjlhs73ft6n70,deploydep-dc9qgfrrjlhs73ft6oqg. URLназначенhttps://greenpulse-404team.onrender.com,statusBuilding(ещёнеготов). DB/tmp/greenpulse-public.sqlite3,health/api/health. NNdefaultWITH_NN1сохранён. OOM/памятьипубличныепроверкипослесборкиещёNOTRUN.
 
 - RENDER_LIVE:реальныйhttps://greenpulse-404team.onrender.com/api/health200,NNavailabletrue,warmup11792.5мс;полныйHTTPSsmoke33/33(включаяпервыйPUTworld),mainнеизменна,demo2reset,RENDER_HTTP_CHECK.json. ПлатнаяпанельMetrics показываеттольколимит512MB;чтобыизмеритьбезоплатыдобавленread-only/api/runtime(RSS+контейнерcurrent/peak/limit). Идётрегрессияпередповторнымдеплоем;точноепотреблениепоканезаявлено.
+
+- RENDER_FINAL_LIVE:деплой4cb8a694fe209d6b84cba955c91c3a54adbbeb1c успешен(второйdeploydep-dc9qjauk1f9s73fqfuog). Endpoint/api/runtimeработает.3NN100прогона6179.3/7160.5/6789.1мс,56urgent479кг,NNtrue/безгарантии,OOMнет. Лимит536870912bytes(512MiB),peakcontainer218042368(~207.94MiB),peakRSS295723008(~282.02MiB). RENDER_MEMORY_CHECK.json.
+- FINAL_RENDER_HTTP:повторпосленовогодеплоя33/33,mainнеизменна. Всеsolverexact/heuristic/nn/autoпроверенычерезреальныйоблачныйAPI(RENDER_SOLVER_CHECK.json). UIнаonrender:9/9,completeA,breakdown65кг,preview+confirm+10→3urgent75кг;3Dмодели/город/маршрутыотображены,JSerrors0. Программаоставленаdemo2/auto,анимациязапущена;движениеещёфинальнофиксируется.
+
+- RENDER_BROWSER_FINAL:обе машины реально двигаются;V1waiting/resume;затемпаузаобеихмашинподтверждена. JSerrors0. Программаоставленаdemo2/auto/paused. ПостоянныйURLготовотданпользователювкомментарии. README/DEPLOY/RENDER_DEPLOYMENTобновленыфактическимирезультатами.
