@@ -23,8 +23,8 @@ export class RouteAnimator {
   private steeringAngle=0
   constructor(route?:EnterpriseRoute){if(route)this.setRoute(route)}
   setRoute(route:EnterpriseRoute|null):void{
-    const oldPosition=this.sample()?.position.clone()??null
-    if(route&&this.route?.id===route.id&&samePath(this.route,route)){if(this.route.status==='waiting'&&route.status==='running')this.waitingForApproval=false;if(route.status==='completed'){this.progress=1;this.speedMps=0;this.ended=true}this.route=route;return}
+    const reset=route?.status==='planned',oldPosition=reset?null:this.sample()?.position.clone()??null
+    if(!reset&&route&&this.route?.id===route.id&&samePath(this.route,route)){if(this.route.status==='waiting'&&route.status==='running')this.waitingForApproval=false;if(route.status==='completed'){this.progress=1;this.speedMps=0;this.ended=true}this.route=route;return}
     this.route=route
     this.curve=route?createRouteCurve(route.points,route.stops?.map(stop=>stop.position)):null
     this.stopProgressValues=(route?.stops??[]).map(stop=>stop.position&&this.curve?nearestProgress(this.curve,new Vector3(stop.position.x,stop.position.y,stop.position.z)):stop.progress)

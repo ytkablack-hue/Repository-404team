@@ -416,3 +416,5 @@ API shift-v1 описан в README.md, INTEGRATION.md, /docs и 31 api-examples
 - FINAL_RENDER_HTTP:повторпосленовогодеплоя33/33,mainнеизменна. Всеsolverexact/heuristic/nn/autoпроверенычерезреальныйоблачныйAPI(RENDER_SOLVER_CHECK.json). UIнаonrender:9/9,completeA,breakdown65кг,preview+confirm+10→3urgent75кг;3Dмодели/город/маршрутыотображены,JSerrors0. Программаоставленаdemo2/auto,анимациязапущена;движениеещёфинальнофиксируется.
 
 - RENDER_BROWSER_FINAL:обе машины реально двигаются;V1waiting/resume;затемпаузаобеихмашинподтверждена. JSerrors0. Программаоставленаdemo2/auto/paused. ПостоянныйURLготовотданпользователювкомментарии. README/DEPLOY/RENDER_DEPLOYMENTобновленыфактическимирезультатами.
+
+- Срочныйfixreset3D:RouteAnimatorсохранялprogressдлятого жеrouteID/pathдажепослесбросаstatusplanned. Исправленplanned→progress0/speed0/очисткаожидания,повторноразрешеныstop/completionсобытия;приудалениимаршрутамашинавозвращаетсякbackendпозиции. Новаярегрессияпроверяетresetпоследвижения/завершенияиповторныйстарт,паузанесбрасываетprogress. URLRenderнеизменяется.
